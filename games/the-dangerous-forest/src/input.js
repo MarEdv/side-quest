@@ -48,7 +48,13 @@ export function createInput({ touchMode = 'auto', isBlocked = () => false, onPau
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const c = e.code;
     if (c === 'KeyP' || c === 'Escape') { if (!e.repeat) { e.preventDefault(); onPause(); } return; }
-    if (isBlocked()) { if (c === 'KeyE' && !e.repeat) onUseKey(); return; } // E closes the smith's panel; menus keep their own keys
+    if (isBlocked()) {
+      // A key still held from play (Space while fighting) auto-repeats into the menu that just opened: it must not press
+      // the focused button (Play again on the end screen) when it is let go (D17).
+      if (e.repeat && (c === 'Space' || c === 'Enter' || c === 'NumpadEnter')) { e.preventDefault(); return; }
+      if (c === 'KeyE' && !e.repeat) onUseKey();
+      return;
+    } // E closes the smith's panel; menus keep their own keys
     if (!ALL_KEYS.has(c)) return;
     e.preventDefault();
     if (!e.repeat) {
