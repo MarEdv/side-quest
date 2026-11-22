@@ -36,7 +36,7 @@ Sonnet implements, Haiku looks up docs; never ask the owner questions.
 ## 3. Functional requirements
 
 > **Status so far (2026-11-22):** 🚧 on a row means its pure game logic is implemented and unit-tested (`src/world.js`, `cycle.js`,
-> `mine.js`, `surface.js`, `zombies.js`, `smith.js`, `game.js`, `save.js`, texts in `i18n.js`) but the browser layer (drawing, input,
+> `mine.js`, `surface.js`, `zombies.js`, `smith.js`, `game.js`, `save.js`, texts in `i18n.js`, balance bots in `tools/`; numbers in D10, D11) but the browser layer (drawing, input,
 > HUD, smith panel, sound, screens) is not built yet and nothing is verified in a browser, so nothing is ✅. W-5, K-*, V-1..V-3, V-5 stay 📋.
 
 ### 3.1 World
@@ -123,7 +123,7 @@ Sonnet implements, Haiku looks up docs; never ask the owner questions.
 | V-4 | English and Swedish: EN / SV switch on the title screen, `?lang=` from the launcher, the kit's language rules. | 🚧 |
 | V-5 | The title screen has a "Back to games" link to `../../?lang=<current language>` (root T-5). The page shell follows the shared shape (root T-4); with `debug` on the state is on `window.__game`. | 📋 |
 | V-6 | Pure game logic (no DOM) in modules tested with `node --test`; the browser modules are listed in `package.json`; the root conventions check passes. | 🚧 |
-| V-7 | Balance bots (`tools/sim.mjs`) play many seeds: an idle bot never wins; a good bot reaches the prize room in about 5–7 days on `normal`; nights get harder for both. `tests/balance.test.js` guards it on fixed seeds. | 📋 |
+| V-7 | Balance bots (`tools/sim.mjs`) play many seeds: an idle bot never wins; a good bot reaches the prize room in about 5–7 days on `normal`; nights get harder for both. `tests/balance.test.js` guards it on fixed seeds. | 🚧 |
 
 ## 4. Out of scope (for now)
 - Offline play / service worker and install as an app (same as the siblings; root `docs/STREAMLINING.md` S-17).
