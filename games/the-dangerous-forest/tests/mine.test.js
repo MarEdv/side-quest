@@ -38,10 +38,10 @@ test('a move in progress is drawn between two tiles', () => {
   assert.equal(drawPos(s.player).x, 51);
 });
 
-test('nothing below: the player falls; 4 tiles is safe, more hurts', () => {
+test('nothing below and nothing to hold: the player falls; 4 tiles is safe, more hurts', () => {
   for (const [rows, expectedHurt] of [[4, 0], [5, 10], [8, 40]]) {
     const s = room();
-    cavity(s, 50, 10, 50, 10 + rows);
+    cavity(s, 49, 10, 51, 10 + rows);
     const ev = run(s, {}, 2);
     assert.equal(s.player.y, 10 + rows);
     assert.equal(s.player.hp, 100 - expectedHurt, `${rows} tiles`);
@@ -53,7 +53,7 @@ test('nothing below: the player falls; 4 tiles is safe, more hurts', () => {
 test('a fall never faints: it leaves at least 1 hp', () => {
   const s = room();
   s.player.hp = 15;
-  cavity(s, 50, 10, 50, 20);
+  cavity(s, 49, 10, 51, 20);
   run(s, {}, 2);
   assert.equal(s.player.hp, 1);
   assert.equal(s.fast, false);
@@ -114,6 +114,7 @@ test('placing a ladder with none left says so; one is spent per ladder', () => {
 test('an emergency ladder in a free fall stops it', () => {
   const s = room({ climb: 'ladders' });
   cavity(s, 50, 10, 50, 20);
+  assert.equal(s.flags.climb, 'ladders');
   s.player.ladders = 1;
   run(s, {}, 0.1);
   assert.ok(s.player.y > 10);
@@ -124,14 +125,42 @@ test('an emergency ladder in a free fall stops it', () => {
   assert.ok(s.player.y < 20);
 });
 
-test('pressing up or down against a wall in a fall breaks it (walls)', () => {
+test('climb=walls: a shaft with rock beside it is held on to, not fallen down: you hang there, and climbing down is no fall', () => {
   const s = room({ climb: 'walls' });
   cavity(s, 50, 6, 50, 20);
   s.player.y = 6;
-  run(s, {}, 0.1);
-  run(s, { down: true }, 3);
+  run(s, {}, 1);
+  assert.equal(s.player.y, 6, 'hangs on the wall');
+  assert.equal(s.player.climbing, true);
+  run(s, { down: true }, 5);
   assert.equal(s.player.y, 20);
-  assert.equal(s.player.hp, 100, 'a controlled descent is not a fall');
+  assert.equal(s.player.hp, 100);
+});
+
+test('climb=ladders: the same shaft is a free fall', () => {
+  const s = room({ climb: 'ladders' });
+  cavity(s, 50, 6, 50, 20);
+  s.player.y = 6;
+  run(s, {}, 3);
+  assert.equal(s.player.y, 20);
+  assert.equal(s.player.hp, 1, '14 tiles would be 100 damage: never faints');
+});
+
+test('stepping off a ledge into a gap with rock beside it hangs (walls), without rock it falls', () => {
+  const s = room({ climb: 'walls' });
+  cavity(s, 46, 10, 53, 10);
+  cavity(s, 53, 11, 53, 14);
+  s.player.x = 52;
+  run(s, { right: true }, 0.2);
+  assert.equal(s.player.x, 53);
+  run(s, {}, 1);
+  assert.equal(s.player.y, 10, 'hangs');
+  const o = room({ climb: 'walls' });
+  cavity(o, 46, 10, 56, 10);
+  cavity(o, 50, 11, 54, 14);
+  o.player.x = 52;
+  run(o, {}, 1);
+  assert.equal(o.player.y, 14, 'open air with no rock beside: falls');
 });
 
 test('dig times: soil 0.35 s with the wood pickaxe, each better pickaxe x0.75', () => {
@@ -304,8 +333,29 @@ test('the lantern lights a circle (bigger with a better lantern); seen tiles sta
   assert.equal(lanternRadius(s), 6.5);
 });
 
-test('the deepest row reached is tracked', () => {
+test('digging sideways out of the wall you hang on does not drop you: you keep hanging while you walk in', () => {
+  const s = room({ climb: 'walls' });
+  cavity(s, 50, 6, 50, 20);
+  s.player.y = 10;
+  run(s, { right: true }, 0.5);
+  assert.equal(tileAt(s.world, 51, 10), TILE.AIR);
+  assert.equal(s.player.y, 10);
+  assert.equal(s.player.x, 51);
+});
+
+test('digging soil turns up a loose stone now and then (the first stone pickaxe needs stone)', () => {
   const s = room();
+  let stones = 0;
+  for (let x = 51; x < 61; x++) {
+    toMine(s, x - 1, 10); cavity(s, x - 1, 10, x - 1, 10);
+    run(s, { right: true }, 0.45);
+    stones = s.pack.stone;
+  }
+  assert.ok(stones >= 1 && stones <= 7, `${stones} stones from 10 soil tiles`);
+});
+
+test('the deepest row reached is tracked', () => {
+  const s = room({ climb: 'ladders' });
   cavity(s, 50, 10, 50, 13);
   run(s, {}, 1);
   assert.equal(s.stats.deepest, 13);

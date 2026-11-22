@@ -2,10 +2,11 @@
 // The player's tile is (player.x, player.y) (integers, y = row, 0 at the top); a move in progress is player.move =
 // { fx, fy, t, dur, kind: 'walk' | 'fall' | 'climb' } and the position has already changed to the target tile, so the
 // renderer draws lerp(from, to, t / dur). New moves start only when the last one is finished.
-// Climbing: the flag `climb` = 'walls' lets the player climb where a solid tile is beside them (or a ladder), 'ladders'
-// only on ladders. A free fall can be broken by pressing up or down next to a wall (walls) or on a ladder.
+// Climbing: the flag `climb` = 'walls' lets the player hang on and climb wherever a solid tile is beside them (or on a
+// ladder), 'ladders' only on ladders; with nothing to hold on to the player falls (player.climbing is true while hanging).
 import { CFG, TILE } from './config.js';
 import { emit, addPack } from './core.js';
+import { hash2 } from './kit/rng.js';
 import { tileAt, setTile, isSolidKind, isUndiggable, isGem, isOre, itemOfTile, layerAt, MINE_W } from './world.js';
 
 const M = CFG.mine;
@@ -99,13 +100,14 @@ function finishDig(s, tx, ty) {
   const kind = tileAt(s.world, tx, ty);
   setTile(s.world, tx, ty, TILE.AIR);
   s.player.dig = null;
+  if (ty === s.player.y && tx !== s.player.x) s.player.hold = M.hold; // digging out of the wall you hang on: keep hanging a moment
   if (kind === TILE.DOOR) { emit(s, { type: 'door', x: tx, y: ty }); return; }
-  const item = itemOfTile(kind);
-  let got = 0;
-  if (item) got = addPack(s, item, 1);
-  else if (kind === TILE.STONE) got = addPack(s, 'stone', 1);
+  // ore and gems; the rock gives stone, and so does soil now and then (a loose stone: the first stone pickaxe needs some)
+  const loose = kind === TILE.STONE || (kind === TILE.SOIL && hash2(tx, ty, s.seed) < CFG.dig.soilStone);
+  const item = itemOfTile(kind), want = item || (loose ? 'stone' : null);
+  const got = want ? addPack(s, want, 1) : 0;
   if (isGem(kind)) { s.stats.gems++; emit(s, { type: 'gem', item, x: tx, y: ty }); }
-  emit(s, { type: 'dig', x: tx, y: ty, kind, item: got ? (item || 'stone') : null, full: !!(item || kind === TILE.STONE) && !got });
+  emit(s, { type: 'dig', x: tx, y: ty, kind, item: got ? want : null, full: !!want && !got });
 }
 
 function tryDig(s, tx, ty, prev) {
@@ -124,6 +126,7 @@ function tryDig(s, tx, ty, prev) {
 export function stepMine(s, input) {
   const p = s.player;
   if (p.hintCd > 0) p.hintCd -= DT;
+  if (p.hold > 0) p.hold -= DT;
   // a ladder on the tile the player is on or moving to, also in the air (an emergency ladder breaks a fall); handled every
   // step, so a press during a move is not lost
   if (input.ladderPressed) {
@@ -144,12 +147,12 @@ export function stepMine(s, input) {
 
   const here = tileAt(s.world, p.x, p.y);
   const wallBeside = walls && (solid(s, p.x - 1, p.y) || solid(s, p.x + 1, p.y));
-  if ((input.up || input.down) && (here === TILE.LADDER || wallBeside)) p.climbing = true;
   const standing = solid(s, p.x, p.y + 1) || tileAt(s.world, p.x, p.y + 1) === TILE.LADDER;
-  const gripped = here === TILE.LADDER || (p.climbing && wallBeside);
+  const gripped = here === TILE.LADDER || wallBeside || p.hold > 0;
+  p.climbing = gripped && !standing; // hanging on a ladder or the rock: the renderer draws the climbing pose
 
   if (!standing && !gripped) { // nothing to hold on to: fall
-    p.climbing = false; p.fall++;
+    p.fall++;
     startMove(s, 0, 1, 'fall');
     return;
   }
@@ -157,7 +160,7 @@ export function stepMine(s, input) {
 
   const dir = input.left && !input.right ? -1 : input.right && !input.left ? 1 : 0;
   if (dir) {
-    p.face = dir; p.climbing = false;
+    p.face = dir;
     if (!solid(s, p.x + dir, p.y)) startMove(s, dir, 0, 'walk');
     else tryDig(s, p.x + dir, p.y, prev);
   } else if (input.down) {
@@ -168,7 +171,7 @@ export function stepMine(s, input) {
     if (solid(s, p.x, p.y - 1)) tryDig(s, p.x, p.y - 1, prev);
     else {
       const gripAbove = tileAt(s.world, p.x, p.y - 1) === TILE.LADDER || (walls && (solid(s, p.x - 1, p.y - 1) || solid(s, p.x + 1, p.y - 1)));
-      if (here === TILE.LADDER || wallBeside || gripAbove) { p.climbing = true; startMove(s, 0, -1, 'climb'); }
+      if (here === TILE.LADDER || wallBeside || gripAbove) startMove(s, 0, -1, 'climb');
     }
   }
 }

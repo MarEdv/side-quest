@@ -52,18 +52,18 @@ export const CFG = freeze({
     // Deposits: n clumps of `size` tiles each (a clump grows by random neighbours in the same layer). Counts are
     // guaranteed (same seed, same mine); deeper layers favour better gems, diamonds only in basalt (W-4).
     deposits: {
-      soil: [{ kind: 'AMETHYST', n: 4, size: [1, 1] }],
+      soil: [{ kind: 'AMETHYST', n: 5, size: [1, 1] }],
       stone: [
-        { kind: 'IRON', n: 9, size: [1, 3] }, { kind: 'AMETHYST', n: 5, size: [1, 2] }, { kind: 'TOPAZ', n: 5, size: [1, 2] },
-        { kind: 'EMERALD', n: 2, size: [1, 1] },
+        { kind: 'IRON', n: 14, size: [1, 3] }, { kind: 'AMETHYST', n: 6, size: [1, 2] }, { kind: 'TOPAZ', n: 7, size: [1, 2] },
+        { kind: 'EMERALD', n: 3, size: [1, 1] },
       ],
       slate: [
-        { kind: 'IRON', n: 12, size: [1, 3] }, { kind: 'AMETHYST', n: 3, size: [1, 2] }, { kind: 'TOPAZ', n: 4, size: [1, 2] },
-        { kind: 'EMERALD', n: 4, size: [1, 2] }, { kind: 'SAPPHIRE', n: 3, size: [1, 2] }, { kind: 'RUBY', n: 1, size: [1, 1] },
+        { kind: 'IRON', n: 16, size: [1, 3] }, { kind: 'AMETHYST', n: 4, size: [1, 2] }, { kind: 'TOPAZ', n: 5, size: [1, 2] },
+        { kind: 'EMERALD', n: 6, size: [1, 2] }, { kind: 'SAPPHIRE', n: 5, size: [1, 2] }, { kind: 'RUBY', n: 2, size: [1, 1] },
       ],
       basalt: [
-        { kind: 'IRON', n: 10, size: [1, 3] }, { kind: 'EMERALD', n: 2, size: [1, 1] }, { kind: 'SAPPHIRE', n: 5, size: [1, 2] },
-        { kind: 'RUBY', n: 4, size: [1, 2] }, { kind: 'DIAMOND', n: 4, size: [1, 1] },
+        { kind: 'IRON', n: 14, size: [1, 3] }, { kind: 'EMERALD', n: 3, size: [1, 1] }, { kind: 'SAPPHIRE', n: 7, size: [1, 2] },
+        { kind: 'RUBY', n: 5, size: [1, 2] }, { kind: 'DIAMOND', n: 5, size: [1, 1] },
       ],
     },
   },
@@ -81,6 +81,7 @@ export const CFG = freeze({
     tierMult: 0.75,
     ore: 1.2, gem: 1.3,              // ore and gem tiles take longer than their host rock
     door: 0.8,                       // opening the vault door with the key
+    soilStone: 0.3,                  // share of soil tiles with a loose stone in them (the first stone pickaxe needs stone, D10)
     hintEvery: 1.2,                  // seconds between "too hard" / "locked" hints for the same wall
   },
   mine: {
@@ -88,6 +89,7 @@ export const CFG = freeze({
     safeFall: 4, fallDamage: 10,     // tiles you may fall unhurt; hp lost per tile beyond
     recall: 2,                       // seconds holding still to be pulled back to camp (MI-5)
     lantern: [3.5, 5, 6.5],          // light radius in tiles per lantern level (MI-6)
+    hold: 0.4,                       // seconds you keep hanging after digging out of the wall you hang on
     ladderGive: 5,
   },
 
@@ -103,10 +105,10 @@ export const CFG = freeze({
   },
   // Weapons, armour, pickaxes by tier. Reach in tiles in front of the player, knock = tiles a hit pushes a walker.
   weapons: [
-    { id: 'fists', dmg: 8, reach: 0.9, knock: 0.5 },
-    { id: 'club', dmg: 14, reach: 1.1, knock: 0.7 },
-    { id: 'ironSword', dmg: 24, reach: 1.3, knock: 0.9 },
-    { id: 'gemSword', dmg: 40, reach: 1.5, knock: 1.1 },
+    { id: 'fists', dmg: 8, reach: 0.9, knock: 0.25 },
+    { id: 'club', dmg: 14, reach: 1.1, knock: 0.35 },
+    { id: 'ironSword', dmg: 24, reach: 1.3, knock: 0.5 },
+    { id: 'gemSword', dmg: 40, reach: 1.5, knock: 0.7 },
   ],
   cooldown: 0.4,                     // seconds between attacks
   armour: [0, 0.2, 0.4, 0.6],        // damage reduction by tier: none, bark, iron, gem
@@ -115,25 +117,26 @@ export const CFG = freeze({
   // Zombies (zombies.js, NI-1..NI-4).
   zombie: {
     kinds: {
-      walker: { hp: 30, dmg: 10, speed: 1.2, windup: 0.5, recover: 0.9, teeth: [1, 1], knock: 1, heart: 0 },
-      runner: { hp: 18, dmg: 6, speed: 2.6, windup: 0.4, recover: 0.7, teeth: [1, 2], knock: 1, heart: 0 },
-      brute: { hp: 80, dmg: 20, speed: 0.8, windup: 0.6, recover: 1.1, teeth: [2, 3], knock: 0.4, heart: 1 },
+      walker: { hp: 40, dmg: 10, speed: 1.5, windup: 0.45, recover: 0.8, teeth: [1, 1], knock: 1, heart: 0 },
+      runner: { hp: 24, dmg: 6, speed: 3.0, windup: 0.35, recover: 0.6, teeth: [1, 2], knock: 1, heart: 0 },
+      brute: { hp: 120, dmg: 20, speed: 0.9, windup: 0.55, recover: 1.0, teeth: [2, 3], knock: 0.4, heart: 1 },
     },
-    reach: 0.8,                      // starts a wind-up this close (horizontal distance between centres)
-    hitReach: 1.0,                   // the blow lands when the player is still this close at the end of the wind-up
+    reach: 1.25,                     // starts a wind-up this close (horizontal distance between centres)
+    hitReach: 1.5,                   // the blow lands when the player is still this close at the end of the wind-up
     hitHeight: 1.1,                  // jump higher than this and the blow misses
     eyes: 1.5,                       // seconds glowing in the tree before the jump
     dropDamage: 12, dropReach: 0.8,
     gravity: 28,
-    knockDecay: 10, stun: 0.3,
+    knockDecay: 10, stun: 0.15,
+    interruptDmg: 20,                // a hit with at least this much damage cancels a wind-up (iron and gem swords)
     separation: 0.45,
     retreatSpeed: 2, climb: 1.5,     // at dawn: walk back to the tree, then climb for this long
     // Night n brings round((4 + 3 (n - 1)) * count) zombies; kind shares per night: [walker, runner, brute] (NI-2).
-    base: 4, perNight: 3,
+    base: 5, perNight: 4,
     mix: [[1, 0, 0], [0.7, 0.3, 0], [0.55, 0.3, 0.15]], // night 1, night 2, night 3+
     minBrutes: 1,                    // from night 3 at least this many brutes (the heart for the key)
-    hpPerNight: 0.04,                // hit points grow this much per night after the third
-    wakeStart: 2, wakeSpread: 0.65,  // first one wakes this long after dark; the rest within this share of the night
+    hpPerNight: 0.1,                 // hit points grow this much per night after the first
+    wakeStart: 2, wakeSpread: 0.5,  // first one wakes this long after dark; the rest within this share of the night
   },
   difficulty: {
     easy: { count: 0.6, damage: 0.7 },
@@ -162,7 +165,7 @@ export const CFG = freeze({
     { id: 'key', line: 'key', tier: 1, cost: { diamond: 1, iron: 6, teeth: 8, heart: 1 } },
   ],
   // The order the smith's hints and the bots follow towards the vault key (SM-4).
-  priority: ['stonePick', 'club', 'ironPick', 'barkArmour', 'ironSword', 'lantern2', 'gemPick', 'ironArmour', 'key', 'gemSword', 'gemArmour', 'lantern3'],
+  priority: ['stonePick', 'club', 'ironPick', 'barkArmour', 'lantern2', 'ironSword', 'gemPick', 'key', 'ironArmour', 'gemSword', 'gemArmour', 'lantern3'],
 
   // Score (S-1) and the prize room (PZ-3).
   score: {

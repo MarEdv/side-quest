@@ -24,10 +24,10 @@ function night(flags = {}, seed = 1) {
   return toSurface(s, 48.5);
 }
 
-test('counts per night: 4 + 3 (n - 1) on normal, x0.6 easy, x1.4 hard', () => {
-  assert.deepEqual([1, 2, 3, 4, 5].map((n) => nightCount(n)), [4, 7, 10, 13, 16]);
-  assert.deepEqual([1, 2, 3, 4, 5].map((n) => nightCount(n, 'easy')), [2, 4, 6, 8, 10]);
-  assert.deepEqual([1, 2, 3, 4, 5].map((n) => nightCount(n, 'hard')), [6, 10, 14, 18, 22]);
+test('counts per night: 5 + 4 (n - 1) on normal, x0.6 easy, x1.4 hard', () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map((n) => nightCount(n)), [5, 9, 13, 17, 21]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((n) => nightCount(n, 'easy')), [3, 5, 8, 10, 13]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((n) => nightCount(n, 'hard')), [7, 13, 18, 24, 29]);
 });
 
 test('kinds: only walkers on night 1, runners from night 2, brutes from night 3 (at least one)', () => {
@@ -48,8 +48,8 @@ test('at dusk the night is planned: one entry per zombie, in trees, waking one a
   setClock(s, s.cycle.len.day - s.cycle.len.dusk - 0.05);
   const ev = run(s, {}, 0.2);
   assert.equal(s.cycle.phase, 'dusk');
-  assert.equal(s.plan.length, 4);
-  assert.equal(ofType(ev, 'plan')[0].count, 4);
+  assert.equal(s.plan.length, 5);
+  assert.equal(ofType(ev, 'plan')[0].count, 5);
   for (const p of s.plan) assert.ok(p.tree >= 0 && p.tree < s.world.trees.length);
   const ats = s.plan.map((p) => p.at);
   assert.deepEqual(ats, [...ats].sort((a, b) => a - b));
@@ -66,9 +66,9 @@ test('the plan scales with the night number and the difficulty', () => {
     planNight(s);
     return s.plan.length;
   };
-  assert.deepEqual([1, 2, 3, 4].map((d) => counts({}, d)), [4, 7, 10, 13]);
-  assert.equal(counts({ difficulty: 'easy' }, 3), 6);
-  assert.equal(counts({ difficulty: 'hard' }, 3), 14);
+  assert.deepEqual([1, 2, 3, 4].map((d) => counts({}, d)), [5, 9, 13, 17]);
+  assert.equal(counts({ difficulty: 'easy' }, 3), 8);
+  assert.equal(counts({ difficulty: 'hard' }, 3), 18);
 });
 
 test('a zombie wakes in its tree, shows eyes for 1.5 s, then drops, lands and walks', () => {
@@ -162,9 +162,9 @@ test('a jumping player is not hit: the blow misses over their head', () => {
   assert.equal(ofType(ev, 'swipe')[0].hit, false);
 });
 
-test('kinds: walker hp 30 / 10 dmg, runner hp 18 / 6 dmg and fast, brute hp 80 / 20 dmg and slow', () => {
-  assert.deepEqual([K.walker.hp, K.walker.dmg, K.runner.hp, K.runner.dmg, K.brute.hp, K.brute.dmg], [30, 10, 18, 6, 80, 20]);
-  assert.ok(K.runner.speed > 2 * K.walker.speed && K.brute.speed < K.walker.speed);
+test('kinds: walker hp 40 / 10 dmg, runner hp 24 / 6 dmg and fast, brute hp 120 / 20 dmg and slow', () => {
+  assert.deepEqual([K.walker.hp, K.walker.dmg, K.runner.hp, K.runner.dmg, K.brute.hp, K.brute.dmg], [40, 10, 24, 6, 120, 20]);
+  assert.ok(K.runner.speed > 1.8 * K.walker.speed && K.brute.speed < K.walker.speed);
   for (const [kind, dmg] of [['runner', 6], ['brute', 20]]) {
     const s = night();
     const z = zombie(s, kind, 51);
@@ -175,7 +175,7 @@ test('kinds: walker hp 30 / 10 dmg, runner hp 18 / 6 dmg and fast, brute hp 80 /
   const fast = night(), slow = night();
   const r = zombie(fast, 'runner', 60), b = zombie(slow, 'brute', 60);
   run(fast, {}, 1); run(slow, {}, 1);
-  assert.ok(Math.abs((60 - r.x) - 2.6) < 0.1 && Math.abs((60 - b.x) - 0.8) < 0.1);
+  assert.ok(Math.abs((60 - r.x) - K.runner.speed) < 0.1 && Math.abs((60 - b.x) - K.brute.speed) < 0.1);
 });
 
 test('difficulty scales zombie damage', () => {
@@ -205,21 +205,21 @@ test('the player hits what is in front, in reach; fists 8 damage, a hit pushes t
   const z = zombie(s, 'walker', 49.6);
   s.player.face = 1;
   const ev = run(s, { attack: true }, 1 / 60);
-  assert.equal(z.hp, 22);
+  assert.equal(z.hp, 32);
   assert.equal(ofType(ev, 'hit')[0].dmg, 8);
   assert.ok(z.stun > 0);
-  run(s, {}, 0.25);
-  assert.ok(z.x > 49.6 + 0.35, `pushed to ${z.x}`);
+  run(s, {}, 0.14);
+  assert.ok(z.x > 49.6 + 0.15 && z.x < 49.6 + 0.3, `pushed to ${z.x}`);
   const back = night();
   const b = zombie(back, 'walker', 47.5);
   back.player.face = 1;
   run(back, { attack: true }, 1 / 60);
-  assert.equal(b.hp, 30, 'behind the player: not hit');
+  assert.equal(b.hp, 40, 'behind the player: not hit');
   const far = night();
   const f = zombie(far, 'walker', 52);
   far.player.face = 1;
   run(far, { attack: true }, 1 / 60);
-  assert.equal(f.hp, 30, 'out of reach');
+  assert.equal(f.hp, 40, 'out of reach');
 });
 
 test('weapons: damage and reach grow, and the swing takes 0.4 s', () => {
@@ -244,13 +244,14 @@ test('a longer weapon reaches a zombie that fists cannot', () => {
   }
 });
 
-test('a hit during the wind-up interrupts a walker but not a brute', () => {
-  for (const [kind, interrupted] of [['walker', true], ['brute', false]]) {
+test('a hit during the wind-up is cancelled only by a strong weapon (iron or gem sword) and never for a brute', () => {
+  for (const [kind, weapon, interrupted] of [['walker', 0, false], ['walker', 1, false], ['walker', 2, true], ['runner', 3, true], ['brute', 3, false]]) {
     const s = night();
-    const z = zombie(s, kind, 49.5, { phase: 'windup', t: 0.1 });
+    s.gear.weapon = weapon;
+    const z = zombie(s, kind, 49.5, { phase: 'windup', t: 0.1, hp: 500, maxHp: 500 });
     s.player.face = 1;
     run(s, { attack: true }, 1 / 60);
-    if (interrupted) assert.equal(z.phase, 'walk', kind); else assert.equal(z.phase, 'windup', kind);
+    if (interrupted) assert.equal(z.phase, 'walk', `${kind} ${weapon}`); else assert.equal(z.phase, 'windup', `${kind} ${weapon}`);
   }
 });
 
@@ -320,6 +321,6 @@ test('a whole night: the zombies come and the player can survive with some skill
     step(s, {});
     woke += ofType(s.events, 'wake').length; drops += ofType(s.events, 'drop').length;
   }
-  assert.equal(woke, 4);
-  assert.equal(drops, 4);
+  assert.equal(woke, 5);
+  assert.equal(drops, 5);
 });

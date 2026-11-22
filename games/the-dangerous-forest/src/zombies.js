@@ -52,7 +52,7 @@ export const eyesIn = (s, treeId) => s.plan.filter((p) => p.tree === treeId).len
 
 function wake(s, pl) {
   const tree = s.world.trees[pl.tree], k = Z.kinds[pl.kind], n = s.night.n;
-  const hp = Math.round(k.hp * (1 + Z.hpPerNight * Math.max(0, n - 3)));
+  const hp = Math.round(k.hp * (1 + Z.hpPerNight * Math.max(0, n - 1)));
   const z = {
     id: pl.id, kind: pl.kind, tree: tree.id, x: tree.x, y: tree.h, face: 1, phase: 'eyes', t: 0, hp, maxHp: hp,
     dmg: k.dmg * diffOf(s).damage, kv: 0, stun: 0, vy: 0, landX: tree.x, hurtT: 0,
@@ -74,7 +74,8 @@ export function hitZombies(s, w) {
     emit(s, { type: 'hit', id: z.id, kind: z.kind, dmg: w.dmg, x: z.x, hp: Math.max(0, z.hp) });
     if (z.hp <= 0) continue;
     z.kv = p.face * w.knock * k.knock * Z.knockDecay;
-    if (z.kind !== 'brute' && (z.phase === 'windup' || z.phase === 'walk' || z.phase === 'recover')) { z.stun = Z.stun; z.phase = 'walk'; }
+    // a walker or runner is staggered by a hit (a blow in the making is cancelled only by a strong weapon); a brute never is
+    if (z.kind !== 'brute' && (z.phase === 'walk' || z.phase === 'recover' || (z.phase === 'windup' && w.dmg >= Z.interruptDmg))) { z.stun = Z.stun; z.phase = 'walk'; }
   }
   if (n) killDead(s);
   return n;

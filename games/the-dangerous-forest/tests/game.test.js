@@ -77,7 +77,7 @@ test('nightfall=lockin: still in the mine when night falls, the stone shuts you 
   toMine(s, 50, 6);
   toDusk(s);
   run(s, {}, 0.2);
-  assert.equal(s.plan.length, 4, 'dusk planned zombies');
+  assert.equal(s.plan.length, 5, 'dusk planned zombies');
   toNight(s);
   const ev = run(s, {}, 0.2);
   assert.equal(ofType(ev, 'lockin').length, 1);
@@ -126,7 +126,7 @@ test('nightfall=pullout: the smith hauls the player up to the camp, who then fig
   assert.equal(s.player.mode, 'surface');
   assert.equal(s.player.x, CFG.world.camp.arriveX);
   assert.equal(s.fast, false);
-  assert.equal(s.plan.length, 4, 'the zombies come');
+  assert.equal(s.plan.length, 5, 'the zombies come');
   assert.equal(s.chest.iron, 4, 'what was carried is stored');
   assert.equal(s.stone.state, 'closing');
 });

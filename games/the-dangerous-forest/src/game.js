@@ -6,7 +6,7 @@
 //   camp, vault }, player, pack, chest, gear, stone { state: 'open' | 'closing' | 'closed' | 'opening', t: 0..1 }, zombies,
 //   plan, loot, night { n, count, skipped }, stats { gems, kills, deepest }, score, bonus, treasure, fast (the night passes at
 //   8x: shut in or fainted), fainted, saidLegend, nextId, seenKey, events, ended, endReason ('won' | 'forest' | null), summary.
-//   player: { mode: 'surface' | 'mine', x, y, vx, vy, face, hp, maxHp, iframes, hurtT, cd, swing, hintCd, move, dig, fall,
+//   player: { mode: 'surface' | 'mine', x, y, vx, vy, face, hp, maxHp, iframes, hurtT, cd, swing, hintCd, hold, move, dig, fall,
 //     climbing, recall, potions, ladders } -- surface: x tiles, y height above the floor; mine: integer tile (see mine.js).
 // The input: held booleans { left, right, up, down, attack, jump } plus edges { attackPressed, jumpPressed, interactPressed,
 // ladderPressed, potionPressed } and { recallHeld }; any of them may be missing.
@@ -41,7 +41,7 @@ export function createGame(flags = DEFAULT_FLAGS, seed = null) {
     cycle: createCycle(flags.cycle), world: createWorld(seed),
     player: {
       mode: 'surface', x: CAMP.arriveX, y: 0, vx: 0, vy: 0, face: 1, hp: CFG.player.hp, maxHp: CFG.player.hp,
-      iframes: 0, hurtT: 0, cd: 0, swing: 0, hintCd: 0, move: null, dig: null, fall: 0, climbing: false, recall: 0,
+      iframes: 0, hurtT: 0, cd: 0, swing: 0, hintCd: 0, hold: 0, move: null, dig: null, fall: 0, climbing: false, recall: 0,
       potions: 0, ladders: 0,
     },
     pack: emptyItems(), chest: emptyItems(), gear: { pick: 0, weapon: 0, armour: 0, lantern: 1, key: false },
