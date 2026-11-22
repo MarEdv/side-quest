@@ -131,7 +131,7 @@ export const STRINGS = {
     hudDoor: 'Valvdörren: {dir}', dirLeft: 'åt vänster', dirRight: 'åt höger', dirDown: 'rakt under dig', dirHere: 'här',
     phase_day: 'Dag', phase_dusk: 'Skymning', phase_night: 'Natt',
     pauseBtn: 'Paus (P)', soundBtn: 'Ljud',
-    pick_0: 'Träspade', pick_1: 'Stenhacka', pick_2: 'Järnhacka', pick_3: 'Ädelstenshacka',
+    pick_0: 'Trähacka', pick_1: 'Stenhacka', pick_2: 'Järnhacka', pick_3: 'Ädelstenshacka',
     weapon_fists: 'Nävar', weapon_club: 'Påk', weapon_ironSword: 'Järnsvärd', weapon_gemSword: 'Ädelstenssvärd',
     armour_0: 'Ingen rustning', armour_1: 'Barkrustning', armour_2: 'Järnrustning', armour_3: 'Ädelstensrustning',
     lantern_1: 'Liten lykta', lantern_2: 'Lykta', lantern_3: 'Stark lykta', keyOwned: 'Valvnyckel',

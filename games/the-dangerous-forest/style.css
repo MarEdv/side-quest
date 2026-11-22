@@ -112,5 +112,5 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 @media (max-width: 560px) { .lbl { display: none; } .chip { padding: 4px 9px; } #hudBelt .chip { padding: 2px 7px; } }
 @media (max-height: 460px) {
   .toast { font-size: 12px; padding: 3px 10px; } .lbl { display: none; }
-  #toasts { left: calc(8px + var(--safe-l)); transform: none; top: calc(76px + var(--safe-t)); align-items: flex-start; width: 40vw; }
+  #toasts { left: calc(8px + var(--safe-l)); transform: none; top: var(--toast-t); align-items: flex-start; width: 40vw; }
 }
