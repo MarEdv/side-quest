@@ -20,8 +20,9 @@ lies a sealed prize room full of treasure. Canvas 2D drawn with code (no image f
 - The game pauses when the window loses focus or the page is hidden, and while the smith's panel is open.
 
 ## Saving
-The game saves itself at every dawn and when you quit to the title; the title then offers **Continue (day n)**. A finished
-game deletes its save. The five best scores stay on the device. Games with `debug=1` are neither saved nor recorded.
+The game saves itself at every dawn and when you quit to the title; the title then offers **Continue (day n)**. New game
+replaces the save at once; a finished game deletes it. The five best scores stay on the device (a game that scored 0
+is not listed). Games with `debug=1` are neither saved nor recorded.
 
 ## Feature flags
 Append to the URL, e.g. `?cycle=short&climb=ladders&seed=42`. Full table in [docs/FLAGS.md](docs/FLAGS.md): `cycle`

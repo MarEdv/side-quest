@@ -321,3 +321,58 @@ the `pullout` and `climb=ladders` flags in the browser, the Jump button on the s
 **Known gaps:** from the surface the underground is a black band (nothing is drawn below the camp until seen); the world's
 edge forest is a dark wall that is only drawn, not a physical obstacle other than the clamp in `surface.js`; the title card
 scrolls on 800 px tall screens because of the six how-to lines.
+
+## D17 — 2026-11-22 — Independent verification: method, findings, fixes, what stays open
+- **Method:** code review of every `src/`, `tests/` and `tools/` file against `REQUIREMENTS.md`, `FLAGS.md` and the state
+  contract (D8, D10); `npm test` here (139 pass before, 140 after) and at the root (all pass); `node tools/sim.mjs --seeds 10`
+  for default flags and again with `climb=ladders`, `nightfall=pullout` and `death=hard` (within the D11 numbers: normal idle
+  0/10, sloppy 9/10 on day 7.0, good 10/10 on day 5.5; health lost per night easy < normal < hard for both bots; ladders good
+  8/10 on day 7.5; pullout identical to lockin; death=hard idle dies on night 1). Then headless Google Chrome 158 over CDP
+  (its own profile, HTTP cache off), the repo root served by `python3 -m http.server 8124`, real key, mouse and touch events
+  wherever possible (debug only to give materials, jump the clock or move the player to a place), every screenshot looked at.
+- **Seen working in Chrome:** the launcher's sixth card in EN and SV opening the game with `?lang=` and Back to games returning
+  (PR-12); `nightfall=pullout` (in the mine at nightfall: hauled to the camp, pack stored, toast); `climb=ladders` (W does
+  nothing in a dug shaft; 5 ladders made in the smith panel, placed with L and the touch Ladder button, climbed); an 8-tile fall
+  by a real D press (-40 and its toast); three J presses chopping a tree and the stump standing again at dusk; a potion brewed
+  in the panel and drunk with Q; the soft faint (lying by the hut after fix 2, overlay, half the pack lost, chest kept, dawn
+  with full health); runners and brutes on night 3, a brute killed with its heart on the ground; the full win path (diamond,
+  iron, teeth and heart given by debug, the key and a potion made with the panel's Make buttons, the door chip, the door dug
+  with S, the prize room, the end screen); D, J, Esc (pause, resume, closing the smith); pause on a real tab switch (the page
+  hidden) and the clock standing still through a 5 s pause; quitting, reloading and Continue restoring the quit position;
+  `localStorage` blocked and every write refused (the game plays, the title and end screens say it is not kept); EN and SV on
+  the title, smith panel, pause, HUD, toasts and end screen; 1280x800, 1024x768, 390x844 (DPR 2, touch: D-pad incl. sliding,
+  Jump on the surface, multi-touch walk + attack, Smith, Ladder, Camp, ⏸) and 844x390. **A real-time run without debug on
+  `cycle=short`:** walked to the shaft, dug, paused 5 s, R back to camp, dusk, the stone, a night fought with Space, a faint in
+  the last seconds, dawn of day 2 at 99 s wall clock, the save holding day 2. No console errors or exceptions in any run.
+- **Findings fixed:**
+  1. `26e23b3` (high) Holding Space while dying auto-repeated into the end screen, and letting go pressed the focused Play
+     again: the end screen was skipped and a new game started. Repeated Space / Enter keydowns are swallowed while a menu is
+     open; a fresh press still works (seen both ways).
+  2. `c9884a3` (medium) A fainted player stood at the hut drawn white all night: the fast night never counted the hurt flash
+     down. `faint()` clears the timers (test), and the fainted player is drawn lying down.
+  3. `6485d9e` (medium, owner requirement PR-7) The stone rolled by itself while the smith kept hammering. He now walks to it
+     at the end of dusk, pushes it over the entrance from the right, walks back, and pushes it away from the left at dawn.
+  4. `76a9e40` (medium, PR-11) With the fog on, the moment of winning showed only the lantern's circle of the prize room. The
+     room's glow now pushes the dark back over 1.2 s, so the whole hoard shows behind the end screen.
+  5. `7daffe3` (medium, reported by the implementer) New game kept an older save, so Continue could bring back a game the
+     player had left. A New game now deletes it at once (not with `debug`). Supersedes that sentence of D15.
+  6. `d10efd0` (low, reported) A run that scored 0 (e.g. `death=hard` on night 1) entered the best scores. **Decision:** it is
+     not recorded (`recordRun`, test; S-4 text says so). Alternative: keep it as a "you played" entry; the list is for scores.
+  7. `138181f` (low, reported) The title card scrolled at 1280x800 (more with Continue and five scores), and on a 390x844 phone
+     the Continue / New game buttons were below the fold under six how-to lines. Wide screens now put how to play beside the
+     menu and the scores (no scroll at 1280x800 or 1024x768 in EN and SV); narrow screens show the buttons right under the
+     tagline. The same commit adds the storage note on the title (S-4 asked for it there too) and makes the debug line the last
+     row of the HUD stack, so it never covers a chip (reported).
+  8. `cc12a1e` (low) The smith's list is taller than the panel and the potion and the vault key sit at the bottom, so a ready
+     recipe could be out of sight. The panel opens scrolled to the first recipe that can be made; the tier order is kept.
+  9. `184e581` (low) The Swedish wooden pickaxe was "Träspade" (a spade); now "Trähacka". On short landscape screens the toasts
+     sat at a fixed 76 px and covered the debug line; they now follow the HUD's height there too.
+- **Open, not fixed (for the owner):**
+  - How to play speaks of the arrow keys and Space also on touch devices (the touch controls line under it is right).
+  - Walkers and runners differ only by size and colour; at night, at a distance, they are easy to mix up (by design so far).
+  - The `regrow` event of the hand-off contract is never emitted (the trees regrow at `dusk`; nothing listens to `regrow`).
+  - The moon can sink below the treeline late at night and peeks out between the far pines (cosmetic).
+  - A zombie that is mid-drop at dawn would walk back to its tree in the air (cannot happen with the current wake plan, which
+    wakes every zombie in the first half of the night).
+- **Not verified:** real phones and fingers, Safari and Firefox, sound by ear (V-3), 60 fps on a mid-range phone (headless ran
+  at 60), a full 25-minute game in real time, a screen reader.
