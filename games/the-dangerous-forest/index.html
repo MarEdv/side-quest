@@ -10,6 +10,118 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <p>The Dangerous Forest: the game's browser layer is still being built.</p>
+  <canvas id="game" aria-label="The Dangerous Forest game view" data-i18n-aria="canvas"></canvas>
+
+  <div id="hud" hidden>
+    <div id="hudTop">
+      <span class="chip" id="hudDay"></span>
+      <span class="chip" id="hudClock" role="img">
+        <span class="track"><span id="clockDot"></span></span>
+        <span id="clockText"></span>
+      </span>
+      <span class="chip" id="hudHealth" role="img"><span class="bar"><i id="hpFill"></i></span><span id="hpText"></span></span>
+      <span class="chip" id="hudScore"></span>
+    </div>
+    <div id="hudBelt"></div>
+    <div id="hudBtns">
+      <button class="icon-btn" id="skipBtn" type="button" hidden>🌆</button>
+      <button class="icon-btn" id="fastBtn" type="button" hidden>4×</button>
+      <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause (P)" data-i18n-aria="pauseBtn" data-i18n-title="pauseBtn">⏸</button>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="toasts" role="status" aria-live="polite"></div>
+    <div id="debugLine"></div>
+  </div>
+
+  <div id="touch" hidden>
+    <div id="dpad" aria-hidden="true">
+      <button type="button" data-d="up" tabindex="-1" aria-label="Up" data-i18n-aria="btnUp">▲</button>
+      <button type="button" data-d="left" tabindex="-1" aria-label="Left" data-i18n-aria="btnLeft">◀</button>
+      <button type="button" data-d="right" tabindex="-1" aria-label="Right" data-i18n-aria="btnRight">▶</button>
+      <button type="button" data-d="down" tabindex="-1" aria-label="Down" data-i18n-aria="btnDown">▼</button>
+    </div>
+    <div id="actions">
+      <div id="ctxBtns">
+        <button type="button" id="smithBtn" class="ctx" tabindex="-1" hidden data-i18n="btnSmith">Smith</button>
+        <button type="button" id="ladderBtn" class="ctx" tabindex="-1" hidden data-i18n="btnLadder">Ladder</button>
+        <button type="button" id="potionBtn" class="ctx" tabindex="-1" hidden data-i18n="btnPotion">Potion</button>
+        <button type="button" id="recallBtn" class="ctx" tabindex="-1" hidden data-i18n="btnRecall">Camp</button>
+      </div>
+      <div id="mainBtns">
+        <button type="button" id="jumpBtn" class="act" tabindex="-1" aria-label="Jump" data-i18n-aria="btnJump">⬆</button>
+        <button type="button" id="attackBtn" class="act" tabindex="-1" aria-label="Attack" data-i18n-aria="btnAttack">⚔</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="title" class="screen">
+    <div class="card">
+      <div id="langSwitch" class="lang" role="group" aria-label="Language" data-i18n-aria="language">
+        <button type="button" id="lang-en" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-sv" data-lang="sv" lang="sv" aria-pressed="false">SV</button>
+      </div>
+      <h1>🌲 The Dangerous Forest</h1>
+      <p class="tag" data-i18n="tagline">Dig for gems by day, fight the zombies by night.</p>
+      <h3 data-i18n="howtoTitle">How to play</h3>
+      <ul class="howto">
+        <li data-i18n="howto1"></li>
+        <li data-i18n="howto2"></li>
+        <li data-i18n="howto3"></li>
+        <li data-i18n="howto4"></li>
+        <li data-i18n="howto5"></li>
+        <li data-i18n="howto6"></li>
+      </ul>
+      <div class="menu">
+        <button class="big" id="continueBtn" type="button" hidden></button>
+        <button class="big" id="startBtn" type="button" data-i18n="start">New game</button>
+        <a class="big secondary linkbtn" id="backLink" href="../../" data-i18n="back">Back to games</a>
+      </div>
+      <div id="bestScores"></div>
+      <p id="controlsHelp" class="small"></p>
+      <p id="flagsLine" class="small"></p>
+    </div>
+  </section>
+
+  <section id="smith" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="smithTitle">
+    <div class="card wide">
+      <h2 id="smithTitle" data-i18n="smithTitle">The smith</h2>
+      <p class="smithline" id="smithLine"></p>
+      <h3 data-i18n="smithChest">The smith's chest</h3>
+      <div id="chestList" class="chest"></div>
+      <ul id="recipeList" class="recipes"></ul>
+      <div class="menu">
+        <button class="big" id="smithCloseBtn" type="button"><span data-i18n="smithClose">Close</span> <kbd>E</kbd></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pause" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="card">
+      <h2 id="pauseTitle" data-i18n="paused">⏸ Paused</h2>
+      <div class="menu">
+        <button class="big" id="resumeBtn" type="button" data-i18n="resume">Resume</button>
+        <button class="big secondary" id="soundBtn" type="button">Sound: on</button>
+        <button class="big secondary" id="quitBtn" type="button" data-i18n="quit">Quit to title</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="card">
+      <h2 id="endTitle"></h2>
+      <p class="small" id="endText"></p>
+      <p class="endscore"><span class="endlbl" data-i18n="endScore">Score</span> <b id="endScore"></b></p>
+      <div class="stats" id="endStats"></div>
+      <p class="best" id="endRank"></p>
+      <p class="small" id="endNote" hidden></p>
+      <div id="endBest"></div>
+      <div class="menu row2">
+        <button class="big" id="againBtn" type="button" data-i18n="again">Play again</button>
+        <button class="big secondary" id="endTitleBtn" type="button" data-i18n="title">Title</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
