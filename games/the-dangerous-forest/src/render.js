@@ -503,7 +503,9 @@ export function createRenderer(canvas) {
       else if (p.climbing || (mv && mv.kind === 'climb')) { const a = Math.sin((mv ? mv.t : t) * 14); armF = 2.9 + a * 0.2; armB = 2.9 - a * 0.2; legs = a * 0.5; toolFn = null; }
     }
     const blink = p.iframes > 0 && Math.floor(t * 18) % 2 === 0;
-    g.save(); g.globalAlpha = blink ? 0.5 : 1; g.translate(x, y); g.scale(p.face * h, h);
+    g.save(); g.globalAlpha = blink ? 0.5 : 1; g.translate(x, y);
+    if (s.fainted) { g.translate(-0.8 * p.face, -0.16); g.rotate(p.face * Math.PI / 2); armF = 0.2; armB = 0.1; legs = 0; wide = 0; bob = 0; toolFn = null; } // fainted: lying by the hut
+    g.scale(p.face * h, h);
     figure(g, {
       skin: '#f2c9a1', hair: s.gear.armour >= 2 ? null : '#5a3a1e', helm: s.gear.armour === 2 ? '#8e97a4' : s.gear.armour === 3 ? '#2fcfb2' : null,
       shirt: SHIRT[s.gear.armour], pants: '#3b3550', sleeve: SHIRT[s.gear.armour], pauldron: s.gear.armour === 1 ? '#6b4a22' : s.gear.armour >= 2 ? (s.gear.armour === 3 ? '#7ff5dc' : '#d4dae4') : null,

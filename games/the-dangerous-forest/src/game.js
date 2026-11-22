@@ -106,6 +106,7 @@ function faint(s) {
   }
   clearAll(s);
   p.mode = 'surface'; p.x = CAMP.arriveX; p.y = 0; p.vx = 0; p.vy = 0; p.move = null; p.dig = null; p.fall = 0; p.hp = 1;
+  p.hurtT = 0; p.iframes = 0; p.swing = 0; p.recall = 0; p.climbing = false; // the timers stop during the fast night: no hurt flash all night
   s.fainted = true; s.fast = true;
   emit(s, { type: 'faint', lost });
 }

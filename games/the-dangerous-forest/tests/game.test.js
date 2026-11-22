@@ -152,7 +152,7 @@ test('death=soft: fainting loses half of what is carried (not the chest), the ni
   s.pack.iron = 5; s.pack.wood = 1; s.pack.teeth = 4;
   s.chest.iron = 7;
   toSurface(s, 30);
-  s.player.hp = 0;
+  s.player.hp = 0; s.player.hurtT = 0.3; s.player.iframes = 0.9; // as just after the blow
   const ev = run(s, {}, 1 / 60);
   assert.equal(ofType(ev, 'faint').length, 1);
   assert.deepEqual(items(s.pack), { iron: 3, wood: 1, teeth: 2 });
@@ -162,6 +162,8 @@ test('death=soft: fainting loses half of what is carried (not the chest), the ni
   assert.equal(s.fainted, true);
   assert.equal(s.zombies.length, 0);
   assert.equal(s.player.x, CFG.world.camp.arriveX);
+  assert.equal(s.player.hurtT, 0, 'no hurt flash frozen over the fast night (D17)');
+  assert.equal(s.player.iframes, 0);
   assert.equal(s.ended, false);
   const rest = runUntil(s, {}, (st) => !st.fast, 20);
   assert.equal(ofType(rest, 'dawn').length, 1);
