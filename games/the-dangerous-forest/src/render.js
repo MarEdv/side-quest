@@ -398,8 +398,24 @@ export function createRenderer(canvas) {
     g.fillStyle = '#fff'; g.beginPath(); g.arc(m.x - 0.06, -0.26, 0.025, 0, TAU); g.arc(m.x + 0.05, -0.24, 0.02, 0, TAU); g.fill();
   }
 
-  function camp(g, s, t, night) {
-    const smith = { x: CAMP.smithX };
+  // Where the smith is (PR-7, DN-3, D17): at his anvil, except that he walks over to the big stone and pushes it over the
+  // entrance when night falls (from its right side), and pushes it away again at dawn (from its left side).
+  function smithAt(s) {
+    const c = s.cycle, D = c.len.day, T = D + c.len.night, st = s.stone, walk = 3;
+    const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k));
+    const stoneX = lerp(REST_X, CAMP.entranceX + 0.5, ease(st.t)), gap = STONE_R + 0.35;
+    const right = CAMP.entranceX + 0.5 + gap, left = CAMP.entranceX + 0.5 - gap, home = CAMP.smithX;
+    const go = (from, to, k) => ({ x: lerp(from, to, Math.min(1, Math.max(0, k))), face: to >= from ? 1 : -1, walk: true });
+    if (st.state === 'closing') return { x: stoneX + gap, face: -1, push: true };
+    if (st.state === 'opening') return { x: stoneX - gap, face: 1, push: true };
+    if (st.state === 'open' && c.phase === 'dusk' && c.t > D - walk) return go(home, REST_X + gap, (c.t - (D - walk)) / walk);
+    if (st.state === 'closed' && c.t >= D && c.t < D + CFG.stone.roll + walk) return go(right, home, (c.t - D - CFG.stone.roll) / walk);
+    if (st.state === 'closed' && c.t > T - walk) return go(home, left, (c.t - (T - walk)) / walk);
+    if (st.state === 'open' && c.day > 1 && c.t < CFG.stone.roll + walk) return go(left, home, (c.t - CFG.stone.roll) / walk);
+    return { x: home, face: 0 };
+  }
+
+  function camp(g, s, t) {
     // the hut: an open shed with a forge and an anvil
     g.fillStyle = '#241a12'; g.fillRect(43.6, -2.4, 3.9, 2.4);
     g.fillStyle = '#3b2c20'; g.fillRect(43.6, -2.4, 3.9, 0.3);
@@ -428,12 +444,19 @@ export function createRenderer(canvas) {
     g.fillStyle = '#6b4a2e'; g.fillRect(49.6, -1.85, 1.8, 0.06);
     g.strokeStyle = '#2b3036'; g.lineWidth = 0.03; g.beginPath(); g.moveTo(50.5, -1.63); g.lineTo(50.5, -1.3); g.stroke();
     g.fillStyle = '#ffb43c'; g.beginPath(); g.roundRect(50.38, -1.32, 0.24, 0.26, 0.05); g.fill();
-    // the smith
+  }
+
+  // The smith, drawn after the stone so he shows in front of it while he pushes it or walks past it.
+  function smithFigure(g, s, t, night) {
+    const smith = smithAt(s);
     const near = Math.abs(s.player.x - smith.x) < 5;
-    const face = s.player.mode === 'surface' && s.player.x < smith.x ? -1 : 1;
+    const face = smith.face || (s.player.mode === 'surface' && s.player.x < smith.x ? -1 : 1);
     const swingA = night ? 0.5 : 1.7 + 0.95 * Math.sin(t * 4.5);
-    g.save(); g.translate(smith.x, 0); g.scale(1.55 * face, 1.55);
-    figure(g, { skin: '#e0a878', beard: '#9a4a22', cap: '#6b2f1c', shirt: '#8a5a2c', apron: '#2f2f38', pants: '#3b3550', sleeve: '#8a5a2c', bodyW: 0.34, headR: 0.14, armF: swingA, armB: 0.35, tool: TOOLS.hammer, legs: 0, bob: near ? Math.sin(t * 4.5) * 0.006 : 0 });
+    const pose = smith.push ? { armF: 1.45, armB: 1.3, tool: null, legs: 0.35 + Math.sin(t * 6) * 0.15, lean: 0.22 }
+      : smith.walk ? { armF: 0.3 + Math.sin(t * 9) * 0.4, armB: 0.3 - Math.sin(t * 9) * 0.4, tool: TOOLS.hammer, legs: Math.sin(t * 9) * 0.55, lean: 0 }
+        : { armF: swingA, armB: 0.35, tool: TOOLS.hammer, legs: 0, lean: 0 };
+    g.save(); g.translate(smith.x, 0); g.rotate(pose.lean * face); g.scale(1.55 * face, 1.55);
+    figure(g, { skin: '#e0a878', beard: '#9a4a22', cap: '#6b2f1c', shirt: '#8a5a2c', apron: '#2f2f38', pants: '#3b3550', sleeve: '#8a5a2c', bodyW: 0.34, headR: 0.14, armF: pose.armF, armB: pose.armB, tool: pose.tool, legs: pose.legs, bob: near && !smith.walk ? Math.sin(t * 4.5) * 0.006 : 0 });
     g.restore();
   }
 
@@ -644,8 +667,9 @@ export function createRenderer(canvas) {
       for (let k = 0; k < 4; k++) for (const ex of [-0.2 + k * 0.7, WORLD_W + 0.2 - k * 0.7]) { ctx.fillStyle = k % 2 ? '#1c4724' : '#17391f'; ctx.fillRect(ex - 0.25, -9 + k, 0.5, 9 - k); ctx.beginPath(); ctx.arc(ex, -9 + k, 1.2, 0, TAU); ctx.fill(); }
       for (const tr of w.trees) if (tr.x > x0 - 3 && tr.x < x1 + 3) tree(ctx, tr, s, t);
       for (const m of w.mushrooms) if (m.present && m.x > x0 - 1 && m.x < x1 + 1) mushroom(ctx, m);
-      camp(ctx, s, t, night);
+      camp(ctx, s, t);
       stone(ctx, s, t);
+      smithFigure(ctx, s, t, night);
 
       // the evening: a tint over everything above the ground
       const c = skyAt(s.cycle);
