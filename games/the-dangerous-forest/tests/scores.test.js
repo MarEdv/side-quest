@@ -40,3 +40,13 @@ test('recordRun stores a score, skips debug runs, and loadScores reads it back',
   assert.deepEqual(loadScores(st).map((e) => e.score), [900, 100]);
   assert.ok(store.has(`the-dangerous-forest.${SCORES_KEY}`));
 });
+
+test('recordRun keeps a run that scored nothing out of the best scores (D17)', () => {
+  const store = new Map();
+  const st = createStorage({ getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) });
+  assert.equal(recordRun(st, { debug: false }, entry(0)), 0);
+  assert.equal(recordRun(st, { debug: false }, entry(-5)), 0);
+  assert.deepEqual(loadScores(st), []);
+  assert.equal(store.size, 0, 'nothing written');
+  assert.equal(recordRun(st, { debug: false }, entry(10)), 1);
+});

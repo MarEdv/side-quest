@@ -104,7 +104,7 @@ Sonnet implements, Haiku looks up docs; never ask the owner questions.
 | S-1 | Score = value of the gems in the chest and backpack + zombies defeated × 10 + the prize room's treasure + a bonus for winning in few days. | ✅ score in the HUD (gems in the chest, 10 per zombie), treasure and bonus on the end screen |
 | S-2 | The game saves itself at every dawn and when quitting to the title (localStorage, keys prefixed `the-dangerous-forest.`). The title screen offers **Continue** (day n) and **New game**. A finished game deletes the save. | ✅ quit saved, dawn saved in a real run, Continue (day n) restored it, a finished game deleted it |
 | S-3 | End screen (won or "The forest won"): score, days, gems found, zombies defeated, deepest layer reached, best upgrade of each kind. | ✅ won and "The forest won" end screens with all stats and the best gear |
-| S-4 | The 5 best scores are kept on the device and shown on the title and end screens. Storage failures never break the game; when the game cannot be kept, the title and end screens say so. Games with `debug` on are neither saved nor recorded. | ✅ a real death-hard run entered the list as #3; a debug run says it is not saved; the storage-failure note not seen |
+| S-4 | The 5 best scores are kept on the device and shown on the title and end screens. Storage failures never break the game; when the game cannot be kept, the title and end screens say so. Games with `debug` on are neither saved nor recorded. A game that scored 0 is not recorded either (D17). | ✅ a real death-hard run entered the list as #3; a debug run says it is not saved; the storage-failure note not seen |
 
 ### 3.9 Controls and platforms
 | ID | Requirement | Status |

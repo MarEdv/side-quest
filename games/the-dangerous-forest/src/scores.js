@@ -30,9 +30,10 @@ export function addScore(scores, entry) {
   return { scores: list.slice(0, MAX_SCORES), rank: pos < MAX_SCORES ? pos + 1 : 0 };
 }
 
-// Loads, adds and stores a finished game. Debug runs are not recorded (rank 0). Returns the rank.
+// Loads, adds and stores a finished game. Debug runs and runs that scored nothing are not recorded (rank 0, D17).
+// Returns the rank.
 export function recordRun(storage, flags, entry) {
-  if (flags.debug) return 0;
+  if (flags.debug || !(entry?.score > 0)) return 0;
   const { scores, rank } = addScore(storage.get(SCORES_KEY, []), entry);
   if (rank) storage.set(SCORES_KEY, scores);
   return rank;
