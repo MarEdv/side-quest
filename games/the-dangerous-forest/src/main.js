@@ -198,7 +198,7 @@ function collect(events) {
 
 // ---------- the loop
 let last = performance.now(), fpsFrames = 0, fpsT = 0, fps = 0, lastToastTop = 0;
-const belt = document.getElementById('hudBelt');
+const belt = document.getElementById('hudLeft');
 function frame(now) {
   requestAnimationFrame(frame);
   const real = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; // a long gap (tab switch, breakpoint) is cut

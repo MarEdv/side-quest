@@ -1,6 +1,6 @@
 // Short WebAudio sounds (V-3; browser-free itself: the kit's engine owns the AudioContext). This game's sound table over
 // src/kit/audio.js. Created lazily on the first user gesture; a missing or blocked AudioContext never breaks play (flag
-// `sound`). The names are the ones main.js plays for the game's events (D-29).
+// `sound`). The names are the ones main.js plays for the game's events (D14).
 import { createAudio as createEngine } from './kit/audio.js';
 
 export function createAudio({ enabled = true } = {}) {

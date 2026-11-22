@@ -74,7 +74,7 @@ export function createUI(h) {
     const gear = [t(`pick_${b.pick}`), t(`weapon_${b.weapon}`), t(`armour_${b.armour}`), t(`lantern_${b.lantern}`), b.key ? t('keyOwned') : ''].filter(Boolean).join(' · ');
     $('endStats').innerHTML = [
       stat(t('endDays'), s.days), stat(t('endGems'), s.gems), stat(t('endZombies'), s.kills), stat(t('endDeepest'), t(`layer_${s.deepest}`)),
-      s.won ? stat(t('endTreasure'), s.treasure + s.bonus, 'span2') : '', stat(t('endGear'), gear, 'span2'),
+      s.won ? stat(t('endTreasure'), s.bonus ? `${s.treasure} + ${s.bonus}` : s.treasure, 'span2') : '', stat(t('endGear'), gear, 'span2'),
     ].join('');
     $('endRank').textContent = debug ? t('debugRun') : rank ? t('newBest', { rank }) : '';
     $('endNote').textContent = t('notSaved'); $('endNote').hidden = debug || saved; // storage unavailable: the rank lives in memory only

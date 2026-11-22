@@ -213,3 +213,111 @@ hard    good    20/20   5.4   4.4    2972     74    30     5    27    12     0  
   take longer (10+ days is plausible), which `death=soft` and the smith's chest are there to forgive. The slate and basalt
   layers hold 5-7 sapphire clumps and 5 diamonds per world, so the vault key is never out of reach for a bot, but a
   human with `fog=true` and the first lantern will see less than the bot does (that is what the lantern upgrades are for).
+
+## D12 — 2026-11-22 — Browser layer: page, HUD and touch layout (V-2, K-2, V-5)
+- **Page.** `index.html` has the shared head shape (charset, viewport, title, description, theme-color, icon, stylesheet), one
+  full-window canvas and, over it, the HUD, the touch controls and four screens (title, smith, pause, end). All texts come from
+  `data-i18n` keys or from `t()` in `ui.js`; the language switch rebuilds whatever screen is open.
+- **HUD.** Top left, stacked so nothing overlaps on a phone: a row with the day, a clock chip (a small bar coloured day / dusk
+  / night for the real day length, with a ☀️ or 🌙 sliding along it, and the phase with the time left), the health bar with the
+  number, and the score; under it a belt of chips: what you carry (one chip per item, gems as coloured diamonds), the tier of
+  pickaxe / weapon / armour / lantern (the full name is the chip's `title`), the vault key, potions, ladders, in the mine the
+  layer and depth, the recall countdown while R is held, and once the key is made the direction of the vault door. Top right:
+  pause (and with `debug` a 4× and a "skip to dusk" button). A big "The night passes…" notice shows while `state.fast`.
+  Toasts hang under the HUD (their top follows its height), at most three, the same message is not stacked.
+- **Touch (K-2).** D-pad bottom left, read from where the finger is (both axes, so diagonals and sliding work without a new
+  touch); ⚔ and ⬆ bottom right; above them the context buttons: Smith when within reach of the smith, Ladder in the mine when
+  there is one to place, Potion when hurt and one is left, Camp (hold) in the mine or in the forest outside the camp by day.
+  ⬆ sends `up` and `jump`, so in the mine it climbs. They stay as small buttons on short landscape phones.
+- **Smith panel.** Opens on the game's `smith` event (E, or the Smith button), pauses the game. The chest as chips, then every
+  recipe in config order (which is tier order) with its description, cost (green / red against the chest), a status line
+  (made, make the earlier one first, missing …) and a Make button. Greyed buttons stay focusable (`aria-disabled`), so every
+  recipe can be read with the arrow keys; ↑ / ↓ move between the buttons, E or Esc closes. After a Make the panel redraws and
+  keeps the focus on that recipe.
+- **Title.** EN/SV, tagline, how to play (howto1..6), **Continue (day n)** only when a valid, non-debug save exists (then New
+  game is the secondary button), New game, Back to games (`backHref`), the five best scores, the controls hint (keys or touch)
+  and the flags line.
+- **Alternatives:** a hearts row (a bar reads better at 100 hp and fits the chip row); a bottom toolbar (it would cover the
+  touch buttons); Make buttons that disappear when not ready (the player could not see what is missing).
+
+## D13 — 2026-11-22 — Browser layer: rendering (V-1, W-5, MI-6)
+- **Units and camera.** The world is drawn in tile units (surface floor at y = 0, mine row r at y = r..r+1, a surface height h
+  at y = -h). One tile is a whole number of device pixels (18 x 12 tiles fit the window, clamped to 26..48 CSS px, times the
+  device pixel ratio up to 3), so tiles never show seams. The camera follows the player with a smooth lerp, is clamped to the
+  world, and on the surface keeps the floor 70 % down the screen so there is room for sky and treetops; underground it follows
+  the player down.
+- **Tiles are painted once.** Each (kind, layer, variant) is a small offscreen canvas painted with code the first time it is
+  needed (soil with crumbs and a root, stone with speckles and cracks, slate with thin layers, basalt with dark columns and a
+  purple sheen, iron specks, six gem shapes, bedrock, vault stone with gold mortar, the vault door, ladders), then blitted;
+  three variants per kind from `hash2(x, y, seed)`. Gems also twinkle with small stars. Dig progress is a crack overlay.
+- **Sprites.** The player, the smith and the zombies share one little skeleton (`figure()`), posed by arm angles and a leg
+  swing: the player wears the colour of the armour tier and holds the pickaxe in the mine or the weapon on the surface (swing
+  from `player.swing`, dig swing from `player.dig`); zombies are green, with big googly glowing eyes and two teeth (A-3), raise
+  both arms during the wind-up (by `z.t / windup`), throw them up when dropping and climb the trunk at dawn; brutes are bigger
+  and have a glowing patch on the chest; a hurt zombie flashes white and shows a small hit-point bar; a kill is a puff of
+  smoke. No blood.
+- **Sky and evening.** Colours are interpolated between keyframes (dawn, day, dusk, night) over the real cycle lengths; the sun
+  and the moon travel along an arc by the cycle time, stars twinkle at night. Two layers of pine silhouettes scroll with
+  parallax. Over everything above the ground goes a tint (reddish at dusk, blue at night); the forge, the entrance lantern
+  and the eyes are drawn after it with additive glows. The treetop eyes are drawn from `eyesIn(state, treeId)` (so a tree
+  with two zombies to wake shows two pairs), brighter through dusk; zombies in the `eyes` phase are not drawn as figures.
+- **The stone.** Always visible: it waits beside the entrance (x 54.3) and rolls over it with `stone.t` (eased, rotating
+  with the distance rolled), so DN-3 reads from a distance.
+- **Fog (MI-6).** One screen-sized canvas is filled dark below the floor line, a radial gradient is cut out around the player
+  (`destination-out`, radius = lantern radius, a little flicker), it is composed onto the scene, then every tile never seen is
+  painted black (the first four rows of the entrance shaft count as seen). Seen but unlit tiles stay dim. With `fog=0` none of
+  this is drawn. From the surface the mine is therefore black apart from the shaft: nothing there to see yet.
+- **Prize room.** Heaps of gold coins (taller at the walls), two chests with treasure, crowns, goblets and glittering gems,
+  with a warm glow, drawn over the 12 x 3 room (`vault`); the door is a locked metal plate with a keyhole.
+- **Not done:** no off-screen culling of sprites beyond a few tiles, no sprite atlas for figures (they are drawn with paths each
+  frame: cheap at this count); the title screen shows a still of the camp behind it, not an animation of anything else.
+
+## D14 — 2026-11-22 — Browser layer: sounds and effects (V-3)
+- `src/audio.js` holds the sound table on the kit's `tone()` (it uses no browser global itself, so it is not in
+  `browserModules`; the kit's `audio.js` is): `dig`, `gem`, `chop`, `swing`, `hit`, `drop` (a zombie jumps), `hurt`, `bell`
+  (three strokes at dusk), `roll` (eight low pulses for the stone), `craft`, `potion`, `win`, `faint`.
+- `main.js` maps events to sounds and toasts in one `switch` (after every step, also after a Make): `dusk` bell, `stone`
+  closing / opening roll, `swing`, `chop`, `hit` and `kill` hit, `drop`, `hurt`, `dig` (plus a quiet tick every 0.22 s while a
+  tile is being dug), `gem` and loot, `craft`, `potion`, `faint`, `win`. The same events spawn the visual effects in the
+  renderer (`renderer.fx`): smoke puffs for kills, rock chips for digging, sparks for gems and hits, wood chips for chopping,
+  gold sparks for the win, a short screen shake when hurt, a swinging bell at the hut at dusk.
+- **Not done:** no ambient forest sound or music (D9); nobody listened to the sounds (headless Chrome); the table was only
+  checked to start without errors after a real click.
+
+## D15 — 2026-11-22 — Browser layer: input and flow (K-1..K-3, S-2, S-4)
+- **Phases.** `title | play | pause | smith | ending | end`. The loop steps only in `play` (the smith panel, the pause screen and
+  the end screen all stop time). A win or a loss waits 2.6 s / 1.8 s (`ending`) before the end screen so the last moment and
+  its sound can be seen. Focus loss and a hidden page pause a running game (`blur`, `visibilitychange`).
+- **Edges.** `input.read()` hands out the edges (`attackPressed`, `jumpPressed`, `interactPressed`, `ladderPressed`,
+  `potionPressed`) once and clears them; later steps of the same frame get `held(inp)` without edges, so an edge reaches
+  exactly one `step()`, also at 4×. A frame that runs no step keeps them for the next one. While a menu is open nothing is
+  recorded. Keys and fingers are cleared when a menu opens, on blur and when the page is hidden.
+- **Keys.** The hand-off's `up` on the surface jumps, so ↑ / W has no separate jump; Space and J are attack (held and edge);
+  R held is `recallHeld`; E is `interactPressed`, and while the smith panel is open E closes it (as does Esc).
+- **Saving (S-2).** `serialize(state)` is stored under `save` at every `dawn` event (from the event loop, after the step) and
+  when quitting to the title from the pause screen; a game that ended deletes it. Continue restores it with the URL's flags
+  (`restore` keeps the saved game flags); a save that fails to restore is not offered. With `debug` on nothing is saved,
+  recorded or offered. The scores go through `recordRun`; a failing storage never breaks the end screen, which says so
+  (`notSaved`) when `storage.persistent` is false. Starting a New game does not delete an older save (it is replaced at the
+  first dawn or on quitting).
+- **Debug.** `?debug=1` adds the FPS / seed / day line, a 4× button, a "skip to dusk" button and `window.__game`
+  (`state`, `phase`, `flags`, `setSpeed(n)`, `steps(n, input)`, `skipToDusk()`); none of it exists without the flag.
+- **Alternatives:** saving on `pagehide` too (a mid-night state restores, but a half-fought night is a strange place to resume;
+  the spec says dawn and quit); a separate jump key (it would change the hand-off's contract).
+
+## D16 — 2026-11-22 — What the Chrome check covered, and the gaps
+Headless Google Chrome (CDP, cache disabled, root D-20) at 1280x800, 390x844 (DPR 2, touch emulation) and 844x390, with
+`?debug=1` and `window.__game` unless a row says "real run". Seen working: the title in EN and SV, Continue after quitting,
+the day surface (camp, smith with a swinging hammer, forge glow, trees, mushrooms, the stone beside the shaft), dusk with
+eyes in the treetops, night with the moon, the stone closing, zombies dropping, walking and winding up, a kill with its smoke
+and the loot, the smith's panel (greyed and ready rows, Make, arrow keys, E closing it), mining at several depths with and
+without fog, cracks while digging (real key hold), the vault door and the prize room, the win and its end screen, "The forest
+won", a lock-in night with the fast overlay, the back-to-camp countdown, the pause screen, chopping a tree to a stump,
+picking a mushroom, Q (potion), L (ladder), emulated touch (D-pad, attack, multi-touch walk + jump, the Smith button) and
+no console errors or warnings apart from the browser's autoplay notice before the first gesture.
+**Not checked:** sound by ear, a real phone or finger, Safari, real 60 fps on a mid-range phone (headless ran at 50-60 fps),
+the `pullout` and `climb=ladders` flags in the browser, the Jump button on the surface by touch, long-play stability
+(memory, a full 25-minute game), the title screen on very short landscape phones, and a screen reader.
+**Known gaps:** from the surface the underground is a black band (nothing is drawn below the camp until seen); the world's
+edge forest is a dark wall that is only drawn, not a physical obstacle other than the clamp in `surface.js`; the title card
+scrolls on 800 px tall screens because of the six how-to lines.

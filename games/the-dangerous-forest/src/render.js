@@ -101,14 +101,14 @@ function paintGem(g, kind, r) {
     g.fillStyle = c.c; g.beginPath(); g.moveTo(cx, cy - s * 0.7); g.lineTo(cx + s * 0.45, cy - s * 0.1); g.lineTo(cx, cy + s * 0.55); g.lineTo(cx - s * 0.45, cy - s * 0.1); g.closePath(); g.fill();
     g.fillStyle = c.l; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(cx - s * 0.25, cy - s * 0.45); g.lineTo(cx + s * 0.05, cy - s * 0.5); g.lineTo(cx - s * 0.1, cy - s * 0.05); g.closePath(); g.fill(); g.globalAlpha = 1;
   };
-  g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0.5, 0.5, 0.42, 0.4, 0, 0, TAU); g.fill(); // a hollow in the rock
-  crystal(0.5 + (r() - 0.5) * 0.12, 0.5 + (r() - 0.5) * 0.1, kind === TILE.DIAMOND ? 0.3 : 0.27);
-  if (kind !== TILE.DIAMOND && kind !== TILE.EMERALD) crystal(0.24 + r() * 0.1, 0.74 + r() * 0.08, 0.13);
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.ellipse(0.5, 0.52, 0.45, 0.42, 0, 0, TAU); g.fill(); // a hollow in the rock
+  crystal(0.5 + (r() - 0.5) * 0.12, 0.5 + (r() - 0.5) * 0.1, kind === TILE.DIAMOND ? 0.36 : 0.33);
+  if (kind !== TILE.DIAMOND && kind !== TILE.EMERALD) crystal(0.22 + r() * 0.1, 0.76 + r() * 0.06, 0.14);
 }
 
 function paintIron(g, r) {
   for (let i = 0; i < 7; i++) {
-    const x = 0.12 + r() * 0.76, y = 0.12 + r() * 0.76, s = 0.06 + r() * 0.07;
+    const x = 0.15 + r() * 0.7, y = 0.15 + r() * 0.7, s = 0.09 + r() * 0.08;
     g.fillStyle = r() < 0.5 ? '#b5643a' : '#8c4a2a'; g.beginPath(); g.ellipse(x, y, s, s * 0.8, r() * 3, 0, TAU); g.fill();
     g.fillStyle = '#d9a37e'; g.fillRect(x - s * 0.4, y - s * 0.5, s * 0.5, s * 0.3);
   }
@@ -383,9 +383,9 @@ export function createRenderer(canvas) {
     for (let k = 0; k < n && k < 3; k++) {
       const x = tr.x + (k - (Math.min(n, 3) - 1) / 2) * 0.75 + Math.sin(tr.id * 3 + k) * 0.1, y = -tr.h + 0.15 + (k % 2) * 0.35;
       const pulse = a * (0.75 + 0.25 * Math.sin(t * 5 + k * 2 + tr.id));
-      glow(g, x, y, 0.5, '255,230,60', pulse * 0.45);
-      g.fillStyle = `rgba(255,240,90,${pulse})`; g.beginPath(); g.ellipse(x - 0.12, y, 0.075, 0.1, 0, 0, TAU); g.ellipse(x + 0.12, y, 0.075, 0.1, 0, 0, TAU); g.fill();
-      g.fillStyle = `rgba(40,10,0,${pulse})`; g.fillRect(x - 0.135, y - 0.04, 0.03, 0.09); g.fillRect(x + 0.105, y - 0.04, 0.03, 0.09);
+      glow(g, x, y, 0.9, '255,230,60', pulse * 0.6);
+      g.fillStyle = `rgba(255,240,90,${pulse})`; g.beginPath(); g.ellipse(x - 0.16, y, 0.1, 0.14, 0, 0, TAU); g.ellipse(x + 0.16, y, 0.1, 0.14, 0, 0, TAU); g.fill();
+      g.fillStyle = `rgba(40,10,0,${pulse})`; g.fillRect(x - 0.18, y - 0.05, 0.04, 0.11); g.fillRect(x + 0.14, y - 0.05, 0.04, 0.11);
     }
   }
 
@@ -519,11 +519,11 @@ export function createRenderer(canvas) {
     const coin = (x, y, r) => { g.fillStyle = '#f2c230'; g.beginPath(); g.ellipse(x, y, r, r * 0.55, 0, 0, TAU); g.fill(); g.strokeStyle = '#b8860b'; g.lineWidth = 0.012; g.stroke(); };
     // heaps of gold coins along the floor: taller towards the walls
     for (let i = 0; i < w; i++) {
-      const hh = 0.35 + rnd(i, 7, v.x0) * 0.4 + (Math.abs(i - (w - 1) / 2) > 3.5 ? 0.55 : 0.05);
+      const hh = 0.55 + rnd(i, 7, v.x0) * 0.5 + (Math.abs(i - (w - 1) / 2) > 3.5 ? 0.85 : 0.1);
       const cx = x0 + i + 0.5;
       const gr = g.createLinearGradient(0, floor - hh, 0, floor); gr.addColorStop(0, '#ffe36a'); gr.addColorStop(1, '#b8860b');
-      g.fillStyle = gr; g.beginPath(); g.moveTo(cx - 0.75, floor); g.quadraticCurveTo(cx - 0.3, floor - hh * 1.25, cx, floor - hh); g.quadraticCurveTo(cx + 0.3, floor - hh * 1.25, cx + 0.75, floor); g.closePath(); g.fill();
-      for (let j = 0; j < 9; j++) coin(cx - 0.5 + rnd(i, j, 11) * 1.0, floor - 0.05 - rnd(i, j, 12) * hh * 0.85, 0.07 + rnd(i, j, 13) * 0.03);
+      g.fillStyle = gr; g.beginPath(); g.moveTo(cx - 0.85, floor); g.quadraticCurveTo(cx - 0.35, floor - hh * 1.2, cx, floor - hh); g.quadraticCurveTo(cx + 0.35, floor - hh * 1.2, cx + 0.85, floor); g.closePath(); g.fill();
+      for (let j = 0; j < 14; j++) { const f = rnd(i, j, 12); coin(cx + (rnd(i, j, 11) - 0.5) * 1.2 * (1 - f * 0.8), floor - 0.05 - f * hh * 0.85, 0.07 + rnd(i, j, 13) * 0.03); }
     }
     // chests, a crown, goblets and loose gems on top
     const chest = (cx) => {
@@ -603,11 +603,11 @@ export function createRenderer(canvas) {
     // the fog: dim everything underground, cut a soft hole round the lantern, black out what was never seen (MI-6)
     if (fog && y1 >= 0 && floorY < H) {
       dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.globalCompositeOperation = 'source-over'; dctx.clearRect(0, 0, W, H);
-      dctx.fillStyle = 'rgba(2,3,10,.68)'; dctx.fillRect(0, Math.max(0, floorY), W, H);
+      dctx.fillStyle = 'rgba(2,3,10,.8)'; dctx.fillRect(0, Math.max(0, floorY), W, H);
       if (p.mode === 'mine') {
         const d = drawPos(p), cx = ox + (d.x + 0.5) * U, cy = oy + (d.y + 0.5) * U, r = (lanternRadius(s) + 0.5) * (1 + 0.012 * Math.sin(t * 7)) * U;
         const gr = dctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-        gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.55, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.4, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
         dctx.globalCompositeOperation = 'destination-out'; dctx.fillStyle = gr; dctx.fillRect(cx - r, cy - r, r * 2, r * 2); dctx.globalCompositeOperation = 'source-over';
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dark, 0, 0);
@@ -638,7 +638,7 @@ export function createRenderer(canvas) {
       // glowing things on top of the tint: the forge, the lantern, the eyes in the treetops
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       glow(ctx, 44.65, -0.45, 2.4, '255,140,40', 0.38 + 0.12 * Math.sin(t * 9));
-      glow(ctx, 50.5, -1.2, 1.8, '255,190,90', night || s.cycle.phase === 'dusk' ? 0.4 : 0.15);
+      glow(ctx, 50.5, -1.5, 1.5, '255,190,90', night || s.cycle.phase === 'dusk' ? 0.26 : 0.1);
       ctx.restore();
       if (s.cycle.phase !== 'day') {
         const a = s.cycle.phase === 'dusk' ? 0.4 + 0.5 * ((s.cycle.t - (s.cycle.len.day - s.cycle.len.dusk)) / s.cycle.len.dusk) : 1;
@@ -650,7 +650,7 @@ export function createRenderer(canvas) {
     if (floorY < H) {
       for (const l of s.loot) loot(ctx, l, t);
       for (const z of s.zombies) zombie(ctx, z, s, t);
-      if (night && p.mode === 'surface') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, p.x, -p.y - 0.9, 3.2, '255,200,120', 0.22); ctx.restore(); }
+      if (night && p.mode === 'surface') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, p.x, -p.y - 0.9, 2.6, '255,200,120', 0.1); ctx.restore(); }
     }
     player(ctx, s, t);
 
