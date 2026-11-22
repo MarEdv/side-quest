@@ -11,6 +11,7 @@ A collection of small single-player browser games about getting distracted, behi
 | [Gem Miner](games/gem-miner/) | Dig for gems, buy better hatchets and find the Diamond of Your Dreams. |
 | [Train Attendant](games/train-attendant/) | Keep a train full of passengers happy while the train manager radios you side quests. |
 | [The Driver](games/the-driver/) | Three minutes behind the wheel, first person: weave through the traffic from afternoon to night. |
+| [The Dangerous Forest](games/the-dangerous-forest/) | Mine gems by day, fight the zombies that drop from the trees by night, upgrade at the smith's and find the prize room. |
 
 Install it as an app with the **Install app** button (Chrome, Edge, Android), or on iPhone / iPad via Share > **Add to Home
 Screen**. Games open inside the app.

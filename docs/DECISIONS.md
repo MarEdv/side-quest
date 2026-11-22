@@ -423,3 +423,25 @@ Wave 6 (S-11, S-12, S-15) is done, which completes every P1 and P2 task in `docs
   this log change.
 - **Who did what:** Opus planned the game and verifies it; Haiku fetched the pseudo-3D rendering references; Sonnet
   subagents implemented the logic and the browser layer.
+
+### D-24 — Sixth game: The Dangerous Forest (2026-11-22)
+- **Chosen:** a new game at `games/the-dangerous-forest/`, a side-view game (owner: a forest with a mine; mine gems by
+  day; zombies that live in the trees and jump down at night; a smith who makes and upgrades tools and weapons from what
+  the player gathers and who pushes a big stone over the mine entry when the zombies come; a prize room in the mine full
+  of valuable items). Added the way `docs/ADDING-A-GAME.md` describes: own folder, `game.json` (order 6, icon 🌲), the
+  same six kit modules as the newer games, the shared page shell (T-4), Back to games (T-5), EN/SV (L-9), the
+  conventions check (T-3: the test's list of games now has six). Its own requirements, decisions and flags live in its
+  `docs/`.
+- **Aligned on purpose:** fixed 1/60 s timestep and "losing focus pauses" (S-16); a deterministic seeded simulation
+  with balance bots and a balance test (as Train Attendant and The Driver); autosave with Continue (as Gem Miner), because
+  a game lasts several in-game days (~20–28 minutes).
+- **Kept apart from Gem Miner on purpose:** both dig for gems, so this one is a side view with a day/night loop rather
+  than a second top-down digger (the game's D2). No code is shared beyond the kit (rule 4).
+- **Gaps left:** no service worker / offline and not installable on its own (S-17 is still an owner decision); not
+  tried on a real phone or in Safari; no music or ambient sound (the kit's audio engine only plays short tones, as The
+  Driver reported in D-23). The repo has no shared browser-check harness: every game's Chrome checks are throwaway CDP
+  scripts, so they cannot be re-run in CI; a zero-dependency `tools/` harness would close that.
+- **No launcher change:** the registry picks the game up; only `games.json`, the README table, the conventions test and
+  this log change.
+- **Who did what:** Opus planned the game and verifies it; Haiku fetched the Canvas / Pointer Events references; Sonnet
+  subagents implemented the logic and the browser layer.
