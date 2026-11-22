@@ -31,6 +31,10 @@ export function createUI(h) {
     for (const s of SCREENS) $(s).hidden = s !== name;
     const first = { title: $('continueBtn').hidden ? 'startBtn' : 'continueBtn', smith: 'smithCloseBtn', pause: 'resumeBtn', end: 'againBtn' }[name];
     if (first) $(first).focus({ preventScroll: true });
+    if (name === 'smith') { // the list is longer than the panel: show the first recipe that can be made now (D17)
+      const list = $('recipeList'), ready = list.querySelector('li.ready');
+      list.scrollTop = ready ? Math.max(0, ready.offsetTop - list.offsetTop - 6) : 0;
+    }
   }
   function hide() { current = null; for (const s of SCREENS) $(s).hidden = true; document.activeElement?.blur?.(); }
 
