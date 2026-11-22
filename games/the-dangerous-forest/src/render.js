@@ -242,6 +242,9 @@ const ZOMBIE = {
 };
 
 // ---- the renderer
+// The vault block and a tile round it (lit up once the prize room is found).
+const inVault = (v, x, y) => x >= v.x0 - 1 && x <= v.x1 + 1 && y >= v.y0 - 1 && y <= v.roomY1 + 1;
+
 export function createRenderer(canvas) {
   const ctx = canvas.getContext('2d');
   const dark = document.createElement('canvas'), dctx = dark.getContext('2d');
@@ -249,7 +252,7 @@ export function createRenderer(canvas) {
   const cam = { x: CAMP.x, y: 0, set: false };
   const atlas = new Map();
   const parts = [];
-  let shake = 0, bellT = 0, lastNow = 0;
+  let shake = 0, bellT = 0, lastNow = 0, winT = -1; // winT: seconds since the prize room was found (-1: not yet)
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -260,7 +263,7 @@ export function createRenderer(canvas) {
     if (u !== U) { U = u; atlas.clear(); }
     cam.set = false;
   }
-  const reset = () => { cam.set = false; parts.length = 0; shake = 0; bellT = 0; };
+  const reset = () => { cam.set = false; parts.length = 0; shake = 0; bellT = 0; winT = -1; };
 
   function tile(kind, layer, v, seed) {
     const key = `${kind}|${Math.min(layer, 4)}|${v}`;
@@ -300,7 +303,7 @@ export function createRenderer(canvas) {
         case 'land': if (ev.zombie) spawn(4, () => ({ kind: 'puff', x: ev.x + (Math.random() - 0.5) * 0.5, y: -0.1, vx: (Math.random() - 0.5) * 2, vy: -0.3, g: 0, life: 0.4, max: 0.4, r: 0.15, col: [150, 130, 100] })); break;
         case 'hurt': shake = 0.25; break;
         case 'dusk': bellT = 3; break;
-        case 'win': spawn(40, () => ({ kind: 'spark', x: s.player.x + 0.5, y: s.player.y + 0.4, vx: (Math.random() - 0.5) * 8, vy: -2 - Math.random() * 6, g: 9, life: 1.4, max: 1.4, r: 0.1, col: [255, 215, 90] })); break;
+        case 'win': winT = 0; spawn(40, () => ({ kind: 'spark', x: s.player.x + 0.5, y: s.player.y + 0.4, vx: (Math.random() - 0.5) * 8, vy: -2 - Math.random() * 6, g: 9, life: 1.4, max: 1.4, r: 0.1, col: [255, 215, 90] })); break;
         default:
       }
     }
@@ -570,6 +573,7 @@ export function createRenderer(canvas) {
     aim(s, real);
     if (shake > 0) shake = Math.max(0, shake - real);
     if (bellT > 0) bellT = Math.max(0, bellT - real);
+    if (winT >= 0) winT += real;
     void dt;
     const sx = shake > 0 ? Math.round((Math.random() - 0.5) * shake * 18 * dpr) : 0, sy = shake > 0 ? Math.round((Math.random() - 0.5) * shake * 18 * dpr) : 0;
     const ox = Math.round(W / 2 - cam.x * U) + sx, oy = Math.round(H / 2 - cam.y * U) + sy;
@@ -603,6 +607,7 @@ export function createRenderer(canvas) {
     if (p.mode === 'mine' && p.dig) cracks(ctx, p.dig);
 
     // the fog: dim everything underground, cut a soft hole round the lantern, black out what was never seen (MI-6)
+    const won = s.endReason === 'won' && winT >= 0;
     if (fog && y1 >= 0 && floorY < H) {
       dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.globalCompositeOperation = 'source-over'; dctx.clearRect(0, 0, W, H);
       dctx.fillStyle = 'rgba(2,3,10,.8)'; dctx.fillRect(0, Math.max(0, floorY), W, H);
@@ -612,10 +617,19 @@ export function createRenderer(canvas) {
         gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.4, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
         dctx.globalCompositeOperation = 'destination-out'; dctx.fillStyle = gr; dctx.fillRect(cx - r, cy - r, r * 2, r * 2); dctx.globalCompositeOperation = 'source-over';
       }
+      // the prize room found: its glow pushes the dark back over about a second, so the whole hoard shows (PZ-1, D17)
+      if (won) {
+        const v = w.vault, cx = ox + ((v.x0 + v.x1 + 1) / 2) * U, cy = oy + ((v.roomY0 + v.roomY1 + 1) / 2) * U, r = Math.min(1, winT / 1.2) * 9 * U;
+        if (r > 1) {
+          const gr = dctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+          gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.7, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+          dctx.globalCompositeOperation = 'destination-out'; dctx.fillStyle = gr; dctx.fillRect(cx - r, cy - r, r * 2, r * 2); dctx.globalCompositeOperation = 'source-over';
+        }
+      }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dark, 0, 0);
       ctx.setTransform(U, 0, 0, U, ox, oy); ctx.fillStyle = '#000';
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-        if (!seen[y * WORLD_W + x] && !(x === CAMP.entranceX && y < CFG.world.shaftRows)) ctx.fillRect(x - 0.01, y - 0.01, 1.02, 1.02);
+        if (!seen[y * WORLD_W + x] && !(x === CAMP.entranceX && y < CFG.world.shaftRows) && !(won && inVault(w.vault, x, y))) ctx.fillRect(x - 0.01, y - 0.01, 1.02, 1.02);
       }
     }
 
