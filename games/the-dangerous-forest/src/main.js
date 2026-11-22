@@ -98,7 +98,8 @@ function begin(s) {
   audio.unlock();
   collect(state.events);
 }
-function start() { begin(createGame(flags, flags.seed ?? randomSeed())); }
+// A new game replaces an older save at once (D17): Continue would otherwise bring back a game the player left behind.
+function start() { if (!flags.debug) storage.remove(SAVE_KEY); begin(createGame(flags, flags.seed ?? randomSeed())); }
 function continueGame() { const sg = savedGame(); if (sg) begin(sg); else start(); }
 
 // Debug only: jump to the moment just before dusk (the next step crosses into it).
