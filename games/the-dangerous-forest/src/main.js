@@ -84,7 +84,7 @@ function showTitle() {
   ui.hudVisible(false); input.showTouch(false); ui.showDebugButtons(false);
   if (!preview) { preview = createGame(flags, flags.seed ?? 7); preview.cycle.t = 40; }
   const sg = savedGame();
-  ui.renderTitle({ scores: loadScores(storage), controls: t(input.touchActive() ? 'controlsTouch' : 'controlsKeys'), flags: flagsText(), saveDay: sg ? sg.cycle.day : 0 });
+  ui.renderTitle({ scores: loadScores(storage), controls: t(input.touchActive() ? 'controlsTouch' : 'controlsKeys'), flags: flagsText(), saveDay: sg ? sg.cycle.day : 0, saved: flags.debug || storage.persistent });
   ui.show('title');
 }
 

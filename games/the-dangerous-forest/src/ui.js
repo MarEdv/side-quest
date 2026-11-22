@@ -58,7 +58,8 @@ export function createUI(h) {
       score: e.score, days: e.days, difficulty: t(`diff_${e.difficulty}`) }))}${e.date ? ` <span class="small">${esc(e.date)}</span>` : ''}</li>`).join('')}</ol>`;
   };
 
-  function renderTitle({ scores, controls, flags, saveDay }) {
+  function renderTitle({ scores, controls, flags, saveDay, saved = true }) {
+    $('titleNote').textContent = t('notSaved'); $('titleNote').hidden = saved; // storage unavailable (S-4)
     $('bestScores').innerHTML = `<h3>${esc(t('bestScores'))}</h3>${scoreList(scores)}`;
     $('controlsHelp').textContent = controls;
     $('flagsLine').textContent = flags;

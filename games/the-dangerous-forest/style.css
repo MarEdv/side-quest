@@ -41,9 +41,9 @@ kbd { font: 700 11px ui-monospace, monospace; background: rgba(255, 255, 255, .1
 .toast.out { opacity: 0; }
 .toast.good { border: 1px solid var(--good); } .toast.bad { border: 1px solid var(--bad); } .toast.info { border: 1px solid var(--panel2); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-#debugLine { position: absolute; right: calc(8px + var(--safe-r)); top: calc(56px + var(--safe-t)); font: 12px ui-monospace, monospace; color: #9f9; background: rgba(0, 0, 0, .6); padding: 2px 6px; border-radius: 6px; }
+/* the debug line is the last row of the HUD stack, so it never covers a chip (toasts hang under it) */
+#debugLine { align-self: flex-start; max-width: 100%; font: 12px ui-monospace, monospace; color: #9f9; background: rgba(0, 0, 0, .6); padding: 2px 6px; border-radius: 6px; }
 #debugLine:empty { display: none; }
-@media (max-width: 599px) { #debugLine { top: auto; bottom: 30%; right: auto; left: calc(8px + var(--safe-l)); } }
 
 /* Touch controls (K-2): D-pad bottom left; context buttons, jump and attack bottom right */
 #touch { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
@@ -66,6 +66,13 @@ kbd { font: 700 11px ui-monospace, monospace; background: rgba(255, 255, 255, .1
 #title { background: radial-gradient(ellipse at 50% 20%, rgba(30, 70, 50, .86) 0%, rgba(10, 16, 14, .94) 75%); }
 .card { background: var(--panel); border-radius: 18px; padding: 18px 22px; width: min(500px, 100%); box-shadow: 0 12px 40px rgba(0, 0, 0, .55); text-align: center; margin: auto; }
 .card.wide { width: min(640px, 100%); }
+/* the title: how to play beside the menu and the scores on wide screens, so the card fits 1280x800 without scrolling */
+@media (max-width: 859px) { .cols { display: flex; flex-direction: column; } .sideCol { order: -1; } } /* phones: the buttons first */
+@media (min-width: 860px) {
+  #title .card { width: min(900px, 100%); }
+  .cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 26px; align-items: start; }
+  .sideCol .menu { margin-top: 31px; }
+}
 h1 { margin: 0 0 6px; font-size: clamp(26px, 6.5vw, 36px); }
 h2 { margin: 0 0 8px; font-size: clamp(24px, 6vw, 32px); }
 h3 { margin: 12px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: left; }
