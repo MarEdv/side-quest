@@ -1,0 +1,10 @@
+{
+  "title": "The Dangerous Forest",
+  "description": "Dig for gems in the mine by day, fight the zombies that drop from the trees by night, upgrade your gear at the smith's and find the prize room.",
+  "icon": "🌲",
+  "tags": ["keyboard", "touch"],
+  "order": 6,
+  "i18n": {
+    "sv": { "description": "Gräv efter ädelstenar i gruvan på dagen, slåss mot zombierna som hoppar ner från träden på natten, uppgradera utrustningen hos smeden och hitta skattkammaren." }
+  }
+}

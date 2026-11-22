@@ -1,0 +1,20 @@
+{
+  "name": "the-dangerous-forest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A side-view browser game: mine gems by day, fight tree zombies by night, upgrade at the smith's. Zero runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.js"
+  },
+  "kit": ["audio.js", "flags.js", "lang.js", "langdom.js", "rng.js", "storage.js"],
+  "browserModules": [
+    "main.js",
+    "render.js",
+    "input.js",
+    "ui.js",
+    "kit/audio.js",
+    "kit/langdom.js"
+  ]
+}
