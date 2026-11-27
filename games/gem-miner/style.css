@@ -82,3 +82,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 
 /* The guide dialog (src/kit/guidedom.js, T-6) in this game's colours. */
 :root { --guide-bg: var(--panel); --guide-fg: var(--text); --guide-accent: var(--accent); --guide-accent-fg: var(--accent-ink); }
+/* Short landscape phones: the pause menu (5 buttons since the Guide button, D38) in two columns, so Save and quit stays on screen. */
+@media (max-height: 460px) {
+  #pause .menu { display: grid; grid-template-columns: 1fr 1fr; } #pause .menu > :first-child { grid-column: 1 / -1; }
+  #pause .menu .big { display: flex; align-items: center; justify-content: center; line-height: 1.2; padding: 6px 10px; }
+}
