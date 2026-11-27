@@ -5,8 +5,10 @@
 // are; item keys are `item_<name>` (config CFG.items), layers `layer_<name>`, tool names `pick_0..3`, `weapon_<id>`,
 // `armour_0..3`, `lantern_1..3`.
 import { createI18n } from './kit/lang.js';
+import { withGuideStrings } from './kit/guide.js';
 
-export const STRINGS = {
+// withGuideStrings adds the guide dialog's own words (Next, Back, Skip, ...) from the kit (T-6).
+export const STRINGS = withGuideStrings({
   en: {
     // page, title screen
     canvas: 'The Dangerous Forest game view: a side view of the forest and the mine', language: 'Language',
@@ -104,6 +106,23 @@ export const STRINGS = {
     newBest: 'New best score! You are #{rank} on the list.',
     notSaved: 'Not saved on this device (storage unavailable)',
     debugRun: 'Debug run: not saved to the best scores.',
+    // the first-run guide (src/guide.js)
+    guideMineTitle: 'Dig by day',
+    guideMineText: 'By day, go down the mine next to the smith\'s hut. Walk and dig with ← → and ↓ (or A, D, S); jump and climb with ↑. Hard rock needs a better pickaxe.',
+    guideMineTouch: 'By day, go down the mine next to the smith\'s hut. Walk, dig and climb with the buttons bottom left; ⬆ jumps. Hard rock needs a better pickaxe.',
+    guideGatherTitle: 'Gather what you find',
+    guideGatherText: 'Gems and iron ore sit in the rock. Chop trees for wood and pick mushrooms in the forest. Back at the camp, the smith stores everything you carry.',
+    guideSmithTitle: 'Upgrade at the smith\'s',
+    guideSmithText: 'Press E at the smith\'s to turn what you found into better pickaxes, weapons, armour, a lantern, ladders and potions.',
+    guideSmithTouch: 'Tap Smith at the smith\'s hut to turn what you found into better pickaxes, weapons, armour, a lantern, ladders and potions.',
+    guideNightTitle: 'Out before dark',
+    guideNightText: 'Dusk comes late in the day: get out of the mine before the smith rolls a stone over it for the night. Hold R to be pulled back to camp.',
+    guideNightTouch: 'Dusk comes late in the day: get out of the mine before the smith rolls a stone over it for the night. Hold Camp to be pulled back.',
+    guideFightTitle: 'Zombies at night',
+    guideFightText: 'At night the zombies jump down from the trees. Fight with Space or J. They wind up before they hit, so step back. Zombie teeth and glowing hearts are loot.',
+    guideFightTouch: 'At night the zombies jump down from the trees. Fight with ⚔. They wind up before they hit, so step back. Zombie teeth and glowing hearts are loot.',
+    guidePrizeTitle: 'The prize room',
+    guidePrizeText: 'The prize room lies under the deepest rock behind a vault door. The vault key needs a diamond, iron, zombie teeth and a glowing heart. The game saves itself: Continue picks it up.',
   },
   sv: {
     canvas: 'Spelvy för The Dangerous Forest: skogen och gruvan sedda från sidan', language: 'Språk',
@@ -193,8 +212,24 @@ export const STRINGS = {
     newBest: 'Nytt rekord! Du är nummer {rank} på listan.',
     notSaved: 'Sparas inte på den här enheten (lagring saknas)',
     debugRun: 'Debugkörning: sparas inte bland bästa resultat.',
+    guideMineTitle: 'Gräv på dagen',
+    guideMineText: 'På dagen går du ner i gruvan bredvid smedens hydda. Gå och gräv med ← → och ↓ (eller A, D, S); hoppa och klättra med ↑. Hårt berg kräver en bättre hacka.',
+    guideMineTouch: 'På dagen går du ner i gruvan bredvid smedens hydda. Gå, gräv och klättra med knapparna nere till vänster; ⬆ hoppar. Hårt berg kräver en bättre hacka.',
+    guideGatherTitle: 'Samla det du hittar',
+    guideGatherText: 'Ädelstenar och järnmalm sitter i berget. Hugg träd för ved och plocka svamp i skogen. När du kommer till lägret lägger smeden undan allt du bär på.',
+    guideSmithTitle: 'Uppgradera hos smeden',
+    guideSmithText: 'Tryck E hos smeden för att göra det du hittat till bättre hackor, vapen, rustning, lykta, stegar och drycker.',
+    guideSmithTouch: 'Tryck på Smeden vid hyddan för att göra det du hittat till bättre hackor, vapen, rustning, lykta, stegar och drycker.',
+    guideNightTitle: 'Upp före mörkret',
+    guideNightText: 'Skymningen kommer sent på dagen: ta dig upp ur gruvan innan smeden rullar en sten över den för natten. Håll R för att dras tillbaka till lägret.',
+    guideNightTouch: 'Skymningen kommer sent på dagen: ta dig upp ur gruvan innan smeden rullar en sten över den för natten. Håll in Läger för att dras tillbaka.',
+    guideFightTitle: 'Zombier på natten',
+    guideFightText: 'På natten hoppar zombierna ner från träden. Slåss med mellanslag eller J. De tar sats innan de slår, så ta ett steg bakåt. Zombietänder och glödande hjärtan är byte.',
+    guideFightTouch: 'På natten hoppar zombierna ner från träden. Slåss med ⚔. De tar sats innan de slår, så ta ett steg bakåt. Zombietänder och glödande hjärtan är byte.',
+    guidePrizeTitle: 'Skattkammaren',
+    guidePrizeText: 'Skattkammaren ligger under det djupaste berget bakom en valvdörr. Valvnyckeln kräver en diamant, järn, zombietänder och ett glödande hjärta. Spelet sparas av sig självt: Fortsätt tar vid där du slutade.',
   },
-};
+});
 
 export const i18n = createI18n(STRINGS);
 export const { LANGS, DEFAULT_LANG, normalizeLang, pickLang, getLang, setLang, t } = i18n;

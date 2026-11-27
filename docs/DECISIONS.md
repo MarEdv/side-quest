@@ -495,3 +495,39 @@ Wave 6 (S-11, S-12, S-15) is done, which completes every P1 and P2 task in `docs
   game, which a free list can't guarantee); an optional category with a default (a new game would silently land in one
   filter); a `<select>` (one more tap on a phone for only three choices); `?category=` in the URL (nothing links to a
   filtered view yet, easy to add later).
+
+### D-27 — Every game has a first-run guide, built from the kit (2026-11-27) — adds T-6, K-11
+- **Owner's request:** when the player starts a game for the first time, a guide introduces the vital game concepts; it
+  can be run again; the same way in every game, with reusable components; and a requirement that every future game has it.
+- **Chosen:** a step-through card dialog in the kit, split like `lang.js` / `langdom.js`: `kit/guide.js` (pure: the
+  dialog's words, the seen-version rule, step navigation, `guideProblems()` for tests) and `kit/guidedom.js` (browser: the
+  dialog, its keys, focus and styles). Each game only supplies data: 3 to 7 cards in `src/guide.js` and their texts in its
+  own `src/i18n.js`, merged with the kit's words by `withGuideStrings()`. A card may have a touch wording (`touch: true`
+  and a `<key>Touch` text). A game whose cards depend on flags passes `guideFor(flags)` (The Driver, Poo Sandwich), or a
+  function read on every open when a setting can change while the page is open (Garden Day's touch scheme).
+- **When it shows:** by itself the first time the game is opened (right after the start screen), and from a **📖 Guide**
+  button on the start screen and on the pause screen. The seen version is stored under the game's own prefix (`guide`);
+  raising a game's `version` shows it once more to everyone. Read as "the first time the game is opened" rather than "the
+  first press of Start", because Gem Miner and The Dangerous Forest have Continue and Garden Day has Levels and Arcade:
+  one rule fits all six. The last card's button is **Got it** and goes back to the screen it was opened from; it does not
+  start a game (there is no single "start" in three of the games).
+- **Owning the keyboard:** Garden Day and Gem Miner run their menus from capture-phase window listeners, and Poo Sandwich
+  starts the day on Enter anywhere. The dialog's own capture listener is added when `guidedom.js` loads, which is before
+  any game's code runs, so it is always first and stops every keydown while the dialog is open (keyups still pass, so held
+  keys are released). The rest of the page is made `inert` meanwhile, so taps and Tab cannot reach it.
+- **Strings in the kit:** kit modules carry no game's texts (kit/README.md); the dialog's own words (Next, Back, Skip...)
+  are not a game's, they are the same in every game, so they live once in `GUIDE_STRINGS`, and a game's table still wins.
+- **Looks:** one card design for every game (fixed dark card, compact layout under 460 px of height, reduced motion
+  respected), tinted with each game's own colour tokens through `--guide-*` variables in its `style.css`.
+- **Enforced:** the conventions check (`checkGuide`, T-3) fails a game that lacks the kit modules, `src/guide.js`, a
+  `tests/guide.test.js` that calls `guideProblems(`, a `setupGuide(` and `showFirstTime(` call in its own code, or a Guide
+  button. `docs/ADDING-A-GAME.md` and the root `CLAUDE.md` say so.
+- **Kept:** the How to play lists on the start screens stay as a short reminder; the guide is the first-time walkthrough.
+- **Alternatives:** an interactive in-game tutorial (pauses at scripted moments; would need a different script and hooks
+  into each game's simulation, six times over, and breaks the deterministic balance runs); a static "How to play" page per
+  game (not a guide that appears the first time); showing it on the first press of Start (three games have several
+  ways to start); one HTML overlay per game in its `index.html` (six copies to keep alike, which is what the kit is for).
+- **Not done:** not checked in a browser in this change: the agent session was not allowed to start Chrome. Covered by
+  unit tests (the dialog on a stand-in page: first run, keys, focus, inert, touch text). To check: first run and re-run
+  in every game, from the pause screen, in Swedish, at 390x844 and 667x375 with touch.
+

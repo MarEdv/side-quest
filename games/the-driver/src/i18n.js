@@ -3,8 +3,10 @@
 // Keys by group: page and title, how to play, HUD, stage names and toasts, toasts for crashes and near misses, pause,
 // end screen, flags line. The browser layer uses these keys as they are.
 import { createI18n } from './kit/lang.js';
+import { withGuideStrings } from './kit/guide.js';
 
-export const STRINGS = {
+// withGuideStrings adds the guide dialog's own words (Next, Back, Skip, ...) from the kit (T-6).
+export const STRINGS = withGuideStrings({
   en: {
     // page, title screen
     canvas: 'The Driver game view: the road seen from inside the car', language: 'Language',
@@ -50,6 +52,25 @@ export const STRINGS = {
     newBest: 'New best score! You are #{rank} on the {length} list.',
     notSaved: 'Not saved on this device (storage unavailable)',
     debugRun: 'Debug run: not saved to the best scores.',
+    // the first-run guide (src/guide.js)
+    guideGoalTitle: 'Three minutes on the road',
+    guideGoalText: 'Drive home from the afternoon into the night. Every 10 m gives a point, close passes give a lot more, and crashes take points away.',
+    guideSteerTitle: 'Steer against the curve',
+    guideSteerText: 'Steer with ← → or A / D. In curves the car is pushed outwards, so steer against it.',
+    guideSteerTouch: 'Steer with the ◀ ▶ buttons. In curves the car is pushed outwards, so steer against it.',
+    guideSteerLanesTitle: 'One lane at a time',
+    guideSteerLanesText: 'Tap ← → or A / D to move one lane over. The car follows the curves by itself.',
+    guideSteerLanesTouch: 'Tap the ◀ ▶ buttons to move one lane over. The car follows the curves by itself.',
+    guidePedalsTitle: 'Gas and brake',
+    guidePedalsText: 'The car cruises at 110 km/h by itself. Hold ↑ or W for more speed, and brake with ↓, S or Space when the road ahead is full.',
+    guidePedalsTouch: 'The car cruises at 110 km/h by itself. Hold GAS (bottom right) for more speed, and BRAKE when the road ahead is full.',
+    guidePedalsManualTitle: 'Gas and brake',
+    guidePedalsManualText: 'Hold ↑ or W to speed up; let go and the car coasts. Brake with ↓, S or Space when the road ahead is full.',
+    guidePedalsManualTouch: 'Hold GAS (bottom right) to speed up; let go and the car coasts. Use BRAKE when the road ahead is full.',
+    guideNearTitle: 'Near misses pay',
+    guideNearText: 'Pass close to another car above 60 km/h for a bonus. Near misses in a row raise your multiplier, up to x5.',
+    guideCrashTitle: "Don't touch anyone",
+    guideCrashText: 'A crash costs 100 points, most of your speed and your multiplier. Stay on the asphalt: on the grass the car does at most 60 km/h.',
   },
   sv: {
     canvas: 'Spelvy för The Driver: vägen sedd inifrån bilen', language: 'Språk',
@@ -90,8 +111,26 @@ export const STRINGS = {
     newBest: 'Nytt rekord! Du är nummer {rank} på listan för {length}.',
     notSaved: 'Sparas inte på den här enheten (lagring saknas)',
     debugRun: 'Debugkörning: sparas inte bland bästa resultat.',
+    guideGoalTitle: 'Tre minuter på vägen',
+    guideGoalText: 'Kör hem från eftermiddagen in i natten. Var tionde meter ger en poäng, tajta omkörningar ger mycket mer och krockar drar av poäng.',
+    guideSteerTitle: 'Styr emot i kurvorna',
+    guideSteerText: 'Styr med ← → eller A / D. I kurvorna trycks bilen utåt, så styr emot.',
+    guideSteerTouch: 'Styr med knapparna ◀ ▶. I kurvorna trycks bilen utåt, så styr emot.',
+    guideSteerLanesTitle: 'En fil i taget',
+    guideSteerLanesText: 'Tryck ← → eller A / D för att byta en fil. Bilen följer kurvorna av sig själv.',
+    guideSteerLanesTouch: 'Tryck på knapparna ◀ ▶ för att byta en fil. Bilen följer kurvorna av sig själv.',
+    guidePedalsTitle: 'Gas och broms',
+    guidePedalsText: 'Bilen håller 110 km/h av sig själv. Håll ↑ eller W för mer fart och bromsa med ↓, S eller mellanslag när vägen framför är full.',
+    guidePedalsTouch: 'Bilen håller 110 km/h av sig själv. Håll GAS (nere till höger) för mer fart och BROMS när vägen framför är full.',
+    guidePedalsManualTitle: 'Gas och broms',
+    guidePedalsManualText: 'Håll ↑ eller W för att öka farten; släpp och bilen rullar ut. Bromsa med ↓, S eller mellanslag när vägen framför är full.',
+    guidePedalsManualTouch: 'Håll GAS (nere till höger) för att öka farten; släpp och bilen rullar ut. Använd BROMS när vägen framför är full.',
+    guideNearTitle: 'Nära på lönar sig',
+    guideNearText: 'Passera tätt intill en annan bil i över 60 km/h för en bonus. Flera nära-på i rad höjer din multiplikator, upp till x5.',
+    guideCrashTitle: 'Rör ingen',
+    guideCrashText: 'En krock kostar 100 poäng, det mesta av farten och din multiplikator. Håll dig på asfalten: på gräset går bilen som mest 60 km/h.',
   },
-};
+});
 
 export const i18n = createI18n(STRINGS);
 export const { LANGS, DEFAULT_LANG, normalizeLang, pickLang, getLang, setLang, t } = i18n;

@@ -15,6 +15,8 @@ import { render } from './render.js';
 import { W, H } from './world.js';
 import { i18n, t, summaryText } from './i18n.js';
 import { setupLang } from './kit/langdom.js';
+import { setupGuide } from './kit/guidedom.js';
+import { guideFor } from './guide.js';
 
 const STEP = 1 / 60;
 const MAX_FRAME = 0.25; // clamp big gaps (tab switches)
@@ -108,6 +110,13 @@ const controlsText = () => hintText(touch.active());
 const startDay = () => { debugTainted = false; applyGameplay(); startGame(state); };
 const startLevel = (id) => { mode = modeOf(levelById(id)); audio.unlock(); startDay(); };
 const records = () => scores.levels();
+// The guide (T-6, D-42): opens by itself the first time the game is opened, and from the Guide buttons on the main menu
+// and the pause screen. While it is open no key or tap reaches the menus or the game (src/kit/guidedom.js). Its walking
+// card follows the touch scheme from Settings, so it is read on every open. Closing it hands focus back to the menu.
+const guide = setupGuide({
+  guide: () => guideFor(flags), t, storage, isTouch: () => touch.active(),
+  onClose() { if (document.activeElement === document.body && menus.open) menus.refresh(); },
+});
 const menus = createUI({
   scores, now: () => performance.now(),
   persistent: () => storage.persistent,
@@ -133,6 +142,7 @@ const menus = createUI({
       t('dayLength', { n: lvl.flags.dayLength })].join(' \u00b7 '),
   },
   setLang: (l) => lang.set(l), // the EN / SV switch on the main menu
+  openGuide: () => guide.show(),
   actions: {
     play: () => { mode = null; audio.unlock(); startDay(); }, // Arcade
     again: () => startDay(), // retry the current level, or play Arcade again
@@ -182,6 +192,7 @@ function watchDpr() {
 ready = true;
 resize();
 watchDpr();
+guide.showFirstTime();
 
 // Browsers need a gesture before audio can start.
 window.addEventListener('keydown', () => audio.unlock());

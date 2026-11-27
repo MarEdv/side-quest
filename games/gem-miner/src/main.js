@@ -13,6 +13,8 @@ import { createUI } from './ui.js';
 import { HATCHETS } from './mining.js';
 import { i18n, t as T, num, hatchetName, backHref } from './i18n.js';
 import { setupLang } from './kit/langdom.js';
+import { setupGuide } from './kit/guidedom.js';
+import { GUIDE } from './guide.js';
 
 const flags = parseFlags(location.search);
 let backend = null;
@@ -46,6 +48,12 @@ const lang = setupLang(i18n, {
 lang.bindSwitch(document.getElementById('langSwitch'));
 lang.apply();
 setBackLink();
+
+// The guide (T-6, D38): opens by itself the first time the game is opened, and from the Guide buttons on the title and
+// pause screens. While it is open no key or tap reaches the game (src/kit/guidedom.js).
+const guide = setupGuide({ guide: GUIDE, t: T, storage, isTouch: () => input.touchActive() });
+guide.bindButton(document.getElementById('guideBtn'));
+guide.bindButton(document.getElementById('pauseGuideBtn'));
 
 const isTouch = () => input.touchActive();
 const controlsText = () => T(isTouch() ? 'controlsTouch' : 'controlsKeys');
@@ -225,4 +233,5 @@ renderer.resize();
 // Inspection hook for scripted browser checks (D36): `window.__game` in every game; `window.__gem` is the old name, kept.
 if (flags.debug) window.__game = window.__gem = { get state() { return state; }, cam, renderer };
 showTitle();
+guide.showFirstTime();
 requestAnimationFrame(frame);

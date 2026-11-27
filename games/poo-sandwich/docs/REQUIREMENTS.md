@@ -39,6 +39,12 @@ and solving them.
 | C3 | Canvas scales to fit the viewport while preserving aspect ratio; no page scroll/zoom while playing. HUD and world stay inside the safe area (notch / home indicator). | ✅ Verified at 390x844, 844x390 (with and without emulated iPhone safe-area insets), 320x568, 600x400, 1024x768, 1280x720. |
 | C4 | Runs in any modern evergreen browser (Chrome, Firefox, Safari, Edge). Primary test target: Chrome desktop + Chrome mobile emulation. | 🚧 Verified in headless Chrome 157 (desktop + mobile emulation via CDP, gameplay frames); Safari, Firefox and real touch devices untested. |
 
+### First-run guide (root T-6)
+
+| ID | Requirement | Status |
+|----|-------------|--------|
+| GU-1 | The first time the game is opened, a guide introduces its vital concepts: a few cards (icon, title, a short text, Skip / Back / Next / Got it), in English and Swedish, with touch wording on touch screens. It never shows again by itself once closed (until the guide's `version` is raised), and a **📖 Guide** button on the title and pause screens opens it again. While it is open no key or tap reaches the game. Built on the shared kit (`src/kit/guide.js`, `src/kit/guidedom.js`); the cards are in `src/guide.js`. | 🚧 D28; `tests/guide.test.js` (every card complete in both languages); the dialog itself is unit-tested at the root (`tests/kit-guide.test.js`). Not yet checked in a browser. |
+
 ### 2.3 Feature flags
 Selectable via URL query string (e.g. `?controls=joystick&poo=choice`), defined in `src/flags.js` (parser from the shared kit, D24). All four flags (`controls`, `poo`, `dayLength`, `debug`) are implemented (✅); every flag, its values and the old names still accepted are listed in [`docs/FLAGS.md`](FLAGS.md).
 

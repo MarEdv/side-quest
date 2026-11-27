@@ -125,6 +125,12 @@ Sonnet implements, Haiku looks up docs; never ask the owner questions.
 | V-6 | Pure game logic (no DOM) in modules tested with `node --test`; the browser modules are listed in `package.json`; the root conventions check passes. | ✅ D8, D12; browser modules listed, root conventions check passes |
 | V-7 | Balance bots (`tools/sim.mjs`) play many seeds: an idle bot never wins; a good bot reaches the prize room in about 5–7 days on `normal`; nights get harder for both. `tests/balance.test.js` guards it on fixed seeds. | ✅ D17: `node tools/sim.mjs --seeds 10` matches D11 (normal: idle 0/10, sloppy 9/10 on day 7.0, good 10/10 on day 5.5; health lost easy < normal < hard), and with `climb=ladders`, `nightfall=pullout`, `death=hard`; `tests/balance.test.js` guards it |
 
+### First-run guide (root T-6)
+
+| ID | Requirement | Status |
+|----|-------------|--------|
+| GU-1 | The first time the game is opened, a guide introduces its vital concepts: a few cards (icon, title, a short text, Skip / Back / Next / Got it), in English and Swedish, with touch wording on touch screens. It never shows again by itself once closed (until the guide's `version` is raised), and a **📖 Guide** button on the title and pause screens opens it again. While it is open no key or tap reaches the game. Built on the shared kit (`src/kit/guide.js`, `src/kit/guidedom.js`); the cards are in `src/guide.js`. | 🚧 D18; `tests/guide.test.js` (every card complete in both languages); the dialog itself is unit-tested at the root (`tests/kit-guide.test.js`). Not yet checked in a browser. |
+
 ### 3.11 Status notes
 - **Browser layer built (D12..D15) and driven in headless Google Chrome (D16 lists what was and was not checked).** Seen
   working at 1280x800, 390x844 (DPR 2, touch emulation) and 844x390: the title in EN and SV (Continue after a real dawn save,

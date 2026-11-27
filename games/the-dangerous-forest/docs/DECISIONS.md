@@ -376,3 +376,17 @@ scrolls on 800 px tall screens because of the six how-to lines.
     wakes every zombie in the first half of the night).
 - **Not verified:** real phones and fingers, Safari and Firefox, sound by ear (V-3), 60 fps on a mid-range phone (headless ran
   at 60), a full 25-minute game in real time, a screen reader.
+
+## D18 — 2026-11-27 — The first-run guide (GU-1, root T-6, root D-27)
+- **Owner's request:** when the player starts the game for the first time, a guide introduces the vital game concepts,
+  and it can be run again; the same way in every game.
+- **Chosen:** the shared kit guide (root D-27): the cards are data in `src/guide.js` (icon + text key per card), the texts
+  live in `src/i18n.js` next to the rest (`<key>Title`, `<key>Text`, `<key>Touch`), and the kit's own dialog words come in
+  through `withGuideStrings`. `main.js` calls `setupGuide()` and `showFirstTime()` once the start screen shows, and binds
+  the 📖 Guide buttons on the title and pause screens. The seen version is stored under this game's prefix as `guide`.
+- **Cards:** Digging by day, gathering, the smith, getting out before dark (hold R / Camp), fighting the zombies, the prize room and the vault key (and the autosave). Written from the How to play texts and the game's real rules (numbers checked in `src/config.js`).
+- **Assumed:** "the first time" is the first time the game is opened, not the first press of Start (one rule for every
+  game, including the ones with Continue, Levels or Arcade); the guide closes back to the start screen and does not start
+  a game by itself.
+- **Not done:** not checked in a browser in this change (the agent session could not start Chrome); unit tests only.
+

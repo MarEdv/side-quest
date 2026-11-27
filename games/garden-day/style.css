@@ -160,3 +160,6 @@
     .ui .spad { padding: 6px 10px 10px; text-align: left; }
     @media (max-width: 600px) { .ui .lgrid { grid-template-columns: minmax(0, 1fr); } }
     @media (max-height: 500px) { .ui .lscroll { max-height: calc(100dvh - 110px); } .ui .lcard { padding: 8px 12px; gap: 3px; } .ui .lbrief { font-size: 13px; } }
+
+    /* The guide dialog (src/kit/guidedom.js, T-6) in the menu colours. */
+    :root { --guide-bg: #1d2128; --guide-fg: #fff; --guide-accent: #ffd23f; --guide-accent-fg: #14161a; --guide-line: #667; }

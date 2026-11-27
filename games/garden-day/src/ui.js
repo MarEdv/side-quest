@@ -20,7 +20,7 @@ function h(tag, props = {}, ...kids) {
   return e;
 }
 
-// ctx: { actions: {play (arcade), resume, quit, again (retry the current level / arcade)}, levels (see levelsui.js), mode() -> level or null, scores, settings (see settingsui.js), persistent(), controlsText(), summary(), isTouch(), now(), setLang(lang) }
+// ctx: { actions: {play (arcade), resume, quit, again (retry the current level / arcade)}, levels (see levelsui.js), mode() -> level or null, scores, settings (see settingsui.js), persistent(), controlsText(), summary(), isTouch(), now(), setLang(lang), openGuide() }
 export function createUI(ctx, root = document.body) {
   const host = h('div', { class: 'ui', hidden: true });
   root.appendChild(host);
@@ -132,6 +132,7 @@ export function createUI(ctx, root = document.body) {
         btn([h('span', {}, t('arcade')), h('small', {}, summaryText(ctx.summary()))], () => A.play()),
         btn(t('settings'), () => api.push('settings')),
         btn(t('highScores'), () => api.push('scores')),
+        btn(t('guideOpen'), () => ctx.openGuide()),
         h('a', { class: 'btn linkbtn', id: 'backLink', href: backHref() }, t('backToGames'))),
       h('p', { class: 'small' }, ctx.controlsText()),
       h('p', { class: 'small dim' }, t('menuNote'))),
@@ -178,6 +179,7 @@ export function createUI(ctx, root = document.body) {
       h('div', { class: 'row' },
         btn(t('resume'), () => A.resume(), { primary: true, autofocus: true }),
         btn(t('settings'), () => api.push('settings')),
+        btn(t('guideOpen'), () => ctx.openGuide()),
         btn(t('quitToMenu'), () => A.quit()))),
   });
 

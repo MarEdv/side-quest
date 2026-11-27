@@ -377,3 +377,17 @@
 - **Alternatives:** a plain `../../` and rely on the launcher's own saved choice (the launcher and the game keep separate
   language settings, so a player who switched here would land in the other language); no link and rely on the browser's
   back button (the old assumption A-2; it does not work in an installed app or a new tab).
+
+## D38 — 2026-11-27 — The first-run guide (GU-1, root T-6, root D-27)
+- **Owner's request:** when the player starts the game for the first time, a guide introduces the vital game concepts,
+  and it can be run again; the same way in every game.
+- **Chosen:** the shared kit guide (root D-27): the cards are data in `src/guide.js` (icon + text key per card), the texts
+  live in `src/i18n.js` next to the rest (`<key>Title`, `<key>Text`, `<key>Touch`), and the kit's own dialog words come in
+  through `withGuideStrings`. `main.js` calls `setupGuide()` and `showFirstTime()` once the start screen shows, and binds
+  the 📖 Guide buttons on the title and pause screens. The seen version is stored under this game's prefix as `guide`.
+- **Cards:** Digging and the backpack, harder rock and better hatchets, selling in town, finding the way back (the direction chip, the minimap), the Diamond of Your Dreams behind the crystal wall (and the autosave). Written from the How to play texts and the game's real rules (numbers checked in `src/config.js`).
+- **Assumed:** "the first time" is the first time the game is opened, not the first press of Start (one rule for every
+  game, including the ones with Continue, Levels or Arcade); the guide closes back to the start screen and does not start
+  a game by itself.
+- **Not done:** not checked in a browser in this change (the agent session could not start Chrome); unit tests only.
+

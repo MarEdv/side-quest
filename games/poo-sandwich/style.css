@@ -70,3 +70,6 @@ button.big:active { transform: translateY(1px); filter: brightness(.9); }
 @media (max-width: 360px) {
   .card { padding: 14px 14px; } .howto { font-size: 13.5px; } .howto li { margin: 5px 0; }
 }
+
+/* The guide dialog (src/kit/guidedom.js, T-6) in this game's colours. */
+:root { --guide-bg: var(--panel); --guide-fg: var(--text); --guide-accent: var(--accent); --guide-accent-fg: var(--accent-ink); }

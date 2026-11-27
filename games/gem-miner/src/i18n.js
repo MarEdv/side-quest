@@ -3,8 +3,10 @@
 // game.js, ui.js and main.js build their messages with t(key, vars). Names of gems, hatchets and rocks are looked up by
 // id, so the economy and mining tables stay language-free.
 import { createI18n } from './kit/lang.js';
+import { withGuideStrings } from './kit/guide.js';
 
-export const STRINGS = {
+// withGuideStrings adds the guide dialog's own words (Next, Back, Skip, ...) from the kit (T-6).
+export const STRINGS = withGuideStrings({
   en: {
     // page
     canvas: 'Gem Miner game view',
@@ -53,6 +55,20 @@ export const STRINGS = {
     chestCoins: 'Chest: {n} coins', chestGems: 'Chest: {n} {gem}', plusGem: '+1 {gem}', broke: 'Your {hatchet} broke!',
     bedrock: 'Solid bedrock: the edge of the world', crystalWall: 'The crystal wall needs a Gem hatchet',
     tooHard: 'Too hard for your {hatchet}',
+    // the first-run guide (src/guide.js)
+    guideDigTitle: 'Dig for gems',
+    guideDigText: 'Walk with WASD or the arrow keys, and keep walking into rock to dig through it. The gems you dig up go into your backpack.',
+    guideDigTouch: 'Hold the D-pad (or the stick) to walk, and keep holding toward rock to dig through it. The gems you dig up go into your backpack.',
+    guideHatchetTitle: 'Harder rock, better hatchets',
+    guideHatchetText: 'The farther you go from town, the harder the rock: dirt, stone, granite, then obsidian. Your wooden hatchet only cuts dirt and stone; better hatchets cut more, and faster.',
+    guideShopTitle: 'Sell in town',
+    guideShopText: 'Bring your gems back to town and press E at the shop: sell them for coins and buy a better hatchet.',
+    guideShopTouch: 'Bring your gems back to town and tap 🏪 Shop: sell them for coins and buy a better hatchet.',
+    guideWayTitle: 'Find your way back',
+    guideWayText: 'The chip at the top shows the way and the distance to town. Press M for the minimap of everything you have explored.',
+    guideWayTouch: 'The chip at the top shows the way and the distance to town. Tap 🗺 for the minimap of everything you have explored.',
+    guideDreamTitle: 'The Diamond of Your Dreams',
+    guideDreamText: 'It lies behind a crystal wall that only the Gem hatchet cuts. Once you hold that hatchet, the chip at the top points to it too. The game saves itself, and your best times are kept.',
   },
   sv: {
     canvas: 'Spelvy för Gem Miner',
@@ -97,8 +113,21 @@ export const STRINGS = {
     chestCoins: 'Kista: {n} mynt', chestGems: 'Kista: {n} {gem}', plusGem: '+1 {gem}', broke: 'Din {hatchet} gick sönder!',
     bedrock: 'Fast berggrund: världens kant', crystalWall: 'Kristallväggen kräver en ädelstensyxa',
     tooHard: 'För hårt för din {hatchet}',
+    guideDigTitle: 'Gräv efter ädelstenar',
+    guideDigText: 'Gå med WASD eller piltangenterna och fortsätt gå in i berget för att gräva dig igenom. Ädelstenarna du gräver fram hamnar i ryggsäcken.',
+    guideDigTouch: 'Håll in styrkorset (eller spaken) för att gå och fortsätt hålla mot berget för att gräva dig igenom. Ädelstenarna du gräver fram hamnar i ryggsäcken.',
+    guideHatchetTitle: 'Hårdare berg, bättre yxor',
+    guideHatchetText: 'Ju längre från stan, desto hårdare berg: jord, sten, granit och sist obsidian. Träyxan klarar bara jord och sten; bättre yxor klarar mer, och fortare.',
+    guideShopTitle: 'Sälj i stan',
+    guideShopText: 'Ta med ädelstenarna tillbaka till stan och tryck E vid butiken: sälj dem för mynt och köp en bättre yxa.',
+    guideShopTouch: 'Ta med ädelstenarna tillbaka till stan och tryck på 🏪 Butik: sälj dem för mynt och köp en bättre yxa.',
+    guideWayTitle: 'Hitta tillbaka',
+    guideWayText: 'Rutan högst upp visar vägen och avståndet till stan. Tryck M för minikartan över allt du har utforskat.',
+    guideWayTouch: 'Rutan högst upp visar vägen och avståndet till stan. Tryck på 🗺 för minikartan över allt du har utforskat.',
+    guideDreamTitle: 'Drömdiamanten',
+    guideDreamText: 'Den ligger bakom en kristallvägg som bara ädelstensyxan klarar. När du har den yxan visar rutan högst upp vägen dit också. Spelet sparas av sig självt, och dina bästa tider sparas.',
   },
-};
+});
 
 // Names by id. Hatchets: `short` for the HUD chip, `full` inside sentences (Swedish compounds are lower case there).
 export const NAMES = {

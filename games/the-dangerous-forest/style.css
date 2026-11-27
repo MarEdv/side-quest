@@ -114,3 +114,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
   .toast { font-size: 12px; padding: 3px 10px; } .lbl { display: none; }
   #toasts { left: calc(8px + var(--safe-l)); transform: none; top: var(--toast-t); align-items: flex-start; width: 40vw; }
 }
+
+/* The guide dialog (src/kit/guidedom.js, T-6) in this game's colours. */
+:root { --guide-bg: var(--panel); --guide-fg: var(--text); --guide-accent: var(--accent); --guide-accent-fg: var(--accent-ink); }

@@ -104,3 +104,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
   #offer { width: 36vw; padding: 6px 8px; } .offer-title { display: none; } #offer p { font-size: 12px; margin: 0 0 4px; }
   .offer-btns { margin-top: 5px; } .offer-btns button { min-height: 36px; font-size: 13px; }
 }
+
+/* The guide dialog (src/kit/guidedom.js, T-6) in this game's colours. */
+:root { --guide-bg: var(--panel); --guide-fg: var(--text); --guide-accent: var(--accent); --guide-accent-fg: var(--accent-ink); }

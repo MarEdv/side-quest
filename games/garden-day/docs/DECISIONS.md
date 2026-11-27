@@ -797,3 +797,20 @@ Cache-Control, so heuristic freshness hid some effects and showed others that Gi
   nested scope would win, so the root worker would never serve this game); register the root worker from the game
   (`../../sw.js` leaves the game folder, against root rule 4); keep the install invitation pointing at the launcher's
   manifest (also leaves the folder, and the launcher already offers the install).
+
+### D-42 — The first-run guide (GU-1, root T-6, root D-27) (2026-11-27)
+- **Owner's request:** when the player starts the game for the first time, a guide introduces the vital game concepts,
+  and it can be run again; the same way in every game.
+- **Chosen:** the shared kit guide (root D-27): the cards are data in `src/guide.js` (icon + text key per card), the texts
+  live in `src/i18n.js` next to the rest (`<key>Title`, `<key>Text`, `<key>Touch`), and the kit's own dialog words come in
+  through `withGuideStrings`. `main.js` calls `setupGuide()` and `showFirstTime()` once the start screen shows, and binds
+  the 📖 Guide buttons on the main menu and the pause screen. The seen version is stored under this game's prefix as `guide`.
+- **Cards:** Goal (8 chores before 18:00), walking and working (touch text for the joystick scheme; a tap-scheme card when Settings choose tap, read on every open), staying out of the wife's sight, side quests, Harmony, Levels and Arcade. Written from the How to play texts and the game's real rules (numbers checked in `src/config.js`).
+- **Assumed:** "the first time" is the first time the game is opened, not the first press of Start (one rule for every
+  game, including the ones with Continue, Levels or Arcade); the guide closes back to the start screen and does not start
+  a game by itself.
+- **Menus:** the Guide button is built in `src/ui.js` like the other menu buttons (main menu, under High scores; the pause
+  dock, between Settings and Quit). Closing the guide re-renders the menu when focus was nowhere (the first-run guide opens
+  before the first frame has drawn the menu), so arrow keys and Tab keep working at once.
+- **Not done:** not checked in a browser in this change (the agent session could not start Chrome); unit tests only.
+

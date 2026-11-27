@@ -89,6 +89,12 @@ Sonnet implements, Haiku looks up docs; never ask the owner questions.
 | V-5 | Pure game logic (no DOM) in modules tested with `node --test`; the browser modules are listed in `package.json`; root conventions check passes. | ✅ |
 | V-6 | A balance bot (`tools/sim.mjs`) plays trips with several strategies (idle, sloppy, good) over many seeds; the tuning keeps idle play at 1 star and good play at 4–5 stars. Since D38 / D39 the good bot plans a few jobs ahead like a skilled player and the targets are: idle 1 star everywhere; good about 5 on easy, 4 on normal (with a few complaints), 3–4 on hard; sloppy about 3 / 2–3 / 1–2. The sim also measures the pace (non-ticket needs per minute, idle stretches); `tests/balance.test.js` guards stars, complaints, quests and pace on fixed seeds. | ✅ |
 
+### First-run guide (root T-6)
+
+| ID | Requirement | Status |
+|----|-------------|--------|
+| GU-1 | The first time the game is opened, a guide introduces its vital concepts: a few cards (icon, title, a short text, Skip / Back / Next / Got it), in English and Swedish, with touch wording on touch screens. It never shows again by itself once closed (until the guide's `version` is raised), and a **📖 Guide** button on the title and pause screens opens it again. While it is open no key or tap reaches the game. Built on the shared kit (`src/kit/guide.js`, `src/kit/guidedom.js`); the cards are in `src/guide.js`. | 🚧 D41; `tests/guide.test.js` (every card complete in both languages); the dialog itself is unit-tested at the root (`tests/kit-guide.test.js`). Not yet checked in a browser. |
+
 ### 3.8 Status notes
 - **Browser layer built (D16..D22) and driven in headless Google Chrome (D23 lists what was and was not checked).** ✅ rows
   were seen working there: T-5 (landscape scrolls only while the train moves, platform and station sign at a dwell, the

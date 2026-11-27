@@ -3,6 +3,8 @@
 import { parseFlags } from './flags.js';
 import { randomSeed } from './kit/rng.js';
 import { setupLang } from './kit/langdom.js';
+import { setupGuide } from './kit/guidedom.js';
+import { guideFor } from './guide.js';
 import { createGame, step } from './game.js';
 import { CFG } from './config.js';
 import { createStorage } from './storage.js';
@@ -48,6 +50,12 @@ if (flags.pedals === 'manual') document.querySelector('[data-i18n="howto2"]').da
 lang.bindSwitch(document.getElementById('langSwitch'));
 lang.apply();
 setBackLink();
+
+// The guide (T-6, D22): opens by itself the first time the game is opened, and from the Guide buttons on the title and
+// pause screens. While it is open no key or tap reaches the game (src/kit/guidedom.js).
+const guide = setupGuide({ guide: guideFor(flags), t, storage, isTouch: () => input.touchActive() });
+guide.bindButton(document.getElementById('guideBtn'));
+guide.bindButton(document.getElementById('pauseGuideBtn'));
 
 const flagsText = () => {
   const bits = [];
@@ -195,4 +203,5 @@ if (flags.debug) {
 
 renderer.resize();
 showTitle();
+guide.showFirstTime();
 requestAnimationFrame(frame);

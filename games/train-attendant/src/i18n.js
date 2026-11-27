@@ -2,8 +2,10 @@
 // language for the whole game, set by main.js through src/kit/langdom.js. Station names and passenger names are not
 // translated (A-1). Quest texts are looked up with questKey(type, kind) in quests.js: q_<type>_<kind>.
 import { createI18n } from './kit/lang.js';
+import { withGuideStrings } from './kit/guide.js';
 
-export const STRINGS = {
+// withGuideStrings adds the guide dialog's own words (Next, Back, Skip, ...) from the kit (T-6).
+export const STRINGS = withGuideStrings({
   en: {
     // page, title screen
     canvas: 'Train Attendant game view', language: 'Language',
@@ -71,6 +73,19 @@ export const STRINGS = {
     howto3: 'Fetch coffee and snacks at the café counter in the middle car, then hand them over. Lead standing passengers to a free seat.',
     howto4: 'Accept the radio quests that suit you and keep an eye on the clock. The calmer the train, the more stars.',
     toastAccepted: 'Quest accepted: {quest}', toastFollowers: 'Leading {n}',
+    // the first-run guide (src/guide.js)
+    guideGoalTitle: 'Your train, your passengers',
+    guideGoalText: 'You are the attendant from the first station to the last. Keep the passengers calm: the calmer the train, the more stars at the end of the line.',
+    guideWalkTitle: 'Walk and help',
+    guideWalkText: 'Walk the aisle with ← → or A / D. Space or E is the action: hold it next to a passenger to check a ticket or answer a question.',
+    guideWalkTouch: 'Walk the aisle with the ◀ ▶ buttons. The big button is the action: hold it next to a passenger to check a ticket or answer a question.',
+    guideNeedsTitle: 'The bubble shows what they need',
+    guideNeedsText: '🎫 a ticket check, ❓ a question, ☕ 🥪 coffee or a snack from the café counter in the middle car, 💺 a seat: lead them to a free one.',
+    guideStressTitle: 'Waiting makes them stressed',
+    guideStressText: 'A passenger kept waiting too long files a complaint, and that costs points. Standing passengers get stressed faster, so find them a seat.',
+    guideRadioTitle: 'Side quests by radio',
+    guideRadioText: 'The train manager radios you extra quests. Accept with Y or decline with N, then watch the deadline in the quest list.',
+    guideRadioTouch: 'The train manager radios you extra quests. Tap Accept or Decline, then watch the deadline in the quest list.',
   },
   sv: {
     canvas: 'Spelvy för Tågvärd', language: 'Språk',
@@ -129,8 +144,20 @@ export const STRINGS = {
     howto3: 'Hämta kaffe och mellanmål vid cafédisken i mittenvagnen och lämna över dem. Led stående passagerare till en ledig plats.',
     howto4: 'Ta emot de radiouppdrag som passar dig och håll koll på klockan. Ju lugnare tåg, desto fler stjärnor.',
     toastAccepted: 'Uppdrag antaget: {quest}', toastFollowers: 'Leder {n}',
+    guideGoalTitle: 'Ditt tåg, dina passagerare',
+    guideGoalText: 'Du är tågvärd från första till sista stationen. Håll passagerarna lugna: ju lugnare tåg, desto fler stjärnor vid slutstationen.',
+    guideWalkTitle: 'Gå och hjälp till',
+    guideWalkText: 'Gå längs gången med ← → eller A / D. Mellanslag eller E är handlingen: håll in den bredvid en passagerare för att kontrollera biljetten eller svara på en fråga.',
+    guideWalkTouch: 'Gå längs gången med knapparna ◀ ▶. Den stora knappen är handlingen: håll in den bredvid en passagerare för att kontrollera biljetten eller svara på en fråga.',
+    guideNeedsTitle: 'Pratbubblan visar vad de behöver',
+    guideNeedsText: '🎫 biljettkontroll, ❓ en fråga, ☕ 🥪 kaffe eller mellanmål från cafédisken i mittenvagnen, 💺 en plats: led dem till en ledig.',
+    guideStressTitle: 'Väntan gör dem stressade',
+    guideStressText: 'En passagerare som får vänta för länge klagar, och det kostar poäng. Stående passagerare blir stressade fortare, så hitta en plats åt dem.',
+    guideRadioTitle: 'Sidouppdrag på radion',
+    guideRadioText: 'Tågchefen ropar upp extra uppdrag. Ta emot med Y eller avböj med N, och håll sedan koll på tiden i uppdragslistan.',
+    guideRadioTouch: 'Tågchefen ropar upp extra uppdrag. Tryck på Ta emot eller Avböj, och håll sedan koll på tiden i uppdragslistan.',
   },
-};
+});
 
 export const i18n = createI18n(STRINGS);
 export const { LANGS, DEFAULT_LANG, normalizeLang, pickLang, getLang, setLang, t } = i18n;

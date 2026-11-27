@@ -81,6 +81,12 @@ Sonnet implements, Haiku looks up docs; never ask the owner questions.
 | P-4 | Once the player owns the Gem hatchet, the HUD and minimap point to the Diamond of Your Dreams (D13). | ✅ verified (D19) |
 | P-5 | English and Swedish: every player-facing text (title, shop, pause, minimap, win, HUD, hints, aria labels and tooltips) in both languages, numbers grouped per language. Language from `?lang=en|sv` (the launcher passes it), else the saved choice (`gem-miner.lang`), else the browser language, else English; an **EN / SV** switch on the title screen changes and remembers it. The game name stays "Gem Miner". | ✅ D29, D31 (language rules from the shared kit, one current language; title, switch, reloads, HUD, shop, pause and map compared before and after D31 in headless Chrome, both languages: identical); `tests/i18n.test.js`; Swedish title (with save and second-tap New game), HUD, shop buy/sell messages and pause checked in headless Chrome at 1000x760 and 390x844; the switch back to English keeps focus and is remembered. |
 
+### First-run guide (root T-6)
+
+| ID | Requirement | Status |
+|----|-------------|--------|
+| GU-1 | The first time the game is opened, a guide introduces its vital concepts: a few cards (icon, title, a short text, Skip / Back / Next / Got it), in English and Swedish, with touch wording on touch screens. It never shows again by itself once closed (until the guide's `version` is raised), and a **📖 Guide** button on the title and pause screens opens it again. While it is open no key or tap reaches the game. Built on the shared kit (`src/kit/guide.js`, `src/kit/guidedom.js`); the cards are in `src/guide.js`. | 🚧 D38; `tests/guide.test.js` (every card complete in both languages); the dialog itself is unit-tested at the root (`tests/kit-guide.test.js`). Not yet checked in a browser. |
+
 ### 3.7 Feature flags
 URL query parameters, e.g. `?worldSize=128&camera=center`, defined in `src/flags.js` (parser from the shared kit, D35). Every flag, its values and the old names still accepted are listed in [`docs/FLAGS.md`](FLAGS.md).
 

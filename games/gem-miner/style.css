@@ -79,3 +79,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 .card.fixed .body { flex: 1 1 auto; overflow-y: auto; min-height: 0; margin: 4px -6px; padding: 0 6px; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
 .card.fixed footer { display: flex; gap: 8px; padding-top: 8px; } .card.fixed footer .big { margin: 0; min-height: 48px; line-height: 48px; font-size: 16px; }
 @media (max-height: 460px) { .card.fixed { padding: 8px 12px; } .card.fixed .body h3 { margin: 8px 0 4px; } .row { min-height: 46px; margin: 4px 0; } }
+
+/* The guide dialog (src/kit/guidedom.js, T-6) in this game's colours. */
+:root { --guide-bg: var(--panel); --guide-fg: var(--text); --guide-accent: var(--accent); --guide-accent-fg: var(--accent-ink); }

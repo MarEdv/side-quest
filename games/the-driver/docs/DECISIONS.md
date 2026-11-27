@@ -340,3 +340,17 @@ country  normal  good       253    3.9   0/0/3/3/2        0.0   2.4  1.4    83  
 - **Decision:** a completed drive says "Well driven!" with 3 stars or more and "Fewer bumps next time!" below that
   (`endDoneTextLow`, EN and SV); the Swedish touch hint starts with "Pekskärm:" instead of "Touch:". Text only, no rule
   change. Checked by the i18n tests (key parity); not re-checked in a browser.
+
+## D22 — 2026-11-27 — The first-run guide (GU-1, root T-6, root D-27)
+- **Owner's request:** when the player starts the game for the first time, a guide introduces the vital game concepts,
+  and it can be run again; the same way in every game.
+- **Chosen:** the shared kit guide (root D-27): the cards are data in `src/guide.js` (icon + text key per card), the texts
+  live in `src/i18n.js` next to the rest (`<key>Title`, `<key>Text`, `<key>Touch`), and the kit's own dialog words come in
+  through `withGuideStrings`. `main.js` calls `setupGuide()` and `showFirstTime()` once the start screen shows, and binds
+  the 📖 Guide buttons on the title and pause screens. The seen version is stored under this game's prefix as `guide`.
+- **Cards:** The three-minute drive and its points, steering (lanes wording with `steer=lanes`), gas and brake (manual wording with `pedals=manual`), near misses and the multiplier, crashes and the grass. Written from the How to play texts and the game's real rules (numbers checked in `src/config.js`).
+- **Assumed:** "the first time" is the first time the game is opened, not the first press of Start (one rule for every
+  game, including the ones with Continue, Levels or Arcade); the guide closes back to the start screen and does not start
+  a game by itself.
+- **Not done:** not checked in a browser in this change (the agent session could not start Chrome); unit tests only.
+

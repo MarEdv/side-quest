@@ -4,6 +4,8 @@ import { createRenderer } from './render.js';
 import { createInput } from './input.js';
 import { createStorage } from './kit/storage.js';
 import { setupLang } from './kit/langdom.js';
+import { setupGuide } from './kit/guidedom.js';
+import { guideFor } from './guide.js';
 import { i18n, t, backHref } from './i18n.js';
 import { sanitizeBest, judgeRun } from './best.js';
 
@@ -26,6 +28,11 @@ const setBackLink = () => { $('backLink').href = backHref(); };
 const lang = setupLang(i18n, { storage, key: 'lang', onChange() { setBackLink(); describeFlags(); } });
 
 let mode = 'title'; // title | playing | paused | over
+
+// The guide (T-6, D28): opens by itself the first time the game is opened, and from the Guide buttons on the title and
+// pause screens. While it is open no key or tap reaches the game (src/kit/guidedom.js). A coarse pointer (a finger) gets
+// the touch wording, as the joystick shows for touch in the default controls.
+const guide = setupGuide({ guide: guideFor(flags), t, storage, isTouch: () => !!window.matchMedia?.('(pointer: coarse)').matches });
 let state = createGame(flags, 1);
 let last = 0;
 
@@ -82,10 +89,13 @@ $('menuBtn').addEventListener('click', toTitle);
 $('quitBtn').addEventListener('click', toTitle);
 $('resumeBtn').addEventListener('click', resume);
 $('pauseBtn').addEventListener('click', pause);
+guide.bindButton($('guideBtn'));
+guide.bindButton($('pauseGuideBtn'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 window.addEventListener('blur', pause);
 window.addEventListener('keydown', (e) => {
-  if ((e.code === 'Enter' || e.code === 'Space') && !e.target.closest?.('#langSwitch')) {
+  // Enter / Space on a focused button or link presses that one (Guide, Back to games, the language switch).
+  if ((e.code === 'Enter' || e.code === 'Space') && !e.target.closest?.('button, a')) {
     if (mode === 'title' || mode === 'over') { e.preventDefault(); start(); }
     else if (mode === 'paused') { e.preventDefault(); resume(); }
   }
@@ -113,5 +123,6 @@ lang.apply();
 setBackLink();
 describeFlags();
 renderer.resize();
+guide.showFirstTime();
 requestAnimationFrame(frame);
 if (flags.debug) window.__game = { get state() { return state; }, start };

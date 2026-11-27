@@ -3,8 +3,10 @@
 // Task and station names stay English in world.js (the game logic uses them as ids); NAMES translates them for display.
 
 import { createI18n } from './kit/lang.js';
+import { withGuideStrings } from './kit/guide.js';
 
-export const STRINGS = {
+// withGuideStrings adds the guide dialog's own words (Next, Back, Skip, ...) from the kit (T-6).
+export const STRINGS = withGuideStrings({
   en: {
     canvas: 'Poo Sandwich game',
     pause: 'Pause',
@@ -50,6 +52,24 @@ export const STRINGS = {
     stress: 'STRESS',
     todo: 'TO-DO',
     inboxZero: 'Inbox zero. Suspicious.',
+    // the first-run guide (src/guide.js)
+    guideDayTitle: 'Survive the office day',
+    guideDayText: 'Get through the work day from 09:00 to 17:00 without burning out. Finished tasks give points, and a calm finish gives a bonus.',
+    guideMoveTitle: 'Move around the office',
+    guideMoveText: 'Walk with WASD or the arrow keys, or click where you want to go. P or Esc pauses.',
+    guideMoveTouch: 'Drag on the left half of the screen to steer, like a joystick. ⏸ pauses.',
+    guideMoveTapTitle: 'Move around the office',
+    guideMoveTapText: 'Tap or click where you want to walk. ⏸, P or Esc pauses.',
+    guideTasksTitle: 'Your to-do list',
+    guideTasksText: 'Stand at the station a task shows (☕ 🖨️ 📅 💻 🗄️ 🖥️) until the ring fills. New tasks keep coming in.',
+    guideBossTitle: 'Watch the boss',
+    guideBossText: 'When the boss winds up with a "!", a poo sandwich is on its way. Move out of the way!',
+    guidePooTitle: 'Poo tasks',
+    guidePooText: 'A sandwich that hits you gives you an urgent poo task with a deadline. Solve it at its station before time runs out.',
+    guidePooChoiceTitle: 'Poo challenges',
+    guidePooChoiceText: 'A dodged sandwich stays on the floor for a few seconds. Walk over it to take the challenge for bonus points, or ignore it for a little stress. A direct hit gives you the task anyway.',
+    guideStressTitle: 'Keep stress below 100%',
+    guideStressText: 'Too many tasks raise your stress, and missed deadlines hurt most. At 100% it is burnout and the day is over.',
   },
   sv: {
     canvas: 'Spelet Poo Sandwich',
@@ -96,8 +116,25 @@ export const STRINGS = {
     stress: 'STRESS',
     todo: 'ATT GÖRA',
     inboxZero: 'Tom inkorg. Misstänkt.',
+    guideDayTitle: 'Överlev kontorsdagen',
+    guideDayText: 'Ta dig igenom arbetsdagen från 09:00 till 17:00 utan att gå in i väggen. Klara uppgifter ger poäng, och ett lugnt slut ger bonus.',
+    guideMoveTitle: 'Gå runt på kontoret',
+    guideMoveText: 'Gå med WASD eller piltangenterna, eller klicka dit du vill gå. P eller Esc pausar.',
+    guideMoveTouch: 'Dra på vänstra halvan av skärmen för att styra, som en joystick. ⏸ pausar.',
+    guideMoveTapTitle: 'Gå runt på kontoret',
+    guideMoveTapText: 'Tryck eller klicka dit du vill gå. ⏸, P eller Esc pausar.',
+    guideTasksTitle: 'Din att göra-lista',
+    guideTasksText: 'Stå vid stationen som uppgiften visar (☕ 🖨️ 📅 💻 🗄️ 🖥️) tills ringen är full. Nya uppgifter kommer hela tiden.',
+    guideBossTitle: 'Håll koll på chefen',
+    guideBossText: 'När chefen tar sats med ett "!" är en bajsmacka på väg. Flytta dig!',
+    guidePooTitle: 'Bajsuppgifter',
+    guidePooText: 'En macka som träffar dig ger en brådskande bajsuppgift med deadline. Lös den vid dess station innan tiden tar slut.',
+    guidePooChoiceTitle: 'Bajsutmaningar',
+    guidePooChoiceText: 'En macka du duckat för ligger kvar på golvet några sekunder. Gå på den för att anta utmaningen och få bonuspoäng, eller strunta i den för lite stress. En fullträff ger dig uppgiften ändå.',
+    guideStressTitle: 'Håll stressen under 100 %',
+    guideStressText: 'För många uppgifter höjer stressen, och missade deadlines svider mest. Vid 100 % går du in i väggen och dagen är slut.',
   },
-};
+});
 
 // Station labels and task labels from world.js, by their English text.
 export const NAMES = {

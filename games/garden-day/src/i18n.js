@@ -8,8 +8,10 @@
 //   tx(english)   Text that lives in data tables (levels, quests, settings, end messages): the tables keep their English
 //                 text and tx() looks up the Swedish one (TEXT_SV), so stored data and tests stay language-free.
 import { createI18n } from './kit/lang.js';
+import { withGuideStrings } from './kit/guide.js';
 
-export const STRINGS = {
+// withGuideStrings adds the guide dialog's own words (Next, Back, Skip, ...) from the kit (T-6).
+export const STRINGS = withGuideStrings({
   en: {
     language: 'Language',
     // main menu
@@ -58,6 +60,23 @@ export const STRINGS = {
     hintJoystick: 'Left thumb: steer · hold WORK: work / interact · II: pause',
     hintTap: 'Tap / drag: walk · hold on a task: work · II: pause',
     rotate: 'Rotate your phone for a bigger view', dismiss: 'Dismiss', work: 'WORK', pause: 'Pause',
+    // the first-run guide (src/guide.js)
+    guideGoalTitle: 'Finish the garden before sunset',
+    guideGoalText: 'Rake leaves, trim bushes, mow the lawn and water the flowers: get all 8 chores done before 18:00. Each chore takes a while, so keep at it.',
+    guideMoveTitle: 'Walk and work',
+    guideMoveText: 'Walk with WASD or the arrow keys. Hold Space or E next to a chore to work on it, or at a quest spot to pick up and deliver. P or Esc pauses.',
+    guideMoveTouch: 'Drag on the left half of the screen to steer. Hold WORK (bottom right) next to a chore to work on it, or at a quest spot to pick up and deliver.',
+    guideMoveTapTitle: 'Walk and work',
+    guideMoveTapText: 'Walk with WASD or the arrow keys. Hold Space or E next to a chore to work on it, or at a quest spot to pick up and deliver. P or Esc pauses.',
+    guideMoveTapTouch: 'Tap or drag to walk there. Hold a finger on a chore to work on it, or on a quest spot to pick up and deliver.',
+    guideWifeTitle: 'Stay out of her sight',
+    guideWifeText: 'When your wife spots you, she hands you a side quest (in some levels she calls you anyway). Hedges and the shed block her view.',
+    guideQuestsTitle: 'Side quests',
+    guideQuestsText: 'Fetch what she asks for and bring it where it should go before the quest timer runs out. A finished quest raises Harmony; a failed one costs a lot more.',
+    guideHarmonyTitle: 'Keep Harmony above zero',
+    guideHarmonyText: 'Harmony also drops slowly through the day. If it reaches zero, you are sleeping on the couch and the day is lost.',
+    guideLevelsTitle: 'Levels and Arcade',
+    guideLevelsText: 'Levels get harder one by one: win a level to unlock the next. Arcade is the classic day, set up the way you like in Settings.',
   },
   sv: {
     language: 'Språk',
@@ -100,8 +119,24 @@ export const STRINGS = {
     hintJoystick: 'Vänster tumme: styr · håll JOBBA: arbeta / interagera · II: paus',
     hintTap: 'Tryck / dra: gå · håll på en syssla: arbeta · II: paus',
     rotate: 'Vrid telefonen för en större bild', dismiss: 'Stäng', work: 'JOBBA', pause: 'Paus',
+    guideGoalTitle: 'Gör klart trädgården före solnedgången',
+    guideGoalText: 'Kratta löv, klipp buskar, klipp gräset och vattna blommorna: gör alla 8 sysslorna före 18:00. Varje syssla tar en stund, så håll i.',
+    guideMoveTitle: 'Gå och jobba',
+    guideMoveText: 'Gå med WASD eller piltangenterna. Håll Space eller E vid en syssla för att jobba med den, eller vid ett uppdrag för att hämta och lämna. P eller Esc pausar.',
+    guideMoveTouch: 'Dra på vänstra halvan av skärmen för att styra. Håll JOBBA (nere till höger) vid en syssla för att jobba med den, eller vid ett uppdrag för att hämta och lämna.',
+    guideMoveTapTitle: 'Gå och jobba',
+    guideMoveTapText: 'Gå med WASD eller piltangenterna. Håll Space eller E vid en syssla för att jobba med den, eller vid ett uppdrag för att hämta och lämna. P eller Esc pausar.',
+    guideMoveTapTouch: 'Tryck eller dra för att gå dit. Håll fingret på en syssla för att jobba med den, eller på ett uppdrag för att hämta och lämna.',
+    guideWifeTitle: 'Håll dig undan hennes blick',
+    guideWifeText: 'När din fru ser dig ger hon dig ett sidouppdrag (på vissa banor ropar hon på dig ändå). Häckarna och boden skymmer hennes blick.',
+    guideQuestsTitle: 'Sidouppdrag',
+    guideQuestsText: 'Hämta det hon ber om och lämna det där det ska vara innan uppdragets tid tar slut. Ett klarat uppdrag höjer Harmonin; ett missat kostar mycket mer.',
+    guideHarmonyTitle: 'Håll Harmonin över noll',
+    guideHarmonyText: 'Harmonin sjunker också sakta under dagen. Når den noll får du sova på soffan och dagen är förlorad.',
+    guideLevelsTitle: 'Banor och Arkad',
+    guideLevelsText: 'Banorna blir svårare och svårare: vinn en bana för att låsa upp nästa. Arkad är den klassiska dagen, inställd som du vill under Inställningar.',
   },
-};
+});
 
 // Swedish for the English text in data tables: levels.js, quests.js, game.js (end messages, the wife's line), the
 // settings.js screen layout and the settingsSummary() words stored with Arcade scores.
