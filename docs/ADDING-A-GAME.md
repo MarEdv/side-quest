@@ -48,6 +48,23 @@ A game is a folder `games/<slug>/` (lower-case kebab-case, it becomes the URL) c
   kit's `stringProblems(STRINGS)` (plus `missingHtmlKeys(html, STRINGS)` if the page uses `data-i18n`), and `catch {`
   rather than an unused `catch (e)`.
 
+- **First-run guide (required, T-6):** the first time the game is opened, a short guide introduces its vital concepts,
+  and a **📖 Guide** button on the start screen (and the pause screen) shows it again. Build it from the kit, never by hand:
+  1. List `"guide.js"` and `"guidedom.js"` in `"kit"` and `"kit/guidedom.js"` in `"browserModules"`.
+  2. Put the cards in `src/guide.js`: `export const GUIDE = { version: 1, steps: [{ icon: '🚆', key: 'guideGoal' }, ...] }`,
+     3 to 7 of them, covering what a new player must know (the goal, the controls, the main mechanics, how you lose or
+     score). Add `touch: true` to a card whose wording differs on a touch screen.
+  3. Give each card `<key>Title` and `<key>Text` (plus `<key>Touch`) in every language of `src/i18n.js`, and wrap the table:
+     `export const STRINGS = withGuideStrings({ en: {...}, sv: {...} })` (from `./kit/guide.js`), which adds the dialog's
+     own words.
+  4. In `main.js`: `const guide = setupGuide({ guide: GUIDE, t, storage, isTouch })`, `guide.bindButton(...)` for the
+     Guide buttons (`data-i18n="guideOpen"`), and `guide.showFirstTime()` once the start screen shows.
+  5. `tests/guide.test.js`: `assert.deepEqual(guideProblems(GUIDE, STRINGS), [])`. Optionally tint it in `style.css`
+     with `--guide-accent`, `--guide-bg`, `--guide-fg`, `--guide-accent-fg`.
+
+  Any of the six games shows the whole pattern (Train Attendant is the plainest). The root `npm test` fails until all of
+  it is in place. Raise `version` when the game's concepts change, so every player sees the new guide once.
+
 Recommended: the game's own `README.md`, `CLAUDE.md` (copy the skeleton of an existing game's) and `docs/`.
 
 ## Shared code (the kit)
@@ -67,8 +84,9 @@ folder is served on its own.
 
 1. Create or copy the folder into `games/<slug>/`.
 2. Add `game.json`.
-3. Run `npm run registry` (rewrites `games.json`), `npm run kit` if the game lists kit modules, and `npm test`.
-4. Commit the folder and `games.json` together, then push `main`. CI tests and deploys.
+3. Add the first-run guide (above).
+4. Run `npm run registry` (rewrites `games.json`), `npm run kit` (the game lists kit modules, the guide's at least), and `npm test`.
+5. Commit the folder and `games.json` together, then push `main`. CI tests and deploys.
 
 ## Bringing a game's git history from another repo
 

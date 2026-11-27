@@ -15,6 +15,10 @@ https://maredv.github.io/side-quest/ (repo `MarEdv/side-quest`).
    `games/<slug>/src/kit/`: never edit those; change `kit/<name>.js`, run `npm run kit`, commit both.
 6. **Commit often**, small focused commits. Run `npm test` at the root before committing.
 7. Don't ask the owner questions — make a reasonable assumption and log it.
+8. **Every game has a first-run guide** (T-6, D-27): the first time it is opened, a few cards from the kit's guide
+   (`kit/guide.js`, `kit/guidedom.js`) introduce its vital concepts, and a Guide button on the start and pause screens
+   shows it again. A new game gets it from the start (`docs/ADDING-A-GAME.md`); `npm test` fails without it. When a
+   game's concepts change, update its cards in `src/guide.js` and raise `version`.
 
 ## Layout
 - `index.html`, `launcher.css`, `src/launcher.js` – launcher (browser glue). `src/registry.js`, `src/installmodel.js` – pure
@@ -33,8 +37,8 @@ https://maredv.github.io/side-quest/ (repo `MarEdv/side-quest`).
 - `games/side-quest/` – redirect stub for Garden Day's old URL (`"movedTo"` in its `game.json`, D-5), with its own retire
   `sw.js`. Not a game; keep it.
 - `tools/check-conventions.mjs` + `tests/conventions.test.js` – check every game for relative URLs, imports that stay in
-  its folder, a standard `package.json` and DOM-free logic modules (a game lists its browser modules in `package.json`
-  `"browserModules"`), D-10.
+  its folder, a standard `package.json`, DOM-free logic modules (a game lists its browser modules in `package.json`
+  `"browserModules"`), D-10, and the first-run guide (D-27).
 - `tools/build-registry.mjs`, `tools/sync-kit.mjs`, `tools/test-all.mjs`; `docs/` – launcher requirements, decisions, `ADDING-A-GAME.md`,
   `STREAMLINING.md` (cross-part alignment analysis and task plan, D-8).
 

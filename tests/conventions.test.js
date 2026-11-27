@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import {
   stripCode, findAbsoluteUrls, findImports, checkRelativeUrls, checkImports, checkPackage,
   browserGlobalsIn, checkPurity, gameSlugs, checkGame, checkLauncher, checkKitModules, checkConventions,
-  findUnusedCatchBindings, checkCatchStyle, checkI18nTest,
+  findUnusedCatchBindings, checkCatchStyle, checkI18nTest, checkGuide,
 } from '../tools/check-conventions.mjs';
 import { ROOT } from '../tools/build-registry.mjs';
 
@@ -28,7 +28,7 @@ test('the real repo lists the six games', () => {
 });
 
 for (const slug of ['garden-day', 'gem-miner', 'poo-sandwich', 'the-dangerous-forest', 'the-driver', 'train-attendant']) {
-  test(`${slug} follows the conventions (relative URLs, imports, package.json, DOM-free logic)`, () => {
+  test(`${slug} follows the conventions (relative URLs, imports, package.json, DOM-free logic, the guide)`, () => {
     assert.deepEqual(checkGame(ROOT, slug), []);
   });
 }
@@ -289,6 +289,34 @@ test('checkGame and checkLauncher run the catch and i18n checks', (t) => {
   assert.match(launcher, /launcher\/src\/launcher\.js:1: catch \(_\)/);
   assert.match(launcher, /launcher\/tools\/t\.mjs:1: catch \(_\)/);
   assert.match(launcher, /launcher\/tests\/i18n\.test\.js must call stringProblems\(/);
+});
+
+test('checkGuide wants the kit guide: both modules, src/guide.js, a guide test, setupGuide, showFirstTime and a Guide button', (t) => {
+  const pkg = { kit: ['guide.js', 'guidedom.js'] };
+  const good = fixture(t, {
+    'src/guide.js': 'export const GUIDE = {};',
+    'src/main.js': "const g = setupGuide({}); g.bindButton(b); g.showFirstTime();",
+    'tests/guide.test.js': 'assert.deepEqual(guideProblems(GUIDE, STRINGS), []);',
+    'index.html': '<button data-i18n="guideOpen"></button>',
+  });
+  assert.deepEqual(checkGuide(good, pkg, 'g'), []);
+  const p = checkGuide(fixture(t, {
+    'src/kit/guidedom.js': 'export function setupGuide() { return { showFirstTime() {} }; } // guideOpen',
+    'src/main.js': '// setupGuide({}).showFirstTime()',
+    'tests/guide.test.js': '// guideProblems(GUIDE)',
+  }), { kit: ['guide.js'] }, 'g').join('\n');
+  assert.match(p, /g\/package\.json: "kit" must list guidedom\.js/);
+  assert.match(p, /g\/src\/guide\.js is missing/);
+  assert.match(p, /g\/tests\/guide\.test\.js must call guideProblems\(/);
+  assert.match(p, /no module calls setupGuide\(/); // the kit copy and comments do not count
+  assert.match(p, /never opens by itself/);
+  assert.match(p, /no Guide button/);
+  assert.match(checkGuide(fixture(t, {}), null, 'g').join('\n'), /g\/tests\/guide\.test\.js is missing/);
+});
+
+test('checkGame runs the guide check', (t) => {
+  const root = fixture(t, { 'games/g/package.json': JSON.stringify({ ...GOOD_PKG, browserModules: [] }) });
+  assert.match(checkGame(root, 'g').join('\n'), /games\/g\/package\.json: "kit" must list guide\.js/);
 });
 
 test('the real kit uses the bare catch where the error is unused', () => {

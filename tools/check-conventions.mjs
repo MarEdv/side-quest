@@ -1,5 +1,6 @@
 // Checks the repo's written conventions (S-2): relative URLs, imports that stay inside the game, a standard
 // package.json, and DOM-free logic modules. No dependencies. Every function returns a list of problem strings.
+// Since D-27 also: every game has the kit's first-run guide (checkGuide).
 // Usage: node tools/check-conventions.mjs   prints the problems and exits non-zero when there are any
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative, extname, sep } from 'node:path';
@@ -258,6 +259,29 @@ export function checkI18nTest(dir, label = dir) {
   return problems;
 }
 
+// ---------------------------------------------------------------- G: the first-run guide (T-6, D-27)
+
+// Every game has the kit's guide: it lists guide.js and guidedom.js, keeps its cards in src/guide.js, checks them with
+// guideProblems( in tests/guide.test.js, and its code (not the kit copies) calls setupGuide(, opens it the first time
+// with showFirstTime( and offers it again from a button labelled with the kit's guideOpen text.
+export function checkGuide(dir, pkg, label = dir) {
+  const problems = [];
+  const kit = Array.isArray(pkg?.kit) ? pkg.kit : [];
+  for (const m of ['guide.js', 'guidedom.js']) if (!kit.includes(m)) problems.push(`${label}/package.json: "kit" must list ${m} (every game has the first-run guide, T-6)`);
+  if (!existsSync(join(dir, 'src', 'guide.js'))) problems.push(`${label}/src/guide.js is missing (the guide's cards)`);
+  const test = join(dir, 'tests', 'guide.test.js');
+  if (!existsSync(test)) problems.push(`${label}/tests/guide.test.js is missing`);
+  else if (!/\bguideProblems\s*\(/.test(stripCode(read(test), { strings: false }))) problems.push(`${label}/tests/guide.test.js must call guideProblems( from kit/guide.js`);
+  const srcDir = join(dir, 'src');
+  const own = existsSync(srcDir) ? listFiles(srcDir, ['.js']).filter((f) => !f.startsWith('kit/')) : [];
+  const code = own.map((f) => stripCode(read(join(srcDir, f)), { strings: false })).join('\n');
+  const texts = own.map((f) => read(join(srcDir, f))).join('\n') + (existsSync(join(dir, 'index.html')) ? read(join(dir, 'index.html')) : '');
+  if (!/\bsetupGuide\s*\(/.test(code)) problems.push(`${label}/src: no module calls setupGuide( from kit/guidedom.js`);
+  if (!/\.showFirstTime\s*\(/.test(code)) problems.push(`${label}/src: the guide never opens by itself (call showFirstTime( after the start screen shows)`);
+  if (!/guideOpen/.test(texts)) problems.push(`${label}: no Guide button (a button with the guideOpen text) to open the guide again`);
+  return problems;
+}
+
 // ---------------------------------------------------------------- everything
 
 export function gameSlugs(root = ROOT) {
@@ -275,6 +299,7 @@ export function checkGame(root, slug) {
     ...checkPurity(join(dir, 'src'), pkg?.browserModules ?? null, label),
     ...checkCatchStyle(dir, [''], label),
     ...checkI18nTest(dir, label),
+    ...checkGuide(dir, pkg, label),
   ];
 }
 
