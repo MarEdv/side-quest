@@ -1,6 +1,7 @@
 {
   "title": "Garden Day",
   "description": "Finish the garden chores before sunset while your wife hands out side quests. Stay out of sight! (Formerly called Side Quest.)",
+  "category": "side-quest",
   "thumbnail": "icons/icon-512.png",
   "tags": ["keyboard", "touch"],
   "order": 1,

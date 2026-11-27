@@ -1,5 +1,5 @@
 // Launcher: reads games.json and renders one card per game. Browser glue only; the rules live in registry.js.
-import { sortGames } from './registry.js';
+import { sortGames, filterGames, CATEGORIES } from './registry.js';
 import { installKind, detectIOS, detectStandalone } from './installmodel.js';
 import { createStorage } from '../kit/storage.js';
 import { setupLang } from '../kit/langdom.js';
@@ -7,6 +7,7 @@ import { i18n, t, tagLabel, localizeGame, gameHref } from './i18n.js';
 
 const list = document.getElementById('games');
 const status = document.getElementById('status');
+const filterGroup = document.getElementById('filter');
 let games = null;
 let statusKey = 'loading';
 
@@ -14,6 +15,10 @@ let statusKey = 'loading';
 let backend = null;
 try { backend = window.localStorage; } catch { /* not remembered */ }
 const storage = createStorage(backend, 'launcher.');
+
+// Category filter (L-11, D-26): All, Side Quest or By request, remembered like the language.
+const savedFilter = storage.get('filter');
+let filter = CATEGORIES.includes(savedFilter) ? savedFilter : 'all';
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -46,17 +51,35 @@ function setStatus(key) {
 const lang = setupLang(i18n, { storage, key: 'lang', onChange: renderLang });
 
 function renderLang() {
-  setStatus(statusKey);
-  if (games) list.replaceChildren(...games.map(card));
+  if (games) renderGames(); else setStatus(statusKey);
 }
+
+function renderGames() {
+  const shown = filterGames(games, filter);
+  list.replaceChildren(...shown.map(card));
+  setStatus(!games.length ? 'empty' : shown.length ? '' : 'emptyFilter');
+}
+
+function renderFilter() {
+  for (const button of filterGroup.querySelectorAll('[data-filter]')) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+}
+
+filterGroup.addEventListener('click', (e) => {
+  const next = e.target?.closest?.('[data-filter]')?.dataset.filter;
+  if (!next || next === filter) return;
+  filter = next;
+  storage.set('filter', filter);
+  renderFilter();
+  if (games) renderGames();
+});
+renderFilter();
 
 async function main() {
   try {
     const res = await fetch('games.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     games = sortGames(await res.json());
-    list.replaceChildren(...games.map(card));
-    setStatus(games.length ? '' : 'empty');
+    renderGames();
   } catch {
     setStatus('error');
   }

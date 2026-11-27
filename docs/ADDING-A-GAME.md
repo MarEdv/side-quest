@@ -10,6 +10,7 @@ A game is a folder `games/<slug>/` (lower-case kebab-case, it becomes the URL) c
   {
     "title": "My Game",
     "description": "One or two sentences shown on the card.",
+    "category": "side-quest",
     "thumbnail": "icons/icon-512.png",
     "icon": "🎲",
     "tags": ["keyboard", "touch"],
@@ -18,7 +19,8 @@ A game is a folder `games/<slug>/` (lower-case kebab-case, it becomes the URL) c
   }
   ```
 
-  `title` and `description` are required. `thumbnail` is a path inside the game folder; without it the card shows `icon`
+  `title`, `description` and `category` are required. `category` is `side-quest` (a game about juggling side quests)
+  or `by-request` (a game someone asked for); the launcher's filter uses it. `thumbnail` is a path inside the game folder; without it the card shows `icon`
   (an emoji, default 🎮). Games with `order` come first, ascending; the rest follow by title. `i18n` gives the card's
   `title` and/or `description` per language (the launcher offers `en` and `sv`; a missing field falls back to English).
 

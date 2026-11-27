@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { LANGS, STRINGS, normalizeLang, pickLang, getLang, setLang, t, tagLabel, localizeGame, gameHref } from '../src/i18n.js';
 import { stringProblems, missingHtmlKeys } from '../kit/lang.js';
 import { collect, ROOT } from '../tools/build-registry.mjs';
+import { CATEGORIES } from '../src/registry.js';
 
 test('English and Swedish have the same keys, none empty', () => {
   assert.deepEqual(LANGS, ['en', 'sv']);
@@ -60,6 +61,12 @@ test('card links pass the language on to the game', (ctx) => {
   setLang('sv');
   assert.equal(gameHref({ path: 'games/demo/' }), 'games/demo/?lang=sv');
   assert.equal(gameHref({ path: 'games/demo/' }, 'sv'), 'games/demo/?lang=sv');
+});
+
+test('every category has a filter button with a translated label', () => {
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  for (const c of ['all', ...CATEGORIES]) assert.ok(html.includes(`data-filter="${c}"`), c);
+  for (const c of CATEGORIES) for (const lang of LANGS) assert.ok(STRINGS[lang][`category.${c}`], `${lang} category.${c}`);
 });
 
 test('every listed game has a Swedish description', () => {

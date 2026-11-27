@@ -1,6 +1,7 @@
 {
   "title": "The Driver",
   "description": "Three minutes behind the wheel: weave through the evening traffic from afternoon to night without a scratch.",
+  "category": "by-request",
   "icon": "🚗",
   "tags": ["keyboard", "touch"],
   "order": 5,

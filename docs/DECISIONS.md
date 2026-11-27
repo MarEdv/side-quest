@@ -478,3 +478,20 @@ Wave 6 (S-11, S-12, S-15) is done, which completes every P1 and P2 task in `docs
   change would not change the worker's bytes, so no reinstall); let each game keep or get its own worker (the nested scope
   would win and the files would be cached twice; Garden Day was the only one, and the owner asked for it to go); Background
   Sync or Periodic Sync (nothing in the games sends data or needs a refresh while closed).
+
+### D-26 — The launcher filters games by category: Side Quest or By request (2026-11-27) — adds L-11
+- **Owner's request:** the root page should filter the games on two categories, "Side Quest" and "By request", or show all.
+- **Chosen:** a required `category` in each `game.json` (`side-quest` or `by-request`, checked by `validateMeta` and
+  copied into `games.json`), and a row of three toggle buttons (All / Side Quest / By request, `aria-pressed`, the same
+  pattern as the language switch) above the cards. The filtering rule is `filterGames()` in `src/registry.js` (pure,
+  tested); `src/launcher.js` only renders. The choice is remembered under `launcher.filter`; All is the default and any
+  unknown saved value falls back to it. Swedish labels: Sidouppdrag (the word the games use for side quests) and På
+  beställning.
+- **Assumed categories** (the owner didn't say which game is which): Side Quest = Garden Day, Poo Sandwich and Train
+  Attendant, the games whose core is someone handing you extra tasks (the wife's side quests, the boss's poo sandwiches,
+  the train manager's radio calls); By request = Gem Miner, The Driver and The Dangerous Forest, which have no side-quest
+  mechanic. Changing one is a one-line `game.json` edit plus `npm run registry`.
+- **Alternatives:** reuse `tags` (tags describe controls and are shown on the card; a filter needs exactly one value per
+  game, which a free list can't guarantee); an optional category with a default (a new game would silently land in one
+  filter); a `<select>` (one more tap on a phone for only three choices); `?category=` in the URL (nothing links to a
+  filtered view yet, easy to add later).

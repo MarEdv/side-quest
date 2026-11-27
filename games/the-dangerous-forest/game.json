@@ -1,6 +1,7 @@
 {
   "title": "The Dangerous Forest",
   "description": "Dig for gems in the mine by day, fight the zombies that drop from the trees by night, upgrade your gear at the smith's and find the prize room.",
+  "category": "by-request",
   "icon": "🌲",
   "tags": ["keyboard", "touch"],
   "order": 6,

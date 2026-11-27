@@ -3,6 +3,9 @@
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+// Every game is in one category (L-11, D-26): a game about juggling side quests, or one made because someone asked for it.
+export const CATEGORIES = ['side-quest', 'by-request'];
+
 // Returns a list of problems with one game.json (empty = valid).
 export function validateMeta(slug, meta) {
   const errors = [];
@@ -11,6 +14,7 @@ export function validateMeta(slug, meta) {
   if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return [...errors, `games/${slug}/game.json: must be a JSON object`];
   if (typeof meta.title !== 'string' || !meta.title.trim()) fail('"title" is required');
   if (typeof meta.description !== 'string' || !meta.description.trim()) fail('"description" is required');
+  if (!CATEGORIES.includes(meta.category)) fail(`"category" must be one of ${CATEGORIES.map((c) => `"${c}"`).join(', ')}`);
   if (meta.thumbnail !== undefined && typeof meta.thumbnail !== 'string') fail('"thumbnail" must be a path relative to the game folder');
   if (meta.icon !== undefined && typeof meta.icon !== 'string') fail('"icon" must be a string (an emoji)');
   if (meta.tags !== undefined && !(Array.isArray(meta.tags) && meta.tags.every((t) => typeof t === 'string'))) fail('"tags" must be a list of strings');
@@ -27,7 +31,7 @@ export function validateMeta(slug, meta) {
 // One games.json entry. Paths are relative to the site root so the launcher can link straight to them.
 export function toEntry(slug, meta) {
   const path = `games/${slug}/`;
-  const entry = { slug, path, title: meta.title, description: meta.description };
+  const entry = { slug, path, title: meta.title, description: meta.description, category: meta.category };
   if (meta.thumbnail) entry.thumbnail = path + meta.thumbnail.replace(/^\.\//, '');
   if (meta.icon) entry.icon = meta.icon;
   entry.tags = meta.tags ?? [];
@@ -41,5 +45,8 @@ export function sortGames(games) {
   const key = (g) => (Number.isFinite(g.order) ? g.order : Infinity);
   return [...games].sort((a, b) => key(a) - key(b) || a.title.localeCompare(b.title));
 }
+
+// The launcher's filter: 'all' (or anything that is not a category) keeps every game.
+export const filterGames = (games, filter) => (CATEGORIES.includes(filter) ? games.filter((g) => g.category === filter) : games);
 
 export const serialize = (games) => JSON.stringify(games, null, 2) + '\n';

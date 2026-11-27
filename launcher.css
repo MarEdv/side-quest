@@ -55,6 +55,14 @@ button { font: inherit; cursor: pointer; }
 }
 .lang button[aria-pressed="true"] { background: var(--tag-bg); color: var(--text); }
 .lang button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.filter button {
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 600; font-size: 0.95rem;
+}
+.filter button:hover { background: var(--surface-hover); }
+.filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.filter button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .install {
   padding: 10px 18px; border-radius: 999px; border: 0; min-height: 44px;
   background: var(--accent); color: var(--bg); font-weight: 700;

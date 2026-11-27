@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { validateMeta, toEntry, sortGames, serialize } from '../src/registry.js';
+import { validateMeta, toEntry, sortGames, filterGames, CATEGORIES, serialize } from '../src/registry.js';
 import { collect, precacheList, withPrecache, ROOT } from '../tools/build-registry.mjs';
 
 test('every games/<slug>/ has a valid game.json and index.html', () => {
@@ -50,21 +50,44 @@ test('a "movedTo" redirect stub is not listed, and its target is a listed game',
   assert.ok(games.some((g) => g.slug === 'garden-day'));
 });
 
+const META = { title: 'T', description: 'D', category: 'side-quest' };
+
 test('validateMeta rejects bad slugs and missing fields', () => {
-  assert.deepEqual(validateMeta('ok-game', { title: 'T', description: 'D' }), []);
-  assert.equal(validateMeta('Bad_Slug', { title: 'T', description: 'D' }).length, 1);
-  assert.equal(validateMeta('ok', { description: 'D' }).length, 1);
-  assert.equal(validateMeta('ok', { title: 'T', description: 'D', tags: 'x', order: 'first' }).length, 2);
+  assert.deepEqual(validateMeta('ok-game', META), []);
+  assert.equal(validateMeta('Bad_Slug', META).length, 1);
+  assert.equal(validateMeta('ok', { description: 'D', category: 'by-request' }).length, 1);
+  assert.equal(validateMeta('ok', { ...META, tags: 'x', order: 'first' }).length, 2);
   assert.equal(validateMeta('ok', []).length, 1);
 });
 
+test('validateMeta requires a known category, and toEntry keeps it', () => {
+  assert.deepEqual(CATEGORIES, ['side-quest', 'by-request']);
+  assert.deepEqual(validateMeta('ok', { ...META, category: 'by-request' }), []);
+  assert.match(validateMeta('ok', { title: 'T', description: 'D' })[0], /"category"/);
+  assert.equal(validateMeta('ok', { ...META, category: 'puzzle' }).length, 1);
+  assert.equal(toEntry('ok', { ...META, category: 'by-request' }).category, 'by-request');
+});
+
+test('every listed game has a category', () => {
+  for (const g of collect().games) assert.ok(CATEGORIES.includes(g.category), g.slug);
+});
+
+test('filterGames keeps one category, or every game for "all" and unknown filters', () => {
+  const games = [{ slug: 'a', category: 'side-quest' }, { slug: 'b', category: 'by-request' }, { slug: 'c', category: 'side-quest' }];
+  assert.deepEqual(filterGames(games, 'side-quest').map((g) => g.slug), ['a', 'c']);
+  assert.deepEqual(filterGames(games, 'by-request').map((g) => g.slug), ['b']);
+  assert.deepEqual(filterGames(games, 'all'), games);
+  assert.deepEqual(filterGames(games, 'nonsense'), games);
+  assert.deepEqual(filterGames(games, null), games);
+});
+
 test('validateMeta accepts i18n title/description strings per language, and toEntry keeps them', () => {
-  const meta = { title: 'T', description: 'D', i18n: { sv: { description: 'Svensk' } } };
+  const meta = { ...META, i18n: { sv: { description: 'Svensk' } } };
   assert.deepEqual(validateMeta('ok', meta), []);
   assert.deepEqual(toEntry('ok', meta).i18n, { sv: { description: 'Svensk' } });
-  assert.equal(validateMeta('ok', { title: 'T', description: 'D', i18n: { sv: 'Svensk' } }).length, 1);
-  assert.equal(validateMeta('ok', { title: 'T', description: 'D', i18n: { sv: { title: 3 } } }).length, 1);
-  assert.equal(validateMeta('ok', { title: 'T', description: 'D', i18n: [] }).length, 1);
+  assert.equal(validateMeta('ok', { ...META, i18n: { sv: 'Svensk' } }).length, 1);
+  assert.equal(validateMeta('ok', { ...META, i18n: { sv: { title: 3 } } }).length, 1);
+  assert.equal(validateMeta('ok', { ...META, i18n: [] }).length, 1);
 });
 
 test('toEntry makes paths relative to the site root', () => {

@@ -4,6 +4,7 @@
     "path": "games/garden-day/",
     "title": "Garden Day",
     "description": "Finish the garden chores before sunset while your wife hands out side quests. Stay out of sight! (Formerly called Side Quest.)",
+    "category": "side-quest",
     "thumbnail": "games/garden-day/icons/icon-512.png",
     "tags": [
       "keyboard",
@@ -21,6 +22,7 @@
     "path": "games/poo-sandwich/",
     "title": "Poo Sandwich",
     "description": "Survive the office work day while your boss throws poo sandwiches at you.",
+    "category": "side-quest",
     "icon": "🥪",
     "tags": [
       "keyboard",
@@ -38,6 +40,7 @@
     "path": "games/gem-miner/",
     "title": "Gem Miner",
     "description": "Dig through dirt, stone, granite and obsidian for gems, buy better hatchets and find the Diamond of Your Dreams.",
+    "category": "by-request",
     "icon": "💎",
     "tags": [
       "keyboard",
@@ -55,6 +58,7 @@
     "path": "games/train-attendant/",
     "title": "Train Attendant",
     "description": "Walk the aisle, check tickets, serve coffee and keep the passengers calm, while the train manager radios you side quests.",
+    "category": "side-quest",
     "icon": "🚆",
     "tags": [
       "keyboard",
@@ -72,6 +76,7 @@
     "path": "games/the-driver/",
     "title": "The Driver",
     "description": "Three minutes behind the wheel: weave through the evening traffic from afternoon to night without a scratch.",
+    "category": "by-request",
     "icon": "🚗",
     "tags": [
       "keyboard",
@@ -89,6 +94,7 @@
     "path": "games/the-dangerous-forest/",
     "title": "The Dangerous Forest",
     "description": "Dig for gems in the mine by day, fight the zombies that drop from the trees by night, upgrade your gear at the smith's and find the prize room.",
+    "category": "by-request",
     "icon": "🌲",
     "tags": [
       "keyboard",

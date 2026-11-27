@@ -1,6 +1,7 @@
 {
   "title": "Train Attendant",
   "description": "Walk the aisle, check tickets, serve coffee and keep the passengers calm, while the train manager radios you side quests.",
+  "category": "side-quest",
   "icon": "🚆",
   "tags": ["keyboard", "touch"],
   "order": 4,
