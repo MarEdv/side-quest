@@ -390,3 +390,7 @@ scrolls on 800 px tall screens because of the six how-to lines.
   a game by itself.
 - **Not done:** not checked in a browser in this change (the agent session could not start Chrome); unit tests only.
 
+## D19 — 2026-11-27 — The first-run guide checked in a browser (GU-1, root D-28)
+- Supersedes the "Not done" line of D18. Checked in headless Chrome 158 over the DevTools protocol (throwaway scripts outside the repo, `python3 -m http.server`), from a cleared `localStorage`: the guide opens by itself on the first visit with focus on Next and the page inert; → steps; P while it is open neither pauses nor starts the game; Tab stays inside; Esc closes it back to the start screen and stores `guide` = 1 under the game's prefix; a reload does not open it again; the start screen's Guide button opens it with Close instead of Skip; Enter walks to Got it, which closes it and hands focus back to the button; started, paused with P, the pause screen's Guide button opens it over the pause screen and Esc leaves the game paused; Swedish (`?lang=sv`) shows Stäng / Nästa / "1 av n" and Swedish cards; with touch emulation at 390x844, 667x375 and 320x568 the card fits on screen and shows the touch wording; no page errors or console warnings.
+- **Not done:** a real phone, Safari.
+
