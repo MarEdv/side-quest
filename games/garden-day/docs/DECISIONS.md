@@ -772,3 +772,28 @@ Cache-Control, so heuristic freshness hid some effects and showed others that Gi
 - **Alternatives:** no link and rely on the browser's back button (the old assumption A-2; it does not work in an
   installed app or a new tab); a text link outside the button column (not reachable the same way and a different look);
   a plain `../../` (the launcher would not follow a language chosen here).
+
+### D-41 — No install or service worker of its own: the site is the app (2026-11-27) — retires M-10, I-1..I-4
+- **Context:** The owner asked for the root project (the launcher and every game) to be installable and to run offline in
+  the background, and for Garden Day to drop the same capabilities. The site's service worker (root `sw.js`, root D-25)
+  now precaches and serves every game, this one included, and the launcher is the one installable app (root L-7).
+- **Chosen:** removed the manifest, the Apple / mobile-web-app install tags and the apple-touch-icon from `index.html`;
+  `manifest.webmanifest`, `src/install.js`, `src/installui.js`, `src/installmodel.js` (with its test), the install texts
+  in `src/i18n.js`, the install styles in `style.css`, the main-menu Install app button and the end-screen invitation;
+  the kit's `install.js` (no longer listed in `package.json`); the `installable` tag in `game.json`; `icons/icon-180.png`
+  and `icons/icon-maskable-512.png` (only the manifest and the Apple tag used them; `icon-192.png` stays the favicon and
+  `icon-512.png` the launcher thumbnail). `tests/pwa.test.js` became `tests/page.test.js` (the icon, stylesheet and D-28
+  checks stay).
+- **`sw.js` is now the retire worker** (the old `tools/sw-kill.js`, which it replaces): browsers with the old registration
+  fetch it on their next visit, it deletes the `sidequest-*` caches and unregisters, so the next page load is served by the
+  root worker, which uses its own cache name. Kept deployed for players who come back late; nothing registers it, and the
+  game registers no worker (`tests/sw.test.js` checks both). Scores, levels and settings are in localStorage, untouched;
+  the old `sidequest.v1.install` record is left where it is (nothing reads it, and deleting it gains nothing).
+- **Trade-off:** offline play now needs the launcher to have been opened once in that browser (that is where the root
+  worker is registered; the game may not reach outside its folder, root rule 4). A player who only ever opens the game's
+  own address, or an old Garden Day home-screen icon on iOS (which has its own storage), plays online only. Old Garden Day
+  installs on Android / desktop keep opening the game and, once the launcher has run, work offline.
+- **Alternatives:** keep the game's worker next to the root one (two workers and two caches for the same files, and the
+  nested scope would win, so the root worker would never serve this game); register the root worker from the game
+  (`../../sw.js` leaves the game folder, against root rule 4); keep the install invitation pointing at the launcher's
+  manifest (also leaves the folder, and the launcher already offers the install).

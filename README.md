@@ -14,7 +14,8 @@ A collection of small single-player browser games about getting distracted, behi
 | [The Dangerous Forest](games/the-dangerous-forest/) | Mine gems by day, fight the zombies that drop from the trees by night, upgrade at the smith's and find the prize room. |
 
 Install it as an app with the **Install app** button (Chrome, Edge, Android), or on iPhone / iPad via Share > **Add to Home
-Screen**. Games open inside the app.
+Screen**. Games open inside the app. Once the launcher has been opened online, every game also works offline (a service
+worker keeps a copy of the whole site).
 
 Zero dependencies: vanilla JS ES modules, no build step. Each game lives in its own folder with its own README,
 tests and docs.
@@ -24,7 +25,7 @@ tests and docs.
 ```sh
 npm start          # http://localhost:8000 (launcher), games at /games/<slug>/
 npm test           # launcher + registry tests, then every game's tests
-npm run registry   # rebuild games.json from games/*/game.json
+npm run registry   # rebuild games.json from games/*/game.json, and the sw.js precache list
 ```
 
 ## Add a game

@@ -39,4 +39,4 @@ One canonical copy of the code that every part needs and that knows nothing abou
   A game that lists a browser module adds `kit/<name>.js` to its `browserModules`.
 - Tests live in the root `tests/` folder as `kit-<name>.test.js` and run with the root `npm test`.
 - Changing a module changes every part that uses it: run the root `npm test`, and check each of those parts in a browser
-  when the module touches the DOM. A game with a service worker precache list (Garden Day) must list its kit copies there.
+  when the module touches the DOM. New or removed kit copies change what the root `sw.js` precaches: run `npm run registry`.

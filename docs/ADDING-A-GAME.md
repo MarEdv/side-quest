@@ -96,8 +96,10 @@ Then move anything that must live at the repo root (CI workflows, `.gitignore` e
 
 ## Things to watch
 
-- **Service workers**: register with a relative URL (`register('sw.js')`) so the scope stays inside the game folder, and use
-  a cache name unique to the game. Never register a worker at the site root (the root `sw.js` is reserved, D-2).
+- **Offline and install**: don't give a game its own service worker or manifest. The root `sw.js` (D-25) precaches every
+  listed game and serves it offline, and the launcher is the installable app. `npm run registry` adds the game's files to
+  the worker's precache list; run it again whenever you add, remove or rename a file the game serves (`npm test` fails
+  until you do). Files under `tests/`, `docs/`, `tools/`, `*.md`, `package.json` and `game.json` are never precached.
 - **localStorage** is shared by every game on the origin: prefix your keys with the game's slug.
 - **Back to games:** the start screen has a link to `../../?lang=<the game's current language>` ("Back to games" /
   "Tillbaka till spelen"), updated when the player switches language: the mirror of the launcher's `?lang=` hand-off.

@@ -63,7 +63,6 @@ async function main() {
 }
 
 // Install as an app (L-7, D-6): a native prompt where the browser offers one, Share > Add to Home Screen steps on iOS.
-// No service worker: Chromium no longer needs one to install, and the root sw.js is reserved (D-2).
 function setupInstall() {
   const button = document.getElementById('install');
   const ios = document.getElementById('ios-install');
@@ -107,8 +106,17 @@ function setupInstall() {
   refresh();
 }
 
+// The site's service worker (L-10, D-25): the launcher and every game open offline once it has installed. Relative URL,
+// so its scope is the site root (on Pages: /side-quest/). Registered after load so its precache never slows the first page.
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  const reg = () => navigator.serviceWorker.register('sw.js').catch(() => { /* the launcher works without it, online */ });
+  if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg, { once: true });
+}
+
 lang.bindSwitch(document.getElementById('lang'));
 lang.apply();
 setupInstall();
+registerServiceWorker();
 
 main();

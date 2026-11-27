@@ -42,22 +42,17 @@ appear automatically on touch devices (`?touch=on|off|auto`).
 - **Joystick scheme (default):** drag on the left half to steer (the stick appears under your thumb); hold the **WORK** button
   (bottom right) to work / pick up / deliver. Both thumbs work at once.
 - **Tap scheme (`?touchScheme=tap`):** touch and drag to walk toward that point; hold a finger on a chore or quest spot to work on it.
-- Tap **Play** to start; tap the end screen or **Play again** to restart; the **II** button (top right) pauses. "Add to Home Screen" launches it full-screen (see Install and offline).
+- Tap **Play** to start; tap the end screen or **Play again** to restart; the **II** button (top right) pauses.
 
 ## Install and offline
 
-The game is an installable web app (manifest + real PNG icons + a service worker, `sw.js`). It needs HTTPS (or `localhost`).
-- **Android (Chrome / Edge):** use the **Install app** button on the main menu, or the browser menu. After your first finished day the game also offers it once.
-- **iPhone / iPad:** Safari or another browser's Share menu > **Add to Home Screen** (the menu's Install app shows the steps).
-- **Offline:** the service worker is network-first (a new deploy is picked up on the next online load) and falls back to its cached copy offline. Open the game once online first.
-- **Regenerate the icons** after changing the design in `tools/make-icons.mjs`: `node tools/make-icons.mjs` (no dependencies; writes `icons/*.png`, commit them).
-- When adding a file under `src/` or `icons/`, add it to `PRECACHE` in `sw.js` (`npm test` fails until you do).
-- **Service worker kill switch / rollback** (D-26): copy `tools/sw-kill.js` over `sw.js` (same path), remove the
-  `registerServiceWorker()` call in `src/main.js` in the same commit, and deploy. Leave it deployed for a few weeks. Each
-  player's browser picks it up on the next visit: it deletes the game's caches and unregisters itself. Never just delete
-  `sw.js`: an update that 404s keeps the installed worker running.
-- **Local dev:** served from the repo root (`npm start` there) the worker's scope is `/games/garden-day/`; served from this
-  folder (`npm start` here, `localhost:8000/`) the scope is the whole port. It is network-first, so edits show on a normal reload. To remove it, use DevTools > Application > Service workers > Unregister.
+The game has no install button, manifest or service worker of its own any more (D-41): install the whole site from the
+launcher (**Install app**, or Share > **Add to Home Screen** on iPhone / iPad), and the site's service worker (root
+`sw.js`) keeps every game, this one included, working offline once the launcher has been opened online.
+- `sw.js` here is a retire worker: browsers that still have the game's old worker registered fetch it on their next visit,
+  and it deletes the game's old caches and unregisters itself. Nothing registers it. Keep it deployed.
+- **Regenerate the icons** (favicon and the launcher thumbnail) after changing the design in `tools/make-icons.mjs`:
+  `node tools/make-icons.mjs` (no dependencies; writes `icons/*.png`, commit them).
 
 ## Flags
 
@@ -76,4 +71,4 @@ Run in this folder; it runs Node's built-in test runner (`node --test tests/*.te
 ## Layout
 
 `src/` game code (`config`, `rng`, `geometry`, `world`, `chores`, `quests`, `wife`, `game` are pure logic;
-`levels`, `settings`, `touchmath`, `storage`, `scores`, `uimodel`, `installmodel` are pure too; `main`, `render`, `input`, `touch`, `audio`, `ui`, `levelsui`, `settingsui`, `installui`, `install` touch the browser) · `index.html` + `style.css` page and styles · `sw.js` service worker · `icons/` + `tools/make-icons.mjs` · `tools/level-balance.mjs` + `tools/level-bot.mjs` · `tests/` · `docs/` (requirements, decisions, flags).
+`levels`, `settings`, `touchmath`, `storage`, `scores`, `uimodel` are pure too; `main`, `render`, `input`, `touch`, `audio`, `ui`, `levelsui`, `settingsui` touch the browser) · `index.html` + `style.css` page and styles · `sw.js` retire worker · `icons/` + `tools/make-icons.mjs` · `tools/level-balance.mjs` + `tools/level-bot.mjs` · `tests/` · `docs/` (requirements, decisions, flags).

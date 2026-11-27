@@ -1,10 +1,9 @@
 // DOM menu overlay (browser only, D-20/D-21). A tiny screen system: screens are registered by name with a build()
 // function; `phase` links a root screen to a game phase ('title' = menu shown, 'paused', 'won'/'lost'), and
 // push()/back() navigate sub-screens (e.g. High scores on top of the main menu). Later features register more
-// screens (settings, levels, install) with ui.register(). The game itself never sees menu input (uimodel.gateInput).
+// screens (settings, levels) with ui.register(). The game itself never sees menu input (uimodel.gateInput).
 import { moveFocus, rankText, bestText, formatDate, levelBannerText, levelEndButtons } from './uimodel.js';
 import { registerSettings } from './settingsui.js';
-import { registerInstall } from './installui.js';
 import { registerLevels } from './levelsui.js';
 import { LANGS, getLang, backHref, t, tx, summaryText, dateLocale } from './i18n.js';
 
@@ -21,7 +20,7 @@ function h(tag, props = {}, ...kids) {
   return e;
 }
 
-// ctx: { actions: {play (arcade), resume, quit, again (retry the current level / arcade)}, levels (see levelsui.js), mode() -> level or null, scores, settings (see settingsui.js), install (see installui.js), persistent(), controlsText(), summary(), isTouch(), now(), setLang(lang) }
+// ctx: { actions: {play (arcade), resume, quit, again (retry the current level / arcade)}, levels (see levelsui.js), mode() -> level or null, scores, settings (see settingsui.js), persistent(), controlsText(), summary(), isTouch(), now(), setLang(lang) }
 export function createUI(ctx, root = document.body) {
   const host = h('div', { class: 'ui', hidden: true });
   root.appendChild(host);
@@ -133,7 +132,6 @@ export function createUI(ctx, root = document.body) {
         btn([h('span', {}, t('arcade')), h('small', {}, summaryText(ctx.summary()))], () => A.play()),
         btn(t('settings'), () => api.push('settings')),
         btn(t('highScores'), () => api.push('scores')),
-        installButton(),
         h('a', { class: 'btn linkbtn', id: 'backLink', href: backHref() }, t('backToGames'))),
       h('p', { class: 'small' }, ctx.controlsText()),
       h('p', { class: 'small dim' }, t('menuNote'))),
@@ -185,7 +183,6 @@ export function createUI(ctx, root = document.body) {
 
   registerSettings(api, ctx, btn);
   registerLevels(api, ctx, btn);
-  const { installButton, inviteBlock } = registerInstall(api, ctx, btn);
 
   // End screen of a level day: Next level (only if won and a next, unlocked level exists), Retry (R), Menu.
   function levelEnd(r, lvl) {
@@ -215,8 +212,7 @@ export function createUI(ctx, root = document.body) {
         line ? h('p', { class: `banner${r && r.isBest ? ' hi' : ''}` }, line) : null,
         h('div', { class: 'row' },
           btn(t(ctx.isTouch() ? 'playAgain' : 'playAgainR'), () => A.again(), { primary: true, autofocus: true, guard: true }),
-          btn(t('menu'), () => A.quit(), { guard: true })),
-        inviteBlock());
+          btn(t('menu'), () => A.quit(), { guard: true })));
     },
   };
   api.register('end-won', { ...endScreen, phase: 'won' });

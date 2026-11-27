@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateMeta, toEntry, sortGames, serialize } from '../src/registry.js';
-import { collect, ROOT } from '../tools/build-registry.mjs';
+import { collect, precacheList, withPrecache, ROOT } from '../tools/build-registry.mjs';
 
 test('every games/<slug>/ has a valid game.json and index.html', () => {
   const { errors, games } = collect();
@@ -14,6 +14,32 @@ test('every games/<slug>/ has a valid game.json and index.html', () => {
 test('games.json is in sync with the game folders (run npm run registry)', () => {
   const { games } = collect();
   assert.equal(readFileSync(join(ROOT, 'games.json'), 'utf8'), serialize(games));
+});
+
+test('the sw.js precache list is in sync with the files the site serves (run npm run registry)', () => {
+  const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
+  assert.equal(sw, withPrecache(sw, precacheList(collect().games)));
+});
+
+test('the precache list: the launcher shell and every listed game, every file exists, nothing players never load', () => {
+  const { games } = collect();
+  const list = precacheList(games);
+  for (const u of ['index.html', 'launcher.css', 'manifest.webmanifest', 'games.json', 'src/launcher.js', 'kit/lang.js', 'icons/icon-192.png']) {
+    assert.ok(list.includes(u), u);
+  }
+  for (const g of games) assert.ok(list.includes(`${g.path}index.html`), g.slug);
+  assert.equal(new Set(list).size, list.length, 'no duplicates');
+  for (const u of list) {
+    assert.ok(existsSync(join(ROOT, u)), `${u} exists`);
+    assert.ok(!/(^|\/)(tests|docs|tools|node_modules)\//.test(u) && !/(^|\/)(sw\.js|package\.json|game\.json|[^/]*\.md)$/.test(u), u);
+  }
+  assert.ok(!list.some((u) => u.startsWith('games/side-quest/')), 'redirect stubs are not precached');
+});
+
+test('withPrecache replaces only the list between the markers, and refuses a sw.js without them', () => {
+  const sw = "a\n// BEGIN PRECACHE\nconst PRECACHE = ['old'];\n// END PRECACHE\nb\n";
+  assert.equal(withPrecache(sw, ['x.js', 'g/y.js']), "a\n// BEGIN PRECACHE\nconst PRECACHE = [\n  'x.js',\n  'g/y.js',\n];\n// END PRECACHE\nb\n");
+  assert.throws(() => withPrecache('const PRECACHE = [];', []), /markers/);
 });
 
 test('a "movedTo" redirect stub is not listed, and its target is a listed game', () => {

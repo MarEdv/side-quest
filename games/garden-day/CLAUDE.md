@@ -18,8 +18,9 @@
 8. Don't ask the owner questions — make a reasonable assumption and log it.
 
 ## Layout
-- `index.html` – entry; `style.css` – styles; `sw.js` – service worker; `manifest.webmanifest` + `icons/` – installable
-  app; `tools/` – scripts; `src/` – game code; `tests/` – `node --test` unit tests; `docs/` – requirements, decisions,
+- `index.html` – entry; `style.css` – styles; `sw.js` – retire worker for the game's old service worker (D-41: never
+  register it, never delete it; the site's root worker keeps the game offline); `icons/` – favicon and launcher thumbnail;
+  `tools/` – scripts; `src/` – game code; `tests/` – `node --test` unit tests; `docs/` – requirements, decisions,
   flags.
 - Modules that may touch the browser are listed in `package.json` (`"browserModules"`); every other module in `src/`
   stays DOM-free so it can be tested in Node (the root `tests/conventions.test.js` checks this).

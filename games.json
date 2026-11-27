@@ -7,8 +7,7 @@
     "thumbnail": "games/garden-day/icons/icon-512.png",
     "tags": [
       "keyboard",
-      "touch",
-      "installable"
+      "touch"
     ],
     "order": 1,
     "i18n": {

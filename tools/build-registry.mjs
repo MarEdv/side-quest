@@ -1,8 +1,8 @@
-// Builds games.json from games/*/game.json. No dependencies.
-// Usage: node tools/build-registry.mjs          writes games.json
-//        node tools/build-registry.mjs --check  exits non-zero if games.json is out of date
+// Builds games.json from games/*/game.json, and the precache list in sw.js from the files the site serves. No dependencies.
+// Usage: node tools/build-registry.mjs          writes games.json and sw.js
+//        node tools/build-registry.mjs --check  exits non-zero if either is out of date
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateMeta, toEntry, sortGames, serialize } from '../src/registry.js';
 
@@ -34,17 +34,57 @@ export function collect(root = ROOT) {
   return { games: sortGames(games), errors };
 }
 
+// What the root service worker precaches (D-25): the launcher shell and every listed game's files, as URLs relative to
+// the site root. A game's tests, docs, tools, notes and package files are not served to players, and no sw.js is ever
+// cached (a worker script is fetched outside any worker). Redirect stubs are not listed games, so they are left out.
+const SHELL_FILES = ['index.html', 'launcher.css', 'manifest.webmanifest', 'games.json'];
+const SHELL_DIRS = ['icons', 'src', 'kit'];
+const SKIP_DIRS = new Set(['node_modules', 'tests', 'tools', 'docs']);
+const SKIP_FILES = new Set(['package.json', 'game.json', 'sw.js']);
+
+function served(dir, root) {
+  const out = [];
+  for (const d of readdirSync(dir, { withFileTypes: true })) {
+    if (d.name.startsWith('.')) continue;
+    if (d.isDirectory()) { if (!SKIP_DIRS.has(d.name)) out.push(...served(join(dir, d.name), root)); continue; }
+    if (SKIP_FILES.has(d.name) || d.name.endsWith('.md')) continue;
+    out.push(relative(root, join(dir, d.name)).split(sep).join('/'));
+  }
+  return out;
+}
+
+export function precacheList(games, root = ROOT) {
+  // Sorted, so the list (and sw.js) is the same whatever order the file system lists folders in.
+  const shell = SHELL_DIRS.flatMap((d) => served(join(root, d), root)).sort();
+  const files = games.flatMap((g) => served(join(root, g.path), root)).sort();
+  return [...SHELL_FILES, ...shell, ...files];
+}
+
+// sw.js with the list between its BEGIN / END PRECACHE markers replaced.
+export function withPrecache(sw, list) {
+  const re = /(\/\/ BEGIN PRECACHE\n)[\s\S]*?(\/\/ END PRECACHE\n)/;
+  if (!re.test(sw)) throw new Error('sw.js: the BEGIN / END PRECACHE markers are missing');
+  const body = `const PRECACHE = [\n${list.map((u) => `  '${u}',\n`).join('')}];\n`;
+  return sw.replace(re, (_, begin, end) => begin + body + end);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { games, errors } = collect();
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
   const out = join(ROOT, 'games.json');
   const text = serialize(games);
+  const swPath = join(ROOT, 'sw.js');
+  const sw = readFileSync(swPath, 'utf8');
+  const list = precacheList(games);
+  const swText = withPrecache(sw, list);
   if (process.argv.includes('--check')) {
     const current = existsSync(out) ? readFileSync(out, 'utf8') : '';
     if (current !== text) { console.error('games.json is out of date: run npm run registry'); process.exit(1); }
-    console.log(`games.json is up to date (${games.length} games)`);
+    if (sw !== swText) { console.error('the sw.js precache list is out of date: run npm run registry'); process.exit(1); }
+    console.log(`games.json and sw.js are up to date (${games.length} games, ${list.length} files to precache)`);
   } else {
     writeFileSync(out, text);
-    console.log(`wrote games.json (${games.length} games: ${games.map((g) => g.slug).join(', ')})`);
+    writeFileSync(swPath, swText);
+    console.log(`wrote games.json (${games.length} games: ${games.map((g) => g.slug).join(', ')}) and sw.js (${list.length} files to precache)`);
   }
 }

@@ -445,3 +445,36 @@ Wave 6 (S-11, S-12, S-15) is done, which completes every P1 and P2 task in `docs
   this log change.
 - **Who did what:** Opus planned the game and verifies it; Haiku fetched the Canvas / Pointer Events references; Sonnet
   subagents implemented the logic and the browser layer.
+
+### D-25 — The site is one offline app: a root service worker for the launcher and every game (2026-11-27) — retires L-8
+- **Owner's request:** make the root project installable and runnable in the background, and remove the same capabilities
+  from Garden Day. Read as: the launcher stays the one installable app (L-7, already true) and gets a service worker, the
+  part of a web app that runs in the background, so the launcher and every game open offline (L-10); Garden Day loses its
+  own install button, invitation, manifest and worker (its D-41).
+- **Chosen:** the root `sw.js` becomes the site's worker, the alternative D-6 left for later. It is Garden Day's design
+  (its D-25, D-26) moved up a level: network-first with the cached copy as the fallback, `no-cache` copies to the page (so
+  the memory cache cannot hide a deploy), only good same-origin non-redirected answers stored, page loads stored without the
+  query. New: a folder URL and its `index.html` share one entry; an offline page load that was never cached is redirected
+  to the launcher (serving the launcher's page under a game's address would resolve its relative URLs against the wrong
+  folder, seen in headless Chrome); the cache is `side-quest-project-v1`, a name the old `sidequest-*` clean-ups never
+  touch. `src/launcher.js` registers it after load.
+- **Everything is precached at install** (the launcher shell and all six games, 170 files, about 0.9 MB), so a game never
+  opened before also works offline, which is what an installed app should do. The list is generated: `npm run registry`
+  (`tools/build-registry.mjs`) writes it between markers in `sw.js`, sorted, and `tests/registry.test.js` fails when it is
+  stale (R-5). A changed list changes the worker's bytes, so browsers install the new worker and precache the new files.
+- **D-2's job is kept:** old Side Quest root registrations (`/side-quest/sw.js`) update into this worker, which on activate
+  still drops the old root entries from the `sidequest-*` caches. It no longer unregisters itself. Those caches are
+  otherwise left to Garden Day's retire worker, which deletes them (an old Garden Day worker may still be using them).
+- **Checked in headless Chrome** (Chrome 157, both builds served under `/side-quest/`, driven over the DevTools protocol):
+  the previous build with Garden Day's worker installed, then this build: the launcher is controlled from its first load
+  and precaches 170 entries; the next Garden Day visit swaps its old worker for the retire worker (its registration and
+  `sidequest-v1` cache are gone), and the reload is served by the root worker. With the server stopped: the launcher (6
+  cards, both languages), Garden Day in Swedish, Gem Miner and The Dangerous Forest (never opened),
+  and an unknown address (to the launcher) all open, with no page errors. The launcher reports no installability errors;
+  Garden Day has no manifest. (Python's `http.server` answered the first update check with 304 because the old checkout's
+  files were newer on disk; GitHub Pages compares ETags, so that only affected the test setup.)
+- **Alternatives:** cache games only once visited (no precache list to generate, but an installed app would fail offline on
+  a game not yet opened); a separate precache JSON fetched at install (one more file that must never be stale, and a list
+  change would not change the worker's bytes, so no reinstall); let each game keep or get its own worker (the nested scope
+  would win and the files would be cached twice; Garden Day was the only one, and the owner asked for it to go); Background
+  Sync or Periodic Sync (nothing in the games sends data or needs a refresh while closed).

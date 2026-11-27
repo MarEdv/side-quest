@@ -1,4 +1,4 @@
-// Generates the PNG app icons (no dependencies): node tools/make-icons.mjs
+// Generates the PNG icons (no dependencies): node tools/make-icons.mjs
 // Design (same as the old inline SVG): green lawn, brown roof band along the top, an orange-shirted figure with a
 // skin-coloured head, and a yellow path line. Drawn on a 100x100 canvas, supersampled for smooth edges.
 import { deflateSync } from 'node:zlib';
@@ -55,10 +55,8 @@ export function encodePng(size, rgba) {
 }
 
 const ICONS = [
-  ['icon-192.png', 192, { round: 18, fig: 1 }],        // purpose "any"
-  ['icon-512.png', 512, { round: 18, fig: 1 }],        // purpose "any"
-  ['icon-maskable-512.png', 512, { round: 0, fig: 0.6 }], // purpose "maskable": full-bleed, figure inside the safe zone
-  ['icon-180.png', 180, { round: 0, fig: 1 }],         // apple-touch-icon: opaque square, iOS rounds it itself
+  ['icon-192.png', 192, { round: 18, fig: 1 }],        // the page's favicon
+  ['icon-512.png', 512, { round: 18, fig: 1 }],        // the launcher card's thumbnail (game.json)
 ];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -10,7 +10,6 @@ import { createStorage } from './storage.js';
 import { createScores } from './scores.js';
 import { LEVELS, levelById, levelIndex, nextLevel, levelFlags, isUnlocked, unlockedCount } from './levels.js';
 import { createUI } from './ui.js';
-import { createInstall, registerServiceWorker } from './install.js';
 import { gateInput, shouldRecord, startsDay } from './uimodel.js';
 import { render } from './render.js';
 import { W, H } from './world.js';
@@ -105,14 +104,6 @@ function applyStaticTexts() {
 applyStaticTexts();
 let rotateDismissed = false;
 
-// Install invitation (I-1..I-4, D-25). The menus re-render when the browser offers / completes an install, but only the
-// screens that show the button or the invitation (never Settings or scores mid-edit).
-const install = createInstall({
-  storage, isTouch: () => touch.active(), now: () => Date.now(),
-  onChange: () => { if (['main', 'end-won', 'end-lost'].includes(menus.screen)) menus.refresh(); },
-});
-registerServiceWorker();
-
 const controlsText = () => hintText(touch.active());
 const startDay = () => { debugTainted = false; applyGameplay(); startGame(state); };
 const startLevel = (id) => { mode = modeOf(levelById(id)); audio.unlock(); startDay(); };
@@ -120,7 +111,7 @@ const records = () => scores.levels();
 const menus = createUI({
   scores, now: () => performance.now(),
   persistent: () => storage.persistent,
-  install, controlsText, summary: () => settingsSummary(resolved.flags), isTouch: () => touch.active(),
+  controlsText, summary: () => settingsSummary(resolved.flags), isTouch: () => touch.active(),
   settings: {
     state: () => ({ flags: resolved.flags, locked: resolved.locked }),
     pending: pendingKeys,
@@ -221,8 +212,6 @@ function syncMenus() {
   // A new day starts clean: R on the end screen restarts from game.js without startDay(), and must not inherit the
   // previous day's debug mark (D-24). The frame loop marks it again before the next step if debug is still on.
   if (startsDay(shownPhase, state.phase)) debugTainted = false;
-  if (shownPhase === 'playing' && (state.phase === 'won' || state.phase === 'lost')) install.dayFinished();
-  else if (state.phase !== 'won' && state.phase !== 'lost') install.closeInvite();
   shownPhase = state.phase;
   if (!dayInProgress()) applyGameplay(); // R on the end screen restarts straight from game.js: it must see the new settings
   menus.setPhase(shownPhase);
