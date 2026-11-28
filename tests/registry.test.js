@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
 import { validateMeta, toEntry, sortGames, filterGames, CATEGORIES, serialize } from '../src/registry.js';
 import { collect, precacheList, withPrecache, ROOT } from '../tools/build-registry.mjs';
 
@@ -100,4 +101,30 @@ test('toEntry makes paths relative to the site root', () => {
 test('sortGames puts ordered games first, then the rest by title', () => {
   const s = sortGames([{ title: 'Zed' }, { title: 'Beta', order: 2 }, { title: 'Alpha' }, { title: 'Gamma', order: 1 }]);
   assert.deepEqual(s.map((g) => g.title), ['Gamma', 'Beta', 'Alpha', 'Zed']);
+});
+
+test('toEntry adds the story only for a game that has one (L-12)', () => {
+  assert.equal(toEntry('ok', META).story, undefined);
+  assert.equal(toEntry('ok', META, { story: true }).story, 'games/ok/story.json');
+});
+
+test("collect checks a game's story.json: a broken story keeps the game out and says why", (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'registry-test-'));
+  t.after(() => rmSync(root, { recursive: true }));
+  const page = { text: { en: 'a', sv: 'å' } };
+  const files = {
+    'games/plain/index.html': '', 'games/plain/game.json': JSON.stringify(META),
+    'games/told/index.html': '', 'games/told/game.json': JSON.stringify(META),
+    'games/told/story.json': JSON.stringify({ version: 1, pages: [page, page, { ...page, scene: 'story/x.svg' }] }),
+    'games/told/story/x.svg': '<svg/>',
+    'games/broken/index.html': '', 'games/broken/game.json': JSON.stringify(META),
+    'games/broken/story.json': JSON.stringify({ version: 1, pages: [page, page, { ...page, scene: 'story/gone.svg' }] }),
+    'games/unreadable/index.html': '', 'games/unreadable/game.json': JSON.stringify(META), 'games/unreadable/story.json': '{',
+  };
+  for (const [rel, text] of Object.entries(files)) { mkdirSync(dirname(join(root, rel)), { recursive: true }); writeFileSync(join(root, rel), text); }
+  const { games, errors } = collect(root);
+  assert.deepEqual(games.map((g) => [g.slug, g.story]).sort(), [['plain', undefined], ['told', 'games/told/story.json']]);
+  assert.equal(errors.length, 2);
+  assert.match(errors.join('\n'), /games\/broken\/story\.json: page 3\.scene story\/gone\.svg not found/);
+  assert.match(errors.join('\n'), /games\/unreadable\/story\.json: /);
 });

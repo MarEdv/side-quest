@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48">
+  <!-- The big stone the smith rolls over the mine at nightfall. -->
+  <path d="M6 30 C2 16 14 3 28 3 C42 3 51 15 49 29 C47 42 36 47 24 47 C13 47 8 40 6 30 Z" fill="#7d7f86"/>
+  <path d="M14 14 C18 9 25 7 30 8" fill="none" stroke="#a7aab2" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="34" cy="30" r="4" fill="#6a6c73"/><circle cx="20" cy="36" r="3" fill="#6a6c73"/>
+</svg>

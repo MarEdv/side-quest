@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="none">
+  <!-- The Dangerous Forest's backstory scene: the camp, the smith's hut and the mine, between the trees (no sky). -->
+  <path d="M0 196 Q100 180 200 192 T400 188 V260 H0 Z" fill="#33442a"/>
+  <path d="M226 212 Q236 160 280 156 Q324 160 334 212 Z" fill="#5d4b3a"/>
+  <path d="M262 212 V190 Q280 172 298 190 V212 Z" fill="#120c08"/>
+  <path d="M258 212 V188 Q280 166 302 188 V212" fill="none" stroke="#7a5a3a" stroke-width="5"/>
+  <rect x="92" y="152" width="90" height="60" fill="#7a5a3c"/>
+  <polygon points="84,156 137,116 190,156" fill="#4a3524"/>
+  <rect x="158" y="112" width="12" height="30" fill="#55402c"/>
+  <rect x="102" y="176" width="22" height="20" rx="2" fill="#ff9a3c"/><rect x="106" y="180" width="14" height="12" fill="#ffd27a"/>
+  <rect x="136" y="178" width="16" height="34" fill="#4a3524"/>
+  <path d="M188 204 h18 v-5 h-6 v-4 h10 v-4 h-26 v4 h6 v4 h-2 z" fill="#3a3d44"/>
+  <g fill="#6b4a2a"><rect x="210" y="208" width="18" height="4" rx="2"/></g><path d="M214 208 q5 -12 10 0 z" fill="#ff8a2a"/>
+  <rect y="210" width="400" height="50" fill="#2a3822"/>
+  <g><rect x="14" y="128.8" width="8" height="83.2" fill="#2e2118"/><g fill="#1d3a26"><polygon points="-5.0,62.24000000000001 18,4.0 41.0,62.24000000000001"/><polygon points="-15.119999999999997,112.16 18,49.76 51.12,112.16"/><polygon points="-25.239999999999995,162.08 18,95.52 61.239999999999995,162.08"/></g><rect x="54" y="138.39999999999998" width="8" height="73.60000000000001" fill="#2e2118"/><g fill="#1d3a26"><polygon points="38.0,79.52000000000001 58,28.0 78.0,79.52000000000001"/><polygon points="29.200000000000003,123.68 58,68.47999999999999 86.8,123.68"/><polygon points="20.400000000000006,167.84 58,108.96 95.6,167.84"/></g><rect x="342" y="131.2" width="8" height="80.80000000000001" fill="#2e2118"/><g fill="#1d3a26"><polygon points="324.0,66.56 346,10.0 368.0,66.56"/><polygon points="314.32,115.04 346,54.44 377.68,115.04"/><polygon points="304.64,163.52 346,98.88 387.36,163.52"/></g><rect x="380" y="127.19999999999999" width="8" height="84.80000000000001" fill="#2e2118"/><g fill="#1d3a26"><polygon points="361.0,59.36000000000001 384,0.0 407.0,59.36000000000001"/><polygon points="350.88,110.24000000000001 384,46.64 417.12,110.24000000000001"/><polygon points="340.76,161.12 384,93.28 427.24,161.12"/></g></g>
+</svg>

@@ -3,8 +3,10 @@
 // as ?lang=<code> on the card link.
 
 import { createI18n } from '../kit/lang.js';
+import { withStoryStrings } from '../kit/story.js';
 
-export const STRINGS = {
+// The backstory dialog's own words (Backstory, Next, Back, Close, Play …) come from the kit (K-12, D-29).
+export const STRINGS = withStoryStrings({
   en: {
     lede: 'Small browser games about getting distracted. Pick one and play.',
     install: 'Install app',
@@ -55,7 +57,7 @@ export const STRINGS = {
     'tag.touch': 'pekskärm',
     'tag.installable': 'installerbart',
   },
-};
+});
 
 // The language rules (current language, normalizeLang, pickLang, t(key, vars)) come from the kit (K-6, D-12).
 export const i18n = createI18n(STRINGS);

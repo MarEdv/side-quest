@@ -1,6 +1,6 @@
 // Checks the repo's written conventions (S-2): relative URLs, imports that stay inside the game, a standard
 // package.json, and DOM-free logic modules. No dependencies. Every function returns a list of problem strings.
-// Since D-27 also: every game has the kit's first-run guide (checkGuide).
+// Since D-27 also: every game has the kit's first-run guide (checkGuide). Since D-29: every game has a backstory (checkStory).
 // Usage: node tools/check-conventions.mjs   prints the problems and exits non-zero when there are any
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative, extname, sep } from 'node:path';
@@ -282,6 +282,21 @@ export function checkGuide(dir, pkg, label = dir) {
   return problems;
 }
 
+// Every game has a backstory (L-12, D-29): games/<slug>/story.json, whose contents tools/build-registry.mjs checks with
+// kit/story.js. A story that reads facts needs the game to save them: some module of the game's own writes the key
+// 'story' (kit/story.js STORY_FACTS_KEY) under its storage prefix.
+export function checkStory(dir, label = dir) {
+  const file = join(dir, 'story.json');
+  if (!existsSync(file)) return [`${label}/story.json is missing (every game has a backstory, L-12)`];
+  let story;
+  try { story = JSON.parse(read(file)); } catch { return []; } // reported by the registry
+  if (!story?.facts || typeof story.facts !== 'object' || !Object.keys(story.facts).length) return [];
+  const srcDir = join(dir, 'src');
+  const own = existsSync(srcDir) ? listFiles(srcDir, ['.js']).filter((f) => !f.startsWith('kit/')) : [];
+  const saves = own.some((f) => /(['"])story\1/.test(stripCode(read(join(srcDir, f)))));
+  return saves ? [] : [`${label}/src: story.json reads facts, but no module of the game saves them under 'story'`];
+}
+
 // ---------------------------------------------------------------- everything
 
 export function gameSlugs(root = ROOT) {
@@ -300,6 +315,7 @@ export function checkGame(root, slug) {
     ...checkCatchStyle(dir, [''], label),
     ...checkI18nTest(dir, label),
     ...checkGuide(dir, pkg, label),
+    ...checkStory(dir, label),
   ];
 }
 

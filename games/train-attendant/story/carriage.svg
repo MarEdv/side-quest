@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <!-- Train Attendant's carriage: a layer over the moving landscape, with see-through windows. -->
+  <mask id="glass"><rect width="400" height="260" fill="#fff"/><rect x="24" y="34" width="104" height="76" rx="12" fill="#000"/><rect x="148" y="34" width="104" height="76" rx="12" fill="#000"/><rect x="272" y="34" width="104" height="76" rx="12" fill="#000"/></mask>
+  <rect width="400" height="260" fill="#ddd6c6" mask="url(#glass)"/>
+  <g><rect x="24" y="34" width="104" height="76" rx="12" fill="none" stroke="#9aa3ad" stroke-width="5"/><rect x="148" y="34" width="104" height="76" rx="12" fill="none" stroke="#9aa3ad" stroke-width="5"/><rect x="272" y="34" width="104" height="76" rx="12" fill="none" stroke="#9aa3ad" stroke-width="5"/></g>
+  <rect x="10" y="18" width="380" height="5" rx="2" fill="#9aa3ad"/><rect x="10" y="24" width="380" height="3" fill="#b8bfc7"/>
+  <g><rect x="16" y="124" width="64" height="78" rx="12" fill="#2d5a8c"/><rect x="22" y="128" width="52" height="10" rx="5" fill="#3f73ad"/><rect x="104" y="124" width="64" height="78" rx="12" fill="#2d5a8c"/><rect x="110" y="128" width="52" height="10" rx="5" fill="#3f73ad"/><rect x="236" y="124" width="64" height="78" rx="12" fill="#2d5a8c"/><rect x="242" y="128" width="52" height="10" rx="5" fill="#3f73ad"/><rect x="324" y="124" width="64" height="78" rx="12" fill="#2d5a8c"/><rect x="330" y="128" width="52" height="10" rx="5" fill="#3f73ad"/></g>
+  <rect x="188" y="130" width="24" height="70" rx="3" fill="#b9b1a0"/>
+  <rect y="202" width="400" height="58" fill="#5d626b"/><rect y="202" width="400" height="4" fill="#4a4e56"/>
+  <rect y="230" width="400" height="3" fill="#6d727c"/>
+</svg>

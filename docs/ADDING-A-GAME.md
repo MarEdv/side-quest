@@ -65,6 +65,22 @@ A game is a folder `games/<slug>/` (lower-case kebab-case, it becomes the URL) c
   Any of the six games shows the whole pattern (Train Attendant is the plainest). The root `npm test` fails until all of
   it is in place. Raise `version` when the game's concepts change, so every player sees the new guide once.
 
+- **Backstory (required, T-7):** a short picture book the launcher opens from the game's card (📜 Backstory). It is
+  data, played by the kit's dialog (`kit/story.js` documents the format):
+  1. Write `story.json` next to `game.json`: `{ "version": 1, "pages": [...] }`, 3 to 9 pages. A page has a `text` (and
+     optionally a `kicker`) in English and Swedish, a `sky` (an hour, or `[from, to]` with `"anim": "sunrise"` or
+     `"sunset"`), a `scene` image or a `color`, and `layers` standing on a 400 x 260 stage:
+     `{ "emoji": "🧟", "at": [352, 230], "size": 30, "anim": "fall", "delay": 1.1 }`, `{ "img": "story/stone.svg", ... }`
+     or `{ "note": { "en": "…", "sv": "…" }, ... }`, with an optional `say` bubble. Draw the art as SVG in `story/`
+     (leave the sky out of a scene that uses `sky`).
+  2. To make it change for returning players, declare facts with their defaults and the game's storage prefix
+     (`"prefix": "my-game.", "facts": { "wins": 0 }`), use them as `"when": "wins >= 1"` and `{wins}`, and save them in
+     the game after every recorded game: `storage.set('story', { wins })`, a pure `storyFacts()` with a test (see any
+     game's `src/scores.js`). `hour`, `visits`, `played` and `lang` are always there.
+  3. `npm run registry` checks the story (texts in both languages, known animations and facts, images that exist) and
+     lists it in `games.json`; add the game to `SAVED` in `tests/kit-story.test.js` when its story reads facts. Open
+     `http://localhost:8000/?story=<slug>` to see it.
+
 Recommended: the game's own `README.md`, `CLAUDE.md` (copy the skeleton of an existing game's) and `docs/`.
 
 ## Shared code (the kit)
@@ -84,7 +100,7 @@ folder is served on its own.
 
 1. Create or copy the folder into `games/<slug>/`.
 2. Add `game.json`.
-3. Add the first-run guide (above).
+3. Add the first-run guide and the backstory (above).
 4. Run `npm run registry` (rewrites `games.json`), `npm run kit` (the game lists kit modules, the guide's at least), and `npm test`.
 5. Commit the folder and `games.json` together, then push `main`. CI tests and deploys.
 

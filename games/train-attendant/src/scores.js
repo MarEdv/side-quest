@@ -40,11 +40,27 @@ export function addScore(scores, trip, entry) {
 
 export const scoresFor = (scores, trip) => normalizeScores(scores)[trip] || [];
 
-// Loads, adds and stores a finished run. Debug runs are not recorded (rank 0). Returns the rank.
+// The facts the game's backstory reads (story.json, root D-29), stored under STORY_KEY: trips finished, the best score
+// and the most stars. scores: the best-score lists after this run, so a best from before the record existed is kept.
+export const STORY_KEY = 'story';
+export function storyFacts(prev, scores, entry) {
+  const p = prev && typeof prev === 'object' && !Array.isArray(prev) ? prev : {};
+  const n = (v) => (Number.isInteger(v) && v > 0 ? v : 0);
+  const runs = [...Object.values(normalizeScores(scores)).flat(), ...(Number.isFinite(entry?.score) ? [clean(entry)] : [])];
+  return {
+    trips: n(p.trips) + 1,
+    best: Math.max(n(p.best), ...runs.map((e) => Math.max(0, e.score))),
+    stars: Math.max(n(p.stars), ...runs.map((e) => e.stars)),
+  };
+}
+
+// Loads, adds and stores a finished run, and updates the story facts. Debug runs are not recorded (rank 0). Returns the
+// rank.
 export function recordRun(storage, flags, entry) {
   if (flags.debug) return 0;
   const { scores, rank } = addScore(storage.get(SCORES_KEY, {}), flags.trip, entry);
   if (rank) storage.set(SCORES_KEY, scores);
+  storage.set(STORY_KEY, storyFacts(storage.get(STORY_KEY), scores, entry));
   return rank;
 }
 

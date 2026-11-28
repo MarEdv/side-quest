@@ -819,3 +819,13 @@ Cache-Control, so heuristic freshness hid some effects and showed others that Gi
 - **Also seen:** the pause dock with four buttons wraps onto two rows at 667x375 and 390x844 (Resume, Settings, Guide; Quit to menu), all on screen.
 - **Not done:** a real phone, Safari.
 
+
+### D-44 — A backstory on the launcher, and the facts it reads (BS-1, root D-29) (2026-11-28)
+- **Owner's request:** every game comes with a backstory, shown from the launcher, with images and animations, and
+  dynamic. The owner picked the picture-book format from three proposals (root D-29).
+- **Chosen:** the story is data, `story.json` next to `game.json`, with its art in `story/` (`garden.svg`, `hedge.svg` (the hedge you hide behind, a layer in front of you) and `gaze.svg` (where she looks, swept by the `sweep` animation)); the launcher's kit
+  dialog plays it. Pages: Saturday morning, the list, her list, out of sight, "since last Saturday" (2 or more levels won), and a sunset page with the couch (nothing scored yet) or the best score. The texts follow this game's rules and guide.
+- **The facts:** `sidequest.v1.story` = `{ levelsWon, best }`. `src/scores.js`: `storyFacts()` on the scores object counts the won levels and takes the best score in Arcade or any level; every `recordArcade` / `recordLevel` stores it, `clearArcade` stores it again and `clearAll` removes it, so it always matches the records.
+- **Assumed:** the story text and art were written for this change; the facts are worked out from the records that already exist, so a returning player sees their levels and best score at once.
+- **Alternatives:** the launcher reading this game's own save keys (it would have to know their formats); no facts (the
+  story could not change for returning players).

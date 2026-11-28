@@ -30,12 +30,29 @@ export function addScore(scores, entry) {
   return { scores: list.slice(0, MAX_SCORES), rank: pos < MAX_SCORES ? pos + 1 : 0 };
 }
 
-// Loads, adds and stores a finished game. Debug runs and runs that scored nothing are not recorded (rank 0, D17).
-// Returns the rank.
+// The facts the game's backstory reads (story.json, root D-29), stored under STORY_KEY: games played, the best score,
+// the most days survived and how many times the prize room was opened. scores: the best-score list after this game, so
+// a best from before the record existed is kept.
+export const STORY_KEY = 'story';
+export function storyFacts(prev, scores, entry) {
+  const p = prev && typeof prev === 'object' && !Array.isArray(prev) ? prev : {};
+  const n = (v) => (Number.isInteger(v) && v > 0 ? v : 0);
+  const runs = [...normalizeScores(scores), ...(Number.isFinite(entry?.score) ? [clean(entry)] : [])];
+  return {
+    games: n(p.games) + 1,
+    best: Math.max(n(p.best), ...runs.map((e) => Math.max(0, e.score))),
+    days: Math.max(n(p.days), ...runs.map((e) => e.days)),
+    prizes: n(p.prizes) + (entry?.won === true ? 1 : 0),
+  };
+}
+
+// Loads, adds and stores a finished game, and updates the story facts. Debug runs and runs that scored nothing are not
+// recorded, for the story either (rank 0, D17). Returns the rank.
 export function recordRun(storage, flags, entry) {
   if (flags.debug || !(entry?.score > 0)) return 0;
   const { scores, rank } = addScore(storage.get(SCORES_KEY, []), entry);
   if (rank) storage.set(SCORES_KEY, scores);
+  storage.set(STORY_KEY, storyFacts(storage.get(STORY_KEY), scores, entry));
   return rank;
 }
 

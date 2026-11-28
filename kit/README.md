@@ -15,6 +15,8 @@ One canonical copy of the code that every part needs and that knows nothing abou
 | `audio.js` | browser | `createAudio({ enabled, sounds, ramp })`: a WebAudio engine; the part passes its sound table, built on `tone()`. Never throws (D-17). |
 | `guide.js` | pure | The first-run guide every game has (T-6): `GUIDE_STRINGS` + `withGuideStrings(STRINGS)` (the dialog's own words), `guideSeen` / `markGuideSeen`, `stepTexts`, `guideMove`, and `guideProblems(guide, STRINGS)` for a game's tests (D-27). |
 | `guidedom.js` | browser | `setupGuide({ guide, t, storage, isTouch, onClose })`: the guide dialog, with `show()`, `showFirstTime()`, `bindButton()`. Its key listener is added when the module loads (capture phase), so it runs before any game listener; the page is inert while it is open. Needs `guide.js` (D-27). |
+| `story.js` | pure | A game's backstory (L-12): the `story.json` format, `storyProblems(story, { exists })` for the registry and tests, conditions (`parseWhen`, `whenHolds`), `resolveFacts`, `storyText`, `storyPages`, `storyMove`, the sky (`skyAt`, `sunAt`, `darkAt`), `STORY_STRINGS` + `withStoryStrings(STRINGS)` (D-29). |
+| `storydom.js` | browser | `setupStory({ t, lang, storage, backend })`: the backstory dialog, with `show(game)` and `close()`; reads a game's saved facts from its prefix. Its key listener is added when the module loads (capture phase); the page is inert while it is open. Needs `story.js` and `storage.js` (D-29). |
 | `langdom.js` | browser | `setupLang(i18n, { storage })`: `?lang=`, the saved choice, `data-i18n*` attributes, the `[data-lang]` switch (D-12). Needs `lang.js` only through the object passed in. |
 
 ## How it reaches each part
@@ -34,8 +36,8 @@ One canonical copy of the code that every part needs and that knows nothing abou
 
 - **Never edit a copy.** Change the module here, run `npm run kit`, and commit the module and the copies together.
 - A module has no knowledge of a game: no strings, sound tables, flag schemas, score shapes or storage prefixes. Those
-  are passed in by the part that uses it. (The one table of words in the kit, `GUIDE_STRINGS`, is the guide dialog's own
-  Next / Back / Skip, the same in every game; a game's own table still wins, D-27.)
+  are passed in by the part that uses it. (The two tables of words in the kit, `GUIDE_STRINGS` and `STORY_STRINGS`, are the guide's and the backstory
+  dialog's own Next / Back / Close, the same everywhere; a part's own table still wins, D-27, D-29.)
 - Modules are flat files named in lower case (`storage.js`). A module may import another one as `./<name>.js`; a game
   that lists the first must list the second too (the sync script says so).
 - A module's first line starts with `// Pure` (no DOM, runs in Node) or `// Browser`; `npm test` checks the code agrees.

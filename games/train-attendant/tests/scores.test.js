@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addScore, normalizeScores, scoresFor, recordRun, loadScores, MAX_SCORES, SCORES_KEY } from '../src/scores.js';
+import { addScore, normalizeScores, scoresFor, recordRun, loadScores, storyFacts, MAX_SCORES, SCORES_KEY, STORY_KEY } from '../src/scores.js';
 import { createStorage, KEY_PREFIX } from '../src/storage.js';
 
 const e = (score, extra = {}) => ({ score, stars: 3, seed: 1, difficulty: 'normal', date: '2026-11-19', ...extra });
@@ -47,7 +47,7 @@ test('recordRun stores under train-attendant.scores and returns the rank', () =>
   assert.equal(KEY_PREFIX, 'train-attendant.');
   assert.equal(recordRun(st, { trip: 'short', debug: false }, e(120)), 1);
   assert.equal(recordRun(st, { trip: 'short', debug: false }, e(80)), 2);
-  assert.deepEqual([...backend.m.keys()], ['train-attendant.scores']);
+  assert.deepEqual([...backend.m.keys()], ['train-attendant.scores', 'train-attendant.story']);
   assert.deepEqual(JSON.parse(backend.m.get('train-attendant.scores')).short.map((x) => x.score), [120, 80]);
   assert.deepEqual(loadScores(createStorage(backend)).short.map((x) => x.score), [120, 80]);
   assert.equal(SCORES_KEY, 'scores');
@@ -78,4 +78,22 @@ test('corrupt stored JSON is ignored', () => {
   const st = createStorage(backend);
   assert.deepEqual(loadScores(st), {});
   assert.equal(recordRun(st, { trip: 'short', debug: false }, e(1)), 1);
+});
+
+test('recordRun keeps the story facts the backstory reads: trips, the best score, the most stars (root D-29)', () => {
+  const backend = memBackend();
+  const st = createStorage(backend);
+  assert.equal(STORY_KEY, 'story');
+  recordRun(st, { trip: 'short', debug: false }, e(120, { stars: 2 }));
+  recordRun(st, { trip: 'normal', debug: false }, e(300, { stars: 4 }));
+  recordRun(st, { trip: 'short', debug: false }, e(10, { stars: 5 }));
+  recordRun(st, { trip: 'short', debug: true }, e(999, { stars: 5 }));
+  assert.deepEqual(JSON.parse(backend.m.get('train-attendant.story')), { trips: 3, best: 300, stars: 5 });
+});
+
+test('storyFacts keeps a best from before the record existed, and ignores a broken record', () => {
+  const old = addScore({}, 'short', e(800, { stars: 4 })).scores;
+  assert.deepEqual(storyFacts(null, old, e(50, { stars: 1 })), { trips: 1, best: 800, stars: 4 });
+  assert.deepEqual(storyFacts({ trips: 'x', best: -3, stars: null }, {}, e(-20)), { trips: 1, best: 0, stars: 3 });
+  assert.deepEqual(storyFacts({ trips: 4, best: 900, stars: 2 }, old, e(70)), { trips: 5, best: 900, stars: 4 });
 });

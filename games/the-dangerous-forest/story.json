@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "prefix": "the-dangerous-forest.",
+  "facts": {
+    "games": 0,
+    "best": 0,
+    "days": 0,
+    "prizes": 0
+  },
+  "pages": [
+    {
+      "kicker": { "en": "The camp", "sv": "Lägret" },
+      "sky": 9,
+      "scene": "story/camp.svg",
+      "layers": [
+        { "emoji": "🧔", "at": [196, 206], "size": 28 },
+        { "emoji": "⚒️", "at": [214, 196], "size": 14, "anim": "sway" },
+        { "emoji": "🧑", "at": [244, 226], "size": 28, "anim": "bob" }
+      ],
+      "text": { "en": "At the edge of a dark forest: a smith’s hut, a fire, and the way down into an old mine.", "sv": "I utkanten av en mörk skog: en smedja, en eld och vägen ner i en gammal gruva." }
+    },
+    {
+      "kicker": { "en": "By day", "sv": "På dagen" },
+      "sky": 11.5,
+      "scene": "story/camp.svg",
+      "layers": [
+        { "emoji": "🧑", "at": [230, 226], "size": 28, "anim": "walk", "to": [280, 212], "ms": 1800 },
+        { "emoji": "💎", "at": [300, 150], "size": 16, "anim": "pop", "delay": 1.6 },
+        { "emoji": "🪨", "at": [322, 156], "size": 16, "anim": "pop", "delay": 1.9 },
+        { "emoji": "🍄", "at": [96, 232], "size": 16, "anim": "pop", "delay": 2.2 },
+        { "emoji": "🪵", "at": [70, 240], "size": 18, "anim": "pop", "delay": 2.5 },
+        { "emoji": "🧔", "at": [196, 206], "size": 28 }
+      ],
+      "text": { "en": "By day you dig for gems and iron ore, chop wood and pick mushrooms. The smith turns it all into pickaxes, weapons, armour, a lantern and potions.", "sv": "På dagen gräver du efter ädelstenar och järnmalm, hugger ved och plockar svamp. Smeden gör om allt till hackor, vapen, rustning, en lykta och drycker." }
+    },
+    {
+      "kicker": { "en": "Dusk", "sv": "Skymning" },
+      "sky": [17.4, 19.6],
+      "anim": "sunset",
+      "scene": "story/camp.svg",
+      "layers": [
+        { "emoji": "🧑", "at": [160, 228], "size": 28 },
+        { "img": "story/stone.svg", "at": [222, 214], "size": 34, "anim": "roll", "to": [280, 214], "ms": 2600, "delay": 0.8 },
+        { "emoji": "🧔", "at": [200, 214], "size": 28, "anim": "walk", "to": [256, 214], "ms": 2600, "delay": 0.8 }
+      ],
+      "text": { "en": "When the sun sets, the smith rolls a big stone over the mine for the night. Be out of it by then.", "sv": "När solen går ner rullar smeden en stor sten över gruvan för natten. Se till att vara ute innan dess." }
+    },
+    {
+      "kicker": { "en": "Night", "sv": "Natt" },
+      "sky": 22,
+      "scene": "story/camp.svg",
+      "layers": [
+        { "img": "story/stone.svg", "at": [280, 214], "size": 34 },
+        { "emoji": "🧟", "at": [30, 232], "size": 30, "anim": "fall", "delay": 0.4 },
+        { "emoji": "🧟", "at": [352, 230], "size": 30, "anim": "fall", "delay": 1.1, "flip": true },
+        { "emoji": "🧟", "at": [388, 236], "size": 26, "anim": "fall", "delay": 1.7, "flip": true },
+        { "emoji": "🧑", "at": [200, 232], "size": 28, "anim": "shake", "delay": 2.4 },
+        { "emoji": "🗡️", "at": [220, 222], "size": 16, "anim": "sway" }
+      ],
+      "text": { "en": "Then the zombies sleeping in the treetops wake up and drop down. Fight them on the forest floor until dawn. Their teeth and glowing hearts are worth keeping.", "sv": "Då vaknar zombierna som sover i trädtopparna och hoppar ner. Slåss mot dem på skogsgolvet tills det gryr. Deras tänder och glödande hjärtan är värda att spara." }
+    },
+    {
+      "kicker": { "en": "The prize room", "sv": "Skattkammaren" },
+      "color": "#17110a",
+      "anim": "zoom",
+      "layers": [
+        { "emoji": "👑", "at": [200, 150], "size": 46, "anim": "twinkle" },
+        { "emoji": "💰", "at": [130, 208], "size": 38, "anim": "pop", "delay": 0.4 },
+        { "emoji": "💰", "at": [272, 210], "size": 34, "anim": "pop", "delay": 0.7 },
+        { "emoji": "💎", "at": [90, 120], "size": 22, "anim": "twinkle", "delay": 0.5 },
+        { "emoji": "💎", "at": [318, 110], "size": 22, "anim": "twinkle", "delay": 1.1 },
+        { "emoji": "🗝️", "at": [200, 236], "size": 26, "anim": "pulse" }
+      ],
+      "text": { "en": "Under the deepest rock, behind a vault door, lies a sealed room full of treasure. The key needs a diamond, iron, zombie teeth and a glowing heart.", "sv": "Under det djupaste berget, bakom en valvdörr, ligger ett förseglat rum fullt av skatter. Nyckeln kräver en diamant, järn, zombietänder och ett glödande hjärta." }
+    },
+    {
+      "when": "games >= 1",
+      "kicker": { "en": "Your nights in the forest", "sv": "Dina nätter i skogen" },
+      "sky": [5.2, 7.5],
+      "anim": "sunrise",
+      "scene": "story/camp.svg",
+      "layers": [
+        { "emoji": "🧑", "at": [200, 232], "size": 28, "anim": "bob" },
+        { "emoji": "🧔", "at": [160, 212], "size": 28 }
+      ],
+      "text": { "en": "Most days survived: {days}. Prize rooms opened: {prizes}. Best score: {best}.", "sv": "Flest överlevda dagar: {days}. Öppnade skattkammare: {prizes}. Bästa poäng: {best}." }
+    }
+  ]
+}

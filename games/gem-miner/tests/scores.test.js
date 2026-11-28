@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addScore, scoresFor, normalizeScores, formatTime, MAX_SCORES } from '../src/scores.js';
+import { addScore, scoresFor, normalizeScores, formatTime, storyFacts, MAX_SCORES } from '../src/scores.js';
 
 test('scores are kept ascending (fastest first) and capped at 5', () => {
   let sc = {};
@@ -35,4 +35,15 @@ test('normalize drops junk; formatTime', () => {
 test('stored dates must be YYYY-MM-DD; markup is dropped (D24)', () => {
   const n = normalizeScores({ 256: [{ time: 9, date: '<img src=x onerror=alert(1)>', seed: '<b>' }, { time: 10, date: '2026-11-14', seed: 3 }] });
   assert.deepEqual(n[256], [{ time: 9, seed: 0, date: '' }, { time: 10, seed: 3, date: '2026-11-14' }]);
+});
+
+test('storyFacts counts the Diamonds of Your Dreams found, for the backstory (root D-29)', () => {
+  let sc = {};
+  sc = addScore(sc, 256, { time: 900 }).scores;
+  assert.deepEqual(storyFacts(null, sc), { diamonds: 1 });
+  assert.deepEqual(storyFacts({ diamonds: 6 }, sc), { diamonds: 7 });
+  sc = addScore(sc, 128, { time: 300 }).scores;
+  sc = addScore(sc, 128, { time: 400 }).scores;
+  assert.deepEqual(storyFacts(null, sc), { diamonds: 3 }); // finds from before the record existed, from the best times
+  assert.deepEqual(storyFacts({ diamonds: 'lots' }, {}), { diamonds: 1 });
 });

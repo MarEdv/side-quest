@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="none">
+  <!-- Train Attendant's backstory scene: the countryside seen through the carriage windows (y 34 to 110). It repeats
+       every 400 units, so the "travel" animation can slide it forever; the sky is the story's. -->
+  <path d="M0 78 Q50 58 100 72 T200 68 T300 74 T400 78 V260 H0 Z" fill="#7fae6a"/>
+  <path d="M0 98 Q60 86 130 96 T260 92 T400 98 V260 H0 Z" fill="#6a9e56"/>
+  <rect x="250" y="100" width="90" height="10" rx="5" fill="#7ec3e6"/>
+  <g><rect x="38" y="96" width="4" height="10" fill="#5a4030"/><circle cx="40" cy="92" r="10" fill="#3f7d3a"/><rect x="94" y="92" width="4" height="10" fill="#5a4030"/><circle cx="96" cy="88" r="8" fill="#4a8a3f"/><rect x="168" y="98" width="4" height="10" fill="#5a4030"/><circle cx="170" cy="94" r="11" fill="#3a7536"/><rect x="230" y="94" width="4" height="10" fill="#5a4030"/><circle cx="232" cy="90" r="9" fill="#4a8a3f"/><rect x="298" y="97" width="4" height="10" fill="#5a4030"/><circle cx="300" cy="93" r="10" fill="#3f7d3a"/><rect x="350" y="91" width="4" height="10" fill="#5a4030"/><circle cx="352" cy="87" r="8" fill="#3a7536"/></g>
+  <path d="M0 70 Q100 78 200 70 T400 70" fill="none" stroke="#4b4038" stroke-width=".8"/>
+  <g><rect x="60" y="62" width="3" height="64" fill="#6b5a48"/><rect x="52" y="66" width="19" height="3" fill="#6b5a48"/><rect x="160" y="62" width="3" height="64" fill="#6b5a48"/><rect x="152" y="66" width="19" height="3" fill="#6b5a48"/><rect x="260" y="62" width="3" height="64" fill="#6b5a48"/><rect x="252" y="66" width="19" height="3" fill="#6b5a48"/><rect x="360" y="62" width="3" height="64" fill="#6b5a48"/><rect x="352" y="66" width="19" height="3" fill="#6b5a48"/></g>
+  <rect y="112" width="400" height="148" fill="#8b7b68"/>
+</svg>

@@ -13,6 +13,8 @@ A collection of small single-player browser games about getting distracted, behi
 | [The Driver](games/the-driver/) | Three minutes behind the wheel, first person: weave through the traffic from afternoon to night. |
 | [The Dangerous Forest](games/the-dangerous-forest/) | Mine gems by day, fight the zombies that drop from the trees by night, upgrade at the smith's and find the prize room. |
 
+Every card also has a **📜 Backstory** button: a short animated picture book about the game, which changes as you play.
+
 Install it as an app with the **Install app** button (Chrome, Edge, Android), or on iPhone / iPad via Share > **Add to Home
 Screen**. Games open inside the app. Once the launcher has been opened online, every game also works offline (a service
 worker keeps a copy of the whole site).

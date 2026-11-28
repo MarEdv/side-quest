@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createStorage } from '../src/storage.js';
-import { createScores, sanitizeArcade, MAX_ENTRIES } from '../src/scores.js';
+import { createScores, sanitizeArcade, MAX_ENTRIES, STORY_KEY } from '../src/scores.js';
 
 const fresh = () => createScores(createStorage(null));
 const res = (score, extra = {}) => ({ score, won: false, date: '2026-11-08T10:00:00.000Z', summary: 'vision·roam·normal', ...extra });
@@ -109,4 +109,22 @@ test('works with a throwing backend (memory fallback)', () => {
   const sc = createScores(createStorage(b));
   assert.equal(sc.recordArcade(res(10)).rank, 1);
   assert.equal(sc.best(), 10);
+});
+
+test('the story facts follow the records: levels won and the best score anywhere (root D-29)', () => {
+  const st = createStorage(null);
+  const sc = createScores(st);
+  assert.equal(STORY_KEY, 'story');
+  assert.equal(st.get('story'), null);
+  sc.recordArcade(res(300));
+  assert.deepEqual(st.get('story'), { levelsWon: 0, best: 300 });
+  sc.recordLevel('l1', { score: 500, won: true });
+  sc.recordLevel('l2', { score: 200, won: false });
+  assert.deepEqual(st.get('story'), { levelsWon: 1, best: 500 });
+  sc.recordLevel('l2', { score: 100, won: true });
+  assert.deepEqual(sc.storyFacts(), { levelsWon: 2, best: 500 });
+  sc.clearArcade();
+  assert.deepEqual(st.get('story'), { levelsWon: 2, best: 500 });
+  sc.clearAll();
+  assert.equal(st.get('story'), null);
 });

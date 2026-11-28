@@ -396,3 +396,13 @@
 - **Fixed:** the Guide button made the pause menu five tall buttons, and on a 667x375 phone Save and quit fell below the screen (the screen scrolled to it). Under 460 px of height the pause menu is now Resume across the top and the other four in two columns, with labels that may wrap on two lines; checked in Swedish at 667x375 and 844x390.
 - **Not done:** a real phone, Safari.
 
+
+## D40 — 2026-11-28 — A backstory on the launcher, and the facts it reads (BS-1, root D-29)
+- **Owner's request:** every game comes with a backstory, shown from the launcher, with images and animations, and
+  dynamic. The owner picked the picture-book format from three proposals (root D-29).
+- **Chosen:** the story is data, `story.json` next to `game.json`, with its art in `story/` (`mine.svg` (the town and the rock below it, layer by layer)); the launcher's kit
+  dialog plays it. Pages: the town, digging, hatchets, the Diamond of Your Dreams, diamonds found (after a first find) and a last page at sunset. The texts follow this game's rules and guide.
+- **The facts:** `gem-miner.story` = `{ diamonds }`. `src/scores.js`: `storyFacts(prev, scores)`; `main.js` stores it on every find that is not a debug run. The best-time lists give a floor, so finds from before this change still count (up to five per world size).
+- **Assumed:** the story text and art were written for this change; "Diamonds found" is the only fact: the game keeps no other record a story could use without reading the save.
+- **Alternatives:** the launcher reading this game's own save keys (it would have to know their formats); no facts (the
+  story could not change for returning players).

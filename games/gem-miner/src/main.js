@@ -4,7 +4,7 @@ import { randomSeed } from './rng.js';
 import { createGame, update, sellAll, sellGem, buyHatchet, say, STEP_TIME } from './game.js';
 import { serialize, restore, SAVE_VERSION } from './save.js';
 import { createStorage } from './storage.js';
-import { addScore, scoresFor, formatTime } from './scores.js';
+import { addScore, scoresFor, formatTime, storyFacts } from './scores.js';
 import { createCamera, follow } from './camera.js';
 import { createRenderer } from './render.js';
 import { createInput } from './input.js';
@@ -182,6 +182,7 @@ function onWin() {
   if (!flags.debug) {
     const r = addScore(storage.get('scores'), state.size, { time: Math.round(state.stats.time * 10) / 10, seed: state.seed, date: new Date().toISOString().slice(0, 10) });
     storage.set('scores', r.scores);
+    storage.set('story', storyFacts(storage.get('story'), r.scores));
     rank = r.rank; scores = scoresFor(r.scores, state.size);
   }
   setTimeout(() => { openOverlay(); ui.renderWin(state, scores, rank, flags.debug); }, 900);

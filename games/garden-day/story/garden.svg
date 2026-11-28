@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="none">
+  <!-- Garden Day's backstory scene: the garden without its sky (the story draws the sky behind it). -->
+  <path d="M0 170 Q60 138 140 160 T290 148 T400 158 V260 H0 Z" fill="#5f9e48"/>
+  <rect y="166" width="400" height="94" fill="#7bbf58"/>
+  <rect x="14" y="176" width="132" height="12" fill="#cdbd9f"/>
+  <rect x="22" y="104" width="112" height="74" fill="#f1e4cc"/>
+  <polygon points="12,108 78,60 144,108" fill="#c4583e"/>
+  <rect x="66" y="138" width="22" height="40" fill="#7b4b2a"/>
+  <rect x="34" y="120" width="22" height="18" fill="#bfe1f3"/><rect x="100" y="120" width="22" height="18" fill="#bfe1f3"/>
+  <g><circle cx="26" cy="200" r="5" fill="#e85d75"/><circle cx="26" cy="200" r="1.8" fill="#fff3b0"/><circle cx="38" cy="200" r="5" fill="#f4c542"/><circle cx="38" cy="200" r="1.8" fill="#fff3b0"/><circle cx="50" cy="200" r="5" fill="#9b6bd3"/><circle cx="50" cy="200" r="1.8" fill="#fff3b0"/><circle cx="98" cy="200" r="5" fill="#f4c542"/><circle cx="98" cy="200" r="1.8" fill="#fff3b0"/><circle cx="110" cy="200" r="5" fill="#e85d75"/><circle cx="110" cy="200" r="1.8" fill="#fff3b0"/><circle cx="122" cy="200" r="5" fill="#9b6bd3"/><circle cx="122" cy="200" r="1.8" fill="#fff3b0"/></g>
+  <rect x="295" y="104" width="11" height="70" fill="#7a4f2c"/>
+  <circle cx="300" cy="96" r="30" fill="#3f8a3a"/><circle cx="278" cy="112" r="20" fill="#3a7f36"/><circle cx="323" cy="112" r="20" fill="#3a7f36"/>
+  <rect x="344" y="140" width="48" height="40" fill="#9a6b45"/>
+  <polygon points="338,142 368,120 398,142" fill="#6b4630"/>
+  <rect x="362" y="154" width="14" height="26" fill="#5a3a24"/>
+  <g><ellipse cx="262" cy="209" rx="6" ry="3" fill="#d9822b"/><ellipse cx="274" cy="213" rx="6" ry="3" fill="#c4621f"/><ellipse cx="287" cy="208" rx="6" ry="3" fill="#e5a23a"/><ellipse cx="299" cy="213" rx="6" ry="3" fill="#d9822b"/><ellipse cx="281" cy="204" rx="6" ry="3" fill="#b8501c"/><ellipse cx="310" cy="209" rx="6" ry="3" fill="#e5a23a"/></g>
+  <polyline points="128,246 134,236 140,246 146,236 152,246 158,236 164,246 170,236 176,246 182,236 188,246 194,236 200,246 206,236 212,246 218,236 224,246 230,236" fill="none" stroke="#4d8a37" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="330" y="200" width="48" height="22" rx="11" fill="#2f6e34"/>
+</svg>

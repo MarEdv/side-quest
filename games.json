@@ -11,6 +11,7 @@
       "touch"
     ],
     "order": 1,
+    "story": "games/garden-day/story.json",
     "i18n": {
       "sv": {
         "description": "Gör klart trädgårdssysslorna före solnedgången medan din fru delar ut sidouppdrag. Håll dig undan! (Hette tidigare Side Quest.)"
@@ -29,6 +30,7 @@
       "touch"
     ],
     "order": 2,
+    "story": "games/poo-sandwich/story.json",
     "i18n": {
       "sv": {
         "description": "Överlev arbetsdagen på kontoret medan chefen kastar bajsmackor på dig."
@@ -47,6 +49,7 @@
       "touch"
     ],
     "order": 3,
+    "story": "games/gem-miner/story.json",
     "i18n": {
       "sv": {
         "description": "Gräv dig genom jord, sten, granit och obsidian efter ädelstenar, köp bättre yxor och hitta Drömdiamanten."
@@ -65,6 +68,7 @@
       "touch"
     ],
     "order": 4,
+    "story": "games/train-attendant/story.json",
     "i18n": {
       "sv": {
         "description": "Gå längs gången, kontrollera biljetter, servera kaffe och håll passagerarna lugna medan tågchefen ger dig sidouppdrag."
@@ -83,6 +87,7 @@
       "touch"
     ],
     "order": 5,
+    "story": "games/the-driver/story.json",
     "i18n": {
       "sv": {
         "description": "Tre minuter bakom ratten: väj dig fram genom kvällstrafiken från eftermiddag till natt utan en skråma."
@@ -101,6 +106,7 @@
       "touch"
     ],
     "order": 6,
+    "story": "games/the-dangerous-forest/story.json",
     "i18n": {
       "sv": {
         "description": "Gräv efter ädelstenar i gruvan på dagen, slåss mot zombierna som hoppar ner från träden på natten, uppgradera utrustningen hos smeden och hitta skattkammaren."

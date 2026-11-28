@@ -212,3 +212,13 @@
 - Supersedes the "Not done" line of D28. Checked in headless Chrome 158 over the DevTools protocol (throwaway scripts outside the repo, `python3 -m http.server`), from a cleared `localStorage`: the guide opens by itself on the first visit with focus on Next and the page inert; → steps; P while it is open neither pauses nor starts the game; Tab stays inside; Esc closes it back to the start screen and stores `guide` = 1 under the game's prefix; a reload does not open it again; the start screen's Guide button opens it with Close instead of Skip; Enter walks to Got it, which closes it and hands focus back to the button; started, paused with P, the pause screen's Guide button opens it over the pause screen and Esc leaves the game paused; Swedish (`?lang=sv`) shows Stäng / Nästa / "1 av n" and Swedish cards; with touch emulation at 390x844, 667x375 and 320x568 the card fits on screen and shows the touch wording; no page errors or console warnings.
 - **Not done:** a real phone, Safari.
 
+
+## D30 — 2026-11-28 — A backstory on the launcher, and the facts it reads (BS-1, root D-29)
+- **Owner's request:** every game comes with a backstory, shown from the launcher, with images and animations, and
+  dynamic. The owner picked the picture-book format from three proposals (root D-29).
+- **Chosen:** the story is data, `story.json` next to `game.json`, with its art in `story/` (`office.svg`); the launcher's kit
+  dialog plays it. Pages: Monday 08:59, the to-do list, the boss, "Duck!" (a sandwich flies), your record (after a first day) and 17:00. The texts follow this game's rules and guide.
+- **The facts:** `poo-sandwich-story` = `{ days, wins, best }`. `src/best.js`: `storyFacts(prev, summary, best)`; `main.js` stores it at the end of every day that is not a debug run. The stored best score is folded in, so a best from before this change is kept.
+- **Assumed:** the story text and art were written for this change; days played and days survived count from the first day after this change (no earlier record of them exists).
+- **Alternatives:** the launcher reading this game's own save keys (it would have to know their formats); no facts (the
+  story could not change for returning players).

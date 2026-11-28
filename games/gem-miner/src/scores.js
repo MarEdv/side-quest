@@ -32,6 +32,15 @@ export function addScore(scores, size, entry) {
 
 export const scoresFor = (scores, size) => (normalizeScores(scores)[size] || []);
 
+// The facts the game's backstory reads (story.json, root D-29), stored as `gem-miner.story` after each find: how many
+// times the Diamond of Your Dreams has been found. The best-time lists give a floor for finds made before the record
+// existed (they keep at most MAX_SCORES per world size).
+export function storyFacts(prev, scores) {
+  const had = Number.isInteger(prev?.diamonds) && prev.diamonds > 0 ? prev.diamonds : 0;
+  const listed = Object.values(normalizeScores(scores)).reduce((sum, list) => sum + list.length, 0);
+  return { diamonds: Math.max(had + 1, listed) };
+}
+
 export function formatTime(sec) {
   const s = Math.max(0, Math.floor(sec));
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;

@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "prefix": "gem-miner.",
+  "facts": {
+    "diamonds": 0
+  },
+  "pages": [
+    {
+      "kicker": { "en": "The town", "sv": "Stan" },
+      "sky": 9,
+      "scene": "story/mine.svg",
+      "layers": [
+        { "emoji": "☁️", "at": [260, 30], "size": 18, "anim": "drift", "ms": 36000 },
+        { "emoji": "👷", "at": [70, 60], "size": 24, "anim": "bob" },
+        { "emoji": "🪓", "at": [88, 58], "size": 12 }
+      ],
+      "text": { "en": "A small mining town, a shop and an empty pocket. Under your boots the ground goes down, and down.", "sv": "En liten gruvstad, en butik och en tom ficka. Under kängorna går marken neråt, och neråt." }
+    },
+    {
+      "kicker": { "en": "Dig", "sv": "Gräv" },
+      "sky": 10,
+      "scene": "story/mine.svg",
+      "layers": [
+        { "emoji": "👷", "at": [80, 62], "size": 24, "anim": "walk", "to": [198, 140], "ms": 3200 },
+        { "emoji": "💎", "at": [214, 126], "size": 14, "anim": "twinkle", "delay": 0.4 },
+        { "emoji": "💎", "at": [262, 176], "size": 14, "anim": "twinkle", "delay": 1.1 }
+      ],
+      "text": { "en": "Walk into the rock and you dig. Dirt, then stone, then granite, then obsidian: the deeper you go, the harder the rock and the better the gems.", "sv": "Gå in i berget så gräver du. Jord, sedan sten, granit och sist obsidian: ju djupare du kommer, desto hårdare berg och finare ädelstenar." }
+    },
+    {
+      "kicker": { "en": "Hatchets", "sv": "Yxor" },
+      "sky": 12,
+      "scene": "story/mine.svg",
+      "layers": [
+        { "emoji": "👷", "at": [104, 60], "size": 24 },
+        { "emoji": "🪙", "at": [150, 40], "size": 14, "anim": "pop", "delay": 0.4 },
+        { "emoji": "🪙", "at": [164, 34], "size": 14, "anim": "pop", "delay": 0.6 },
+        { "note": { "en": "Hatchets\n• Wood\n• Stone\n• Steel\n• Gem", "sv": "Yxor\n• Trä\n• Sten\n• Stål\n• Ädelsten" }, "at": [300, 150], "width": 110, "anim": "pop", "delay": 0.9 }
+      ],
+      "text": { "en": "Sell your gems at the shop for coins, and buy a better hatchet. The wooden one only cuts dirt and stone.", "sv": "Sälj ädelstenarna i butiken för mynt och köp en bättre yxa. Träyxan klarar bara jord och sten." }
+    },
+    {
+      "kicker": { "en": "The Diamond of Your Dreams", "sv": "Drömdiamanten" },
+      "sky": 15,
+      "scene": "story/mine.svg",
+      "anim": "zoom",
+      "layers": [
+        { "emoji": "👷", "at": [298, 230], "size": 24, "anim": "peek" },
+        { "emoji": "💎", "at": [352, 246], "size": 34, "anim": "twinkle" }
+      ],
+      "text": { "en": "Somewhere far below, behind a crystal wall that only the Gem hatchet cuts, lies the Diamond of Your Dreams.", "sv": "Någonstans långt där nere, bakom en kristallvägg som bara ädelstensyxan klarar, ligger Drömdiamanten." }
+    },
+    {
+      "when": "diamonds >= 1",
+      "kicker": { "en": "Found", "sv": "Hittad" },
+      "sky": 17,
+      "scene": "story/mine.svg",
+      "layers": [
+        { "emoji": "👷", "at": [70, 60], "size": 24, "anim": "bob" },
+        { "emoji": "💎", "at": [96, 44], "size": 20, "anim": "twinkle" }
+      ],
+      "text": { "en": "Diamonds of Your Dreams found so far: {diamonds}. Every new world hides it somewhere else.", "sv": "Drömdiamanter hittade hittills: {diamonds}. Varje ny värld gömmer den någon annanstans." }
+    },
+    {
+      "kicker": { "en": "Ready?", "sv": "Redo?" },
+      "sky": [17, 19.5],
+      "anim": "sunset",
+      "scene": "story/mine.svg",
+      "layers": [
+        { "emoji": "👷", "at": [70, 60], "size": 24, "anim": "bob" }
+      ],
+      "text": { "en": "The game saves itself, and your fastest finds are kept. Grab your hatchet.", "sv": "Spelet sparas av sig självt, och dina snabbaste fynd sparas. Ta yxan." }
+    }
+  ]
+}

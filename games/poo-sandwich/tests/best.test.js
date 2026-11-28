@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sanitizeBest, judgeRun } from '../src/best.js';
+import { sanitizeBest, judgeRun, storyFacts } from '../src/best.js';
 import { createStorage } from '../src/kit/storage.js';
 
 test('sanitizeBest: a finite number above 0, else 0', () => {
@@ -29,4 +29,13 @@ test('judgeRun: a higher score is a new best and is saved', () => {
 test('judgeRun: a debug run is never a new best and never saved (D22)', () => {
   assert.deepEqual(judgeRun(1000, 9999, true), { isBest: false, save: false, best: 1000 });
   assert.deepEqual(judgeRun(null, 9999, true), { isBest: false, save: false, best: 0 });
+});
+
+test('storyFacts counts work days and days survived and keeps the best score, for the backstory (root D-29)', () => {
+  let f = storyFacts(null, { score: 420, won: false });
+  assert.deepEqual(f, { days: 1, wins: 0, best: 420 });
+  f = storyFacts(f, { score: 300, won: true }, 420);
+  assert.deepEqual(f, { days: 2, wins: 1, best: 420 });
+  assert.deepEqual(storyFacts(null, { score: 10, won: true }, 1200), { days: 1, wins: 1, best: 1200 }); // an older stored best
+  assert.deepEqual(storyFacts({ days: 'x', wins: -2, best: NaN }, { score: NaN, won: false }), { days: 1, wins: 0, best: 0 });
 });

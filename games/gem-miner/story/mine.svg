@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="none">
+  <!-- Gem Miner's backstory scene: the town on the surface and the rock below it, layer by layer. The sky is the story's. -->
+  <path d="M0 60 Q100 54 200 60 T400 58 V260 H0 Z" fill="#6fae4f"/>
+  <path d="M0 68 Q100 62 200 68 T400 66 V260 H0 Z" fill="#8a5a3b"/>
+  <path d="M0 112 Q80 104 170 114 T400 108 V260 H0 Z" fill="#8d8f94"/>
+  <path d="M0 158 Q90 150 190 160 T400 154 V260 H0 Z" fill="#a98b8b"/>
+  <path d="M0 204 Q100 196 210 206 T400 200 V260 H0 Z" fill="#2c2438"/>
+  <g><polygon points="232,79 236,83 232,87 228,83" fill="#f2d16b"/><polygon points="316,73 320,77 316,81 312,77" fill="#7ed6f2"/><polygon points="360,76 364,80 360,84 356,80" fill="#f2d16b"/><polygon points="299,73 303,77 299,81 295,77" fill="#7ed6f2"/><polygon points="159,75 163,79 159,83 155,79" fill="#f2d16b"/><polygon points="257,74 261,78 257,82 253,78" fill="#7ed6f2"/><polygon points="173,143 177,147 173,151 169,147" fill="#e86a7a"/><polygon points="361,123 365,127 361,131 357,127" fill="#e86a7a"/><polygon points="311,119 315,123 311,127 307,123" fill="#7ed6f2"/><polygon points="162,130 166,134 162,138 158,134" fill="#e86a7a"/><polygon points="292,124 296,128 292,132 288,128" fill="#7ed6f2"/><polygon points="257,125 261,129 257,133 253,129" fill="#e86a7a"/><polygon points="296,181 300,185 296,189 292,185" fill="#9b7be8"/><polygon points="176,174 180,178 176,182 172,178" fill="#6be8a8"/><polygon points="174,166 178,170 174,174 170,170" fill="#9b7be8"/><polygon points="308,175 312,179 308,183 304,179" fill="#6be8a8"/><polygon points="324,189 328,193 324,197 320,193" fill="#6be8a8"/><polygon points="269,237 273,241 269,245 265,241" fill="#7ed6f2"/><polygon points="226,223 230,227 226,231 222,227" fill="#ff7ad9"/><polygon points="328,223 332,227 328,231 324,227" fill="#ff7ad9"/><polygon points="297,227 301,231 297,235 293,231" fill="#7ed6f2"/></g>
+  <path d="M80 62 L120 86 L150 108 L198 140 L240 168 L268 196 L300 226" fill="none" stroke="#3b2a20" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <rect x="318" y="208" width="10" height="46" rx="3" fill="#9ff3ff"/><rect x="314" y="204" width="18" height="54" rx="6" fill="#9ff3ff" opacity=".25"/>
+  <rect x="22" y="30" width="40" height="30" fill="#e7d7b8"/><polygon points="16,32 42,14 68,32" fill="#9b4a3a"/><rect x="36" y="44" width="10" height="16" fill="#6b4630"/>
+  <rect x="84" y="28" width="52" height="32" fill="#d9c6a1"/><rect x="80" y="24" width="60" height="8" fill="#c7563f"/>
+  <g fill="#f4efe2"><rect x="86" y="24" width="6" height="8"/><rect x="98" y="24" width="6" height="8"/><rect x="110" y="24" width="6" height="8"/><rect x="122" y="24" width="6" height="8"/><rect x="134" y="24" width="6" height="8"/></g>
+  <rect x="92" y="38" width="16" height="12" fill="#bfe1f3"/><rect x="114" y="40" width="12" height="20" fill="#6b4630"/>
+</svg>

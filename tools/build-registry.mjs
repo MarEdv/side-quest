@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateMeta, toEntry, sortGames, serialize } from '../src/registry.js';
+import { storyProblems } from '../kit/story.js';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -28,10 +29,21 @@ export function collect(root = ROOT) {
     }
     const errs = validateMeta(d.name, meta);
     if (meta?.thumbnail && !existsSync(join(dir, meta.thumbnail))) errs.push(`games/${d.name}/game.json: thumbnail ${meta.thumbnail} not found`);
+    const story = readStory(dir, `games/${d.name}`, errs);
     errors.push(...errs);
-    if (!errs.length) games.push(toEntry(d.name, meta));
+    if (!errs.length) games.push(toEntry(d.name, meta, { story }));
   }
   return { games: sortGames(games), errors };
+}
+
+// A game's backstory (L-12, D-29): true when games/<slug>/story.json is there; its problems go into errs.
+function readStory(dir, label, errs) {
+  const file = join(dir, 'story.json');
+  if (!existsSync(file)) return false;
+  let story;
+  try { story = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { errs.push(`${label}/story.json: ${e.message}`); return false; }
+  errs.push(...storyProblems(story, { exists: (p) => existsSync(join(dir, p)) }).map((m) => `${label}/story.json: ${m}`));
+  return true;
 }
 
 // What the root service worker precaches (D-25): the launcher shell and every listed game's files, as URLs relative to

@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import {
   stripCode, findAbsoluteUrls, findImports, checkRelativeUrls, checkImports, checkPackage,
   browserGlobalsIn, checkPurity, gameSlugs, checkGame, checkLauncher, checkKitModules, checkConventions,
-  findUnusedCatchBindings, checkCatchStyle, checkI18nTest, checkGuide,
+  findUnusedCatchBindings, checkCatchStyle, checkI18nTest, checkGuide, checkStory,
 } from '../tools/check-conventions.mjs';
 import { ROOT } from '../tools/build-registry.mjs';
 
@@ -28,7 +28,7 @@ test('the real repo lists the six games', () => {
 });
 
 for (const slug of ['garden-day', 'gem-miner', 'poo-sandwich', 'the-dangerous-forest', 'the-driver', 'train-attendant']) {
-  test(`${slug} follows the conventions (relative URLs, imports, package.json, DOM-free logic, the guide)`, () => {
+  test(`${slug} follows the conventions (relative URLs, imports, package.json, DOM-free logic, the guide, the backstory)`, () => {
     assert.deepEqual(checkGame(ROOT, slug), []);
   });
 }
@@ -321,4 +321,13 @@ test('checkGame runs the guide check', (t) => {
 
 test('the real kit uses the bare catch where the error is unused', () => {
   assert.deepEqual(checkCatchStyle(join(ROOT, 'kit'), [''], 'kit'), []);
+});
+
+test('checkStory wants a story.json, and a game that saves the facts its story reads', (t) => {
+  assert.match(checkStory(fixture(t, {}), 'g').join('\n'), /g\/story\.json is missing/);
+  assert.deepEqual(checkStory(fixture(t, { 'story.json': '{"version":1,"pages":[]}' }), 'g'), []);
+  const facts = '{"version":1,"prefix":"g.","facts":{"wins":0},"pages":[]}';
+  assert.match(checkStory(fixture(t, { 'story.json': facts, 'src/main.js': "// saves 'story' one day\n" }), 'g').join('\n'), /no module of the game saves them/);
+  assert.match(checkStory(fixture(t, { 'story.json': facts, 'src/kit/x.js': "s.set('story', 1);" }), 'g').join('\n'), /no module/); // kit copies don't count
+  assert.deepEqual(checkStory(fixture(t, { 'story.json': facts, 'src/scores.js': "export const STORY_KEY = 'story';" }), 'g'), []);
 });

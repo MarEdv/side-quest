@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "prefix": "sidequest.v1.",
+  "facts": {
+    "levelsWon": 0,
+    "best": 0
+  },
+  "pages": [
+    {
+      "kicker": { "en": "Saturday morning", "sv": "Lördag morgon" },
+      "sky": [6, 9.5],
+      "anim": "sunrise",
+      "scene": "story/garden.svg",
+      "layers": [
+        { "emoji": "☁️", "at": [80, 50], "size": 22, "anim": "drift", "ms": 40000 },
+        { "emoji": "🧑‍🌾", "at": [112, 186], "size": 26, "anim": "bob" }
+      ],
+      "text": { "en": "The sun is up, the coffee is hot and the garden has gone wild. You have one Saturday to put it right.", "sv": "Solen är uppe, kaffet är varmt och trädgården har växt igen. Du har en lördag på dig att ställa allt till rätta." }
+    },
+    {
+      "kicker": { "en": "The list", "sv": "Listan" },
+      "sky": 8.8,
+      "scene": "story/garden.svg",
+      "layers": [
+        { "emoji": "🧑‍🌾", "at": [250, 214], "size": 26, "anim": "bob" },
+        { "note": { "en": "Saturday\n• Rake the leaves\n• Trim the bushes\n• Mow the lawn\n• Water the flowers", "sv": "Lördag\n• Kratta löven\n• Klipp buskarna\n• Klipp gräset\n• Vattna blommorna" }, "at": [300, 122], "width": 150, "anim": "pop", "delay": 0.3 }
+      ],
+      "text": { "en": "Eight chores on the list, and the sun sets at six.", "sv": "Åtta sysslor på listan, och solen går ner klockan sex." }
+    },
+    {
+      "kicker": { "en": "“Honey, while you’re out there…”", "sv": "”Älskling, när du ändå är ute…”" },
+      "sky": 10.5,
+      "scene": "story/garden.svg",
+      "layers": [
+        { "emoji": "🧑‍🌾", "at": [250, 214], "size": 26 },
+        { "emoji": "👩", "at": [77, 178], "size": 26, "say": { "en": "Honey, while you’re out there…", "sv": "Älskling, när du ändå är ute…" } },
+        { "emoji": "🛍️", "at": [24, 248], "size": 20, "anim": "pop", "delay": 0.6 },
+        { "emoji": "👓", "at": [212, 242], "size": 16, "anim": "pop", "delay": 0.9 },
+        { "emoji": "📫", "at": [384, 250], "size": 20, "anim": "pop", "delay": 1.2 },
+        { "emoji": "🐈", "at": [300, 90], "size": 20, "anim": "pop", "delay": 1.5 },
+        { "emoji": "🗑️", "at": [352, 250], "size": 20, "anim": "pop", "delay": 1.8 }
+      ],
+      "text": { "en": "Your wife has a list of her own: the groceries, her glasses, the mail, the bins and the cat, stuck in the tree again. Every side quest costs daylight.", "sv": "Din fru har en egen lista: matkassarna, hennes glasögon, posten, soptunnorna och katten, som har fastnat i trädet igen. Varje sidouppdrag kostar dagsljus." }
+    },
+    {
+      "kicker": { "en": "Out of sight", "sv": "Utom synhåll" },
+      "sky": 13,
+      "scene": "story/garden.svg",
+      "layers": [
+        { "img": "story/gaze.svg", "at": [157, 207], "size": 90, "anim": "sweep" },
+        { "emoji": "👩", "at": [77, 178], "size": 26 },
+        { "emoji": "🧑‍🌾", "at": [191, 166], "size": 26, "anim": "peek" },
+        { "img": "story/hedge.svg", "at": [191, 186], "size": 28 }
+      ],
+      "text": { "en": "She can only ask when she can see you, so the hedges and the shed are your best friends. Ignore her for too long, though, and Harmony drops.", "sv": "Hon kan bara be dig om något när hon ser dig, så häckarna och boden är dina bästa vänner. Men struntar du i henne för länge sjunker Harmonin." }
+    },
+    {
+      "when": "levelsWon >= 2",
+      "kicker": { "en": "Since last Saturday", "sv": "Sedan förra lördagen" },
+      "sky": 14.5,
+      "scene": "story/garden.svg",
+      "layers": [
+        { "emoji": "👩", "at": [77, 180], "size": 26, "anim": "walk", "to": [236, 228], "ms": 4000, "say": { "en": "I know all your hiding places now.", "sv": "Jag kan alla dina gömställen nu." } },
+        { "emoji": "🧑‍🌾", "at": [354, 208], "size": 26, "anim": "peek" }
+      ],
+      "text": { "en": "You have won {levelsWon} of the four levels, and she has noticed. From Eyes Everywhere on, she walks the whole garden and sees farther.", "sv": "Du har vunnit {levelsWon} av de fyra banorna, och det har hon märkt. Från Ögon överallt går hon runt i hela trädgården och ser längre." }
+    },
+    {
+      "when": "best == 0",
+      "kicker": { "en": "Sunset", "sv": "Solnedgång" },
+      "sky": [16.8, 19.8],
+      "anim": "sunset",
+      "scene": "story/garden.svg",
+      "layers": [
+        { "emoji": "🧑‍🌾", "at": [112, 186], "size": 26 },
+        { "emoji": "🛋️", "at": [44, 188], "size": 22, "anim": "pop", "delay": 2 }
+      ],
+      "text": { "en": "Finish all eight chores before six and keep Harmony above zero. Otherwise it’s the couch tonight.", "sv": "Gör klart alla åtta sysslorna före sex och håll Harmonin över noll. Annars blir det soffan i natt." }
+    },
+    {
+      "when": "best > 0",
+      "kicker": { "en": "Sunset", "sv": "Solnedgång" },
+      "sky": [16.8, 19.8],
+      "anim": "sunset",
+      "scene": "story/garden.svg",
+      "layers": [
+        { "emoji": "🧑‍🌾", "at": [112, 186], "size": 26 },
+        { "emoji": "🏆", "at": [140, 188], "size": 18, "anim": "pop", "delay": 2 }
+      ],
+      "text": { "en": "Your best day so far is worth {best} points. The couch is still waiting for the day you slip.", "sv": "Din bästa dag hittills är värd {best} poäng. Soffan väntar fortfarande på dagen du slarvar." }
+    }
+  ]
+}

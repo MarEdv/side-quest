@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 28">
+  <!-- The hedge you hide behind: a layer in front of the player. -->
+  <rect y="2" width="66" height="26" rx="13" fill="#2f6e34"/>
+  <circle cx="14" cy="9" r="7" fill="#357a3a"/><circle cx="30" cy="6" r="7" fill="#357a3a"/><circle cx="47" cy="8" r="7" fill="#357a3a"/>
+</svg>

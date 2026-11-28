@@ -12,6 +12,15 @@ test('English and Swedish have the same keys, none empty', () => {
   assert.deepEqual(stringProblems(STRINGS), []);
 });
 
+test("the backstory dialog's words come from the kit, in both languages (K-12)", (ctx) => {
+  ctx.after(() => setLang('en'));
+  assert.equal(t('storyOpen'), '📜 Backstory');
+  assert.equal(t('storyPlay', { title: 'Gem Miner' }), 'Play Gem Miner →');
+  setLang('sv');
+  assert.equal(t('storyOpen'), '📜 Förhistoria');
+  assert.equal(t('storyStep', { n: 2, total: 5 }), '2 av 5');
+});
+
 test('every data-i18n key in index.html exists', () => {
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   assert.ok(html.includes('data-i18n'));

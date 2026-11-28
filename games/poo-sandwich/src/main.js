@@ -7,7 +7,7 @@ import { setupLang } from './kit/langdom.js';
 import { setupGuide } from './kit/guidedom.js';
 import { guideFor } from './guide.js';
 import { i18n, t, backHref } from './i18n.js';
-import { sanitizeBest, judgeRun } from './best.js';
+import { sanitizeBest, judgeRun, storyFacts } from './best.js';
 
 const flags = parseFlags(location.search);
 const $ = (id) => document.getElementById(id);
@@ -73,6 +73,7 @@ function endGame() {
   // A debug run is never recorded and never a new best (D22): the line shows the note and the stored best.
   const run = judgeRun(storage.get('best'), sm.score, flags.debug);
   if (run.save) storage.set('best', run.best);
+  if (!flags.debug) storage.set('story', storyFacts(storage.get('story'), sm, run.best));
   $('overTitle').textContent = t(sm.won ? 'wonTitle' : 'lostTitle');
   $('overText').textContent = sm.won ? t('wonText', { stress: sm.stress, bonus: sm.bonus }) : t('lostText');
   $('overScore').textContent = sm.score;

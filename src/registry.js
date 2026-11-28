@@ -28,14 +28,16 @@ export function validateMeta(slug, meta) {
   return errors;
 }
 
-// One games.json entry. Paths are relative to the site root so the launcher can link straight to them.
-export function toEntry(slug, meta) {
+// One games.json entry. Paths are relative to the site root so the launcher can link straight to them. story: the game
+// has a backstory (games/<slug>/story.json, L-12), checked by tools/build-registry.mjs.
+export function toEntry(slug, meta, { story = false } = {}) {
   const path = `games/${slug}/`;
   const entry = { slug, path, title: meta.title, description: meta.description, category: meta.category };
   if (meta.thumbnail) entry.thumbnail = path + meta.thumbnail.replace(/^\.\//, '');
   if (meta.icon) entry.icon = meta.icon;
   entry.tags = meta.tags ?? [];
   if (meta.order !== undefined) entry.order = meta.order;
+  if (story) entry.story = `${path}story.json`;
   if (meta.i18n) entry.i18n = meta.i18n;
   return entry;
 }

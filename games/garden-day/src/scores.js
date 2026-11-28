@@ -2,6 +2,7 @@
 export const MAX_ENTRIES = 10;
 const SCORES_KEY = 'scores';    // { v: 1, arcade: [ {score, won, date, summary} ... ] }
 const PROGRESS_KEY = 'progress'; // { v: 1, levels: { [id]: {best, won} } }
+export const STORY_KEY = 'story'; // { levelsWon, best }: what the launcher's backstory reads (story.json, root D-29)
 
 const num = (n) => (typeof n === 'number' && Number.isFinite(n));
 
@@ -37,10 +38,16 @@ export function sanitizeLevels(map) {
 export function createScores(storage) {
   const readArcade = () => { const d = storage.get(SCORES_KEY); return sanitizeArcade(d && d.arcade); };
   const readLevels = () => { const d = storage.get(PROGRESS_KEY); return sanitizeLevels(d && d.levels); };
+  // The facts the game's backstory reads: how many levels are won, and the best score in Arcade or any level.
+  const storyFacts = () => {
+    const levels = Object.values(readLevels());
+    return { levelsWon: levels.filter((r) => r.won).length, best: Math.max(0, ...readArcade().map((e) => e.score), ...levels.map((r) => r.best)) };
+  };
 
   return {
     arcade: readArcade,
     best() { const a = readArcade(); return a.length ? a[0].score : null; },
+    storyFacts,
 
     // result: { score, won, date (ISO string), summary }. Returns { rank (1-based or null), isBest, best }.
     recordArcade(result) {
@@ -56,6 +63,7 @@ export function createScores(storage) {
         list.length = Math.min(list.length, MAX_ENTRIES);
         storage.set(SCORES_KEY, { v: 1, arcade: list });
       }
+      storage.set(STORY_KEY, storyFacts());
       return { rank, isBest: rank === 1, best: list.length ? list[0].score : null };
     },
 
@@ -70,10 +78,11 @@ export function createScores(storage) {
       const isBest = !prev || score > prev.best;
       all[id] = { best: isBest ? score : prev.best, won: (prev && prev.won) || result.won === true };
       storage.set(PROGRESS_KEY, { v: 1, levels: all });
+      storage.set(STORY_KEY, storyFacts());
       return { ...all[id], isBest };
     },
 
-    clearArcade() { storage.remove(SCORES_KEY); },
-    clearAll() { storage.remove(SCORES_KEY); storage.remove(PROGRESS_KEY); },
+    clearArcade() { storage.remove(SCORES_KEY); storage.set(STORY_KEY, storyFacts()); },
+    clearAll() { storage.remove(SCORES_KEY); storage.remove(PROGRESS_KEY); storage.remove(STORY_KEY); },
   };
 }

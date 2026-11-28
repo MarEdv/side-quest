@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "prefix": "the-driver.",
+  "facts": {
+    "drives": 0,
+    "best": 0,
+    "stars": 0
+  },
+  "pages": [
+    {
+      "kicker": { "en": "16:00", "sv": "16.00" },
+      "sky": 16,
+      "scene": "story/road.svg",
+      "layers": [
+        { "emoji": "☁️", "at": [120, 46], "size": 20, "anim": "drift", "ms": 50000 },
+        { "emoji": "🚗", "size": 30, "flip": true, "at": [-40, 248], "anim": "walk", "to": [160, 248], "ms": 2600 }
+      ],
+      "text": { "en": "Work is over. Home is three minutes of motorway away, and everybody else had the same idea.", "sv": "Jobbet är slut. Hem är tre minuter motorväg bort, och alla andra har fått samma idé." }
+    },
+    {
+      "kicker": { "en": "Traffic", "sv": "Trafiken" },
+      "sky": 16.8,
+      "scene": "story/road.svg",
+      "layers": [
+        { "emoji": "🚙", "at": [100, 220], "size": 24, "flip": true, "anim": "drift", "ms": 9000, "delay": 0 },
+        { "emoji": "🚕", "at": [100, 220], "size": 24, "flip": true, "anim": "drift", "ms": 9000, "delay": 4.5 },
+        { "emoji": "🚌", "at": [100, 248], "size": 34, "flip": true, "anim": "drift", "ms": 13000, "delay": 2 },
+        { "emoji": "🚐", "at": [100, 248], "size": 28, "flip": true, "anim": "drift", "ms": 13000, "delay": 8.5 },
+        { "emoji": "🚗", "size": 30, "flip": true, "at": [190, 248], "anim": "bob" }
+      ],
+      "text": { "en": "Weave your way through. Every ten metres gives a point, and passing close to another car gives far more.", "sv": "Väj dig fram. Var tionde meter ger en poäng, och att passera tätt intill en annan bil ger mycket mer." }
+    },
+    {
+      "kicker": { "en": "Close call", "sv": "Nära ögat" },
+      "sky": 17.4,
+      "scene": "story/road.svg",
+      "layers": [
+        { "emoji": "🚕", "at": [230, 222], "size": 24, "flip": true },
+        { "emoji": "🚗", "size": 30, "flip": true, "at": [40, 248], "anim": "walk", "to": [330, 248], "ms": 1800 },
+        { "emoji": "✨", "at": [236, 200], "size": 20, "anim": "pop", "delay": 1.1 },
+        { "note": "×2 ×3 ×4 ×5", "at": [300, 120], "width": 130, "anim": "pop", "delay": 1.4 }
+      ],
+      "text": { "en": "Near misses in a row raise your multiplier, up to ×5. A crash costs 100 points, most of your speed and the multiplier.", "sv": "Flera nära-på i rad höjer multiplikatorn, upp till ×5. En krock kostar 100 poäng, det mesta av farten och multiplikatorn." }
+    },
+    {
+      "kicker": { "en": "Into the night", "sv": "In i natten" },
+      "sky": [17.6, 20.6],
+      "anim": "sunset",
+      "scene": "story/road.svg",
+      "layers": [
+        { "emoji": "🚙", "at": [100, 220], "size": 24, "flip": true, "anim": "drift", "ms": 9000, "delay": 3 },
+        { "emoji": "🚕", "at": [100, 220], "size": 24, "flip": true, "anim": "drift", "ms": 9000, "delay": 7.5 },
+        { "emoji": "🚌", "at": [100, 248], "size": 34, "flip": true, "anim": "drift", "ms": 13000, "delay": 5 },
+        { "emoji": "🚐", "at": [100, 248], "size": 28, "flip": true, "anim": "drift", "ms": 13000, "delay": 11.5 },
+        { "emoji": "🚗", "size": 30, "flip": true, "at": [190, 248], "anim": "bob" }
+      ],
+      "text": { "en": "The sun goes down while you drive, and the road fills with headlights. Stay on the asphalt: on the grass the car does 60 at most.", "sv": "Solen går ner medan du kör, och vägen fylls av strålkastare. Håll dig på asfalten: på gräset går bilen som mest 60." }
+    },
+    {
+      "when": "drives >= 1",
+      "kicker": { "en": "Your drives", "sv": "Dina körningar" },
+      "sky": 21,
+      "scene": "story/road.svg",
+      "layers": [
+        { "emoji": "🚗", "size": 30, "flip": true, "at": [190, 248], "anim": "bob" },
+        { "emoji": "⭐", "at": [214, 206], "size": 16, "anim": "twinkle" }
+      ],
+      "text": { "en": "Drives home so far: {drives}. Best score: {best}, {stars} ★.", "sv": "Hemfärder hittills: {drives}. Bästa poäng: {best}, {stars} ★." }
+    },
+    {
+      "when": "hour >= 16 && hour < 19",
+      "kicker": { "en": "Right now", "sv": "Just nu" },
+      "sky": 17,
+      "scene": "story/road.svg",
+      "layers": [
+        { "emoji": "🚙", "at": [100, 220], "size": 24, "flip": true, "anim": "drift", "ms": 9000, "delay": 6 },
+        { "emoji": "🚕", "at": [100, 220], "size": 24, "flip": true, "anim": "drift", "ms": 9000, "delay": 10.5 },
+        { "emoji": "🚌", "at": [100, 248], "size": 34, "flip": true, "anim": "drift", "ms": 13000, "delay": 8 },
+        { "emoji": "🚐", "at": [100, 248], "size": 28, "flip": true, "anim": "drift", "ms": 13000, "delay": 14.5 },
+        { "emoji": "🚗", "size": 30, "flip": true, "at": [190, 248], "anim": "bob" }
+      ],
+      "text": { "en": "It is rush hour where you are, too. Drive carefully out there.", "sv": "Det är rusningstid där du är också. Kör försiktigt där ute." }
+    },
+    {
+      "kicker": { "en": "Home", "sv": "Hemma" },
+      "sky": 21.5,
+      "scene": "story/road.svg",
+      "layers": [
+        { "emoji": "🚗", "size": 30, "flip": true, "at": [160, 248], "anim": "walk", "to": [440, 248], "ms": 2400, "delay": 0.6 }
+      ],
+      "text": { "en": "Three minutes, from the afternoon into the night, without a scratch. Ready to drive?", "sv": "Tre minuter, från eftermiddag in i natten, utan en skråma. Redo att köra?" }
+    }
+  ]
+}

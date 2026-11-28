@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "prefix": "train-attendant.",
+  "facts": {
+    "trips": 0,
+    "best": 0,
+    "stars": 0
+  },
+  "pages": [
+    {
+      "kicker": { "en": "The first station", "sv": "Första stationen" },
+      "sky": 7.5,
+      "scene": "story/landscape.svg",
+      "anim": "travel",
+      "layers": [
+        { "img": "story/carriage.svg", "at": [200, 260], "size": 260 },
+        { "emoji": "👵", "at": [48, 190], "size": 30 },
+        { "emoji": "🧔", "at": [136, 190], "size": 30 },
+        { "emoji": "👩‍🎓", "at": [268, 190], "size": 30 },
+        { "emoji": "🧒", "at": [356, 192], "size": 26 },
+        { "emoji": "💁", "at": [200, 250], "size": 34, "anim": "bob" }
+      ],
+      "text": { "en": "The doors close, the train rolls out, and the passengers are yours until the last station.", "sv": "Dörrarna stängs, tåget rullar iväg, och passagerarna är dina ända till slutstationen." }
+    },
+    {
+      "kicker": { "en": "Tickets, please", "sv": "Biljetter, tack" },
+      "sky": 10,
+      "scene": "story/landscape.svg",
+      "anim": "travel",
+      "layers": [
+        { "img": "story/carriage.svg", "at": [200, 260], "size": 260 },
+        { "emoji": "👵", "at": [48, 190], "size": 30 },
+        { "emoji": "🧔", "at": [136, 190], "size": 30 },
+        { "emoji": "👩‍🎓", "at": [268, 190], "size": 30 },
+        { "emoji": "🧒", "at": [356, 192], "size": 26 },
+        { "emoji": "💁", "at": [40, 250], "size": 34, "anim": "walk", "to": [300, 250], "ms": 4000 },
+        { "emoji": "🎫", "at": [48, 148], "size": 18, "anim": "pop", "delay": 0.4 },
+        { "emoji": "❓", "at": [136, 148], "size": 18, "anim": "pop", "delay": 0.8 },
+        { "emoji": "☕", "at": [268, 148], "size": 18, "anim": "pop", "delay": 1.2 },
+        { "emoji": "🥪", "at": [356, 152], "size": 18, "anim": "pop", "delay": 1.6 }
+      ],
+      "text": { "en": "Check tickets, answer questions, fetch coffee and snacks from the café counter, and find a seat for anyone left standing.", "sv": "Kontrollera biljetter, svara på frågor, hämta kaffe och mackor från cafédisken och hitta en plats åt den som står." }
+    },
+    {
+      "kicker": { "en": "Nobody likes to wait", "sv": "Ingen gillar att vänta" },
+      "sky": 12.5,
+      "scene": "story/landscape.svg",
+      "anim": "travel",
+      "layers": [
+        { "img": "story/carriage.svg", "at": [200, 260], "size": 260 },
+        { "emoji": "👵", "at": [48, 190], "size": 30 },
+        { "emoji": "🧔", "at": [136, 190], "size": 30 },
+        { "emoji": "🧒", "at": [356, 192], "size": 26 },
+        { "emoji": "😤", "at": [268, 190], "size": 30, "anim": "shake" },
+        { "emoji": "💁", "at": [110, 250], "size": 34 }
+      ],
+      "text": { "en": "A passenger kept waiting too long files a complaint, and that costs points. Standing passengers get stressed faster.", "sv": "En passagerare som får vänta för länge klagar, och det kostar poäng. Stående passagerare blir stressade fortare." }
+    },
+    {
+      "kicker": { "en": "The radio", "sv": "Radion" },
+      "sky": 14,
+      "scene": "story/landscape.svg",
+      "anim": "travel",
+      "layers": [
+        { "img": "story/carriage.svg", "at": [200, 260], "size": 260 },
+        { "emoji": "👵", "at": [48, 190], "size": 30 },
+        { "emoji": "🧔", "at": [136, 190], "size": 30 },
+        { "emoji": "👩‍🎓", "at": [268, 190], "size": 30 },
+        { "emoji": "🧒", "at": [356, 192], "size": 26 },
+        { "emoji": "💁", "at": [200, 250], "size": 34 },
+        { "emoji": "📻", "at": [226, 226], "size": 18, "anim": "pulse", "say": { "en": "Train manager here. A train has broken down up ahead…", "sv": "Tågchefen här. Ett tåg har gått sönder längre fram…" } }
+      ],
+      "text": { "en": "Then the train manager radios you side quests: a broken-down train, a lost bag, a connection to save. Say yes, or say no.", "sv": "Sedan ropar tågchefen upp sidouppdrag på radion: ett tåg som gått sönder, en borttappad väska, en anslutning att hinna med. Säg ja, eller säg nej." }
+    },
+    {
+      "when": "trips >= 1",
+      "kicker": { "en": "Your trips", "sv": "Dina resor" },
+      "sky": 16,
+      "scene": "story/landscape.svg",
+      "anim": "travel",
+      "layers": [
+        { "img": "story/carriage.svg", "at": [200, 260], "size": 260 },
+        { "emoji": "👵", "at": [48, 190], "size": 30 },
+        { "emoji": "🧔", "at": [136, 190], "size": 30 },
+        { "emoji": "👩‍🎓", "at": [268, 190], "size": 30 },
+        { "emoji": "🧒", "at": [356, 192], "size": 26 },
+        { "emoji": "💁", "at": [200, 250], "size": 34, "anim": "bob" },
+        { "emoji": "⭐", "at": [228, 214], "size": 16, "anim": "twinkle" }
+      ],
+      "text": { "en": "Trips finished: {trips}. Your best: {best} points, {stars} ★.", "sv": "Avslutade resor: {trips}. Ditt bästa: {best} poäng, {stars} ★." }
+    },
+    {
+      "kicker": { "en": "The last station", "sv": "Slutstationen" },
+      "sky": [17, 19.8],
+      "anim": "sunset",
+      "scene": "story/landscape.svg",
+      "layers": [
+        { "img": "story/carriage.svg", "at": [200, 260], "size": 260 },
+        { "emoji": "👵", "at": [48, 190], "size": 30 },
+        { "emoji": "🧔", "at": [136, 190], "size": 30 },
+        { "emoji": "👩‍🎓", "at": [268, 190], "size": 30 },
+        { "emoji": "🧒", "at": [356, 192], "size": 26 },
+        { "emoji": "💁", "at": [200, 250], "size": 34, "anim": "bob" }
+      ],
+      "text": { "en": "The calmer the train when you reach the end of the line, the more stars you get.", "sv": "Ju lugnare tåget är när ni når slutstationen, desto fler stjärnor får du." }
+    }
+  ]
+}

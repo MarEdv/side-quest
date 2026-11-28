@@ -541,3 +541,56 @@ Wave 6 (S-11, S-12, S-15) is done, which completes every P1 and P2 task in `docs
 - **Permissions:** the session first could not start a local server or Chrome; the owner allowed them in
   `.claude/settings.local.json` (not committed).
 
+
+### D-29 — Every game has a backstory, a picture book opened from its card (2026-11-28) — adds PR-6, L-12, R-6, K-12, T-7
+- **Owner's request:** each game comes with a backstory. Show it per game from the root page; it can contain images and
+  animations and be dynamic. Make three suggestions for the format and let the owner choose (an explicit ask, so rule 7's
+  "don't ask" did not apply to the choice).
+- **Proposed** (three working prototypes on one page, each telling the same Garden Day story, with a comparison):
+  **A. Picture book**: pages of an animated scene and a line or two of text, played by one kit dialog from data in each
+  game's `story.json`; **B. Scroll story**: a hand-built page per game in `games/<slug>/story/`, where scrolling moves
+  the story (anything goes, the game's own renderer and saves included); **C. Cutscene**: a timeline of beats
+  (walk, say, choices, sound, captions) played by a kit engine. Recommended A. **The owner picked A.**
+- **Chosen, the format** (`kit/story.js`, K-12): JSON, so the launcher can load it without importing a game's code (rule
+  4 runs both ways in spirit) and `npm run registry` can check it. A page is a kicker and a text, a sky (an hour, or
+  [from, to] for sunrise / sunset), a scene image (or a colour), and layers: images, emoji, or a handwritten note, each
+  standing on a point of a 400 x 260 stage, `size` units tall, with one animation from a fixed list. Every text is
+  `{ en, sv }` and may name facts as `{best}`; numbers are formatted per language (1,840 / 1 840). Images live in the
+  game folder (`story/*.svg`), so the root `sw.js` precaches them with the game: stories work offline.
+- **Dynamic:** a page or a layer can have `when` (`levelsWon >= 2`, `!played`, `hour >= 16 && hour < 19`). The facts are
+  the built-in `hour` (local time), `visits` (times this reader opened the story before, counted by the launcher under
+  `launcher.story.<slug>`), `played` and `lang`, plus the facts the game declares in `story.json` with their defaults. A
+  game saves those itself after each recorded game as `<its prefix>story` (each game's BS-1: Garden Day `levelsWon`,
+  `best`; Poo Sandwich `days`, `wins`, `best`; Gem Miner `diamonds`; Train Attendant `trips`, `best`, `stars`; The Driver
+  `drives`, `best`, `stars`; The Dangerous Forest `games`, `best`, `days`, `prizes`). Where a game already keeps best-score
+  lists, the facts start from them, so a best from before this change is not lost; counts start now. The launcher reads
+  only the `story` key, never a game's own save formats. A value of the wrong type counts as the default.
+- **Chosen, the dialog** (`kit/storydom.js`): built like the guide (D-27): a capture-phase key listener added when the
+  module loads, the rest of the page inert, focus kept inside and handed back to the Backstory button. The stage is HTML
+  over CSS container units (`cqw` / `cqh`), so layers, notes and speech bubbles scale with it; a bubble that would stick out
+  of the stage is moved sideways. On screens under 520 px tall in landscape the stage sits beside the text, sized from the
+  screen so it keeps its 400:260 shape. Reduced motion: no animations, and moving layers stand where they end up. A story
+  that cannot be loaded (offline before the worker installed) shows a message and Close.
+- **Launcher:** the card stays one link to the game (L-2); the Backstory button sits over its bottom right corner, beside
+  "Play →", so the card's hover lift moves to the list item. `?story=<slug>` opens a story directly (a game's start screen
+  could link to it later) and is dropped from the address when it closes. Swedish button: **Förhistoria** (a character's
+  backstory in Swedish fiction).
+- **Required for every game** (T-7): `checkStory` (conventions) fails a game without `story.json` or one whose story reads
+  facts nobody saves; the registry fails a broken story; `tests/kit-story.test.js` checks every real story and that its
+  facts and prefix are exactly what its game saves.
+- **Assumed:** the six stories (texts and SVG art) were written for this change from each game's rules, guide and README;
+  the owner may want to rewrite them, which is a JSON edit. Emoji are the characters (no per-game sprites exist as files;
+  the games draw with code).
+- **Checked** in headless Chrome 158 over the DevTools protocol (throwaway scripts outside the repo, `python3 -m
+  http.server`): every page of all six stories at 1280x800 (no page errors or console warnings); the cards' buttons in EN
+  and SV; opening with the button (focus on Next, the page inert), Tab staying inside, Esc closing back to the button;
+  `?story=` opening and leaving the address; Garden Day with saved facts in Swedish (6 pages instead of 5, "1 840 poäng");
+  phones at 390x844, 320x568, 844x390, 667x375 and 568x320 (the card fits, the stage keeps its shape, no sideways scroll);
+  dark theme with reduced motion. Found and fixed on the way: the train's countryside sat below its windows; in landscape
+  the stage lost its shape (sized from both height and the grid, now from the screen); the dots wrapped beside the text
+  there (hidden: the header shows "1 of 5").
+- **Alternatives:** B and C above (the owner's choice); story texts in each game's `src/i18n.js` like the guide's (the
+  launcher cannot import a game's modules, and one JSON file is easier to edit); a `<dialog>` element (the guide's own
+  inert overlay is already proven in every game); facts derived by the launcher from each game's existing save keys
+  (couples the launcher to six storage formats); a story page per game inside the game (that is option B).
+- **Not done:** a real phone, Safari. Games do not link to their story from their own start screens yet.

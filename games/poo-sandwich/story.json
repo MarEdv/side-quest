@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "prefix": "poo-sandwich-",
+  "facts": {
+    "days": 0,
+    "wins": 0,
+    "best": 0
+  },
+  "pages": [
+    {
+      "kicker": { "en": "Monday, 08:59", "sv": "Måndag 08.59" },
+      "scene": "story/office.svg",
+      "layers": [
+        { "emoji": "🕘", "at": [116, 60], "size": 26 },
+        { "emoji": "🧑‍💼", "at": [124, 214], "size": 34, "anim": "bob" },
+        { "emoji": "☕", "at": [196, 178], "size": 14, "anim": "pop", "delay": 0.8 }
+      ],
+      "text": { "en": "The office opens at nine. Your desk, your coffee, your to-do list. How hard can one work day be?", "sv": "Kontoret öppnar klockan nio. Ditt skrivbord, ditt kaffe, din att göra-lista. Hur svårt kan en arbetsdag vara?" }
+    },
+    {
+      "kicker": { "en": "The to-do list", "sv": "Att göra-listan" },
+      "scene": "story/office.svg",
+      "layers": [
+        { "emoji": "🧑‍💼", "at": [160, 236], "size": 34, "anim": "walk", "to": [262, 236], "ms": 2400 },
+        { "emoji": "☕", "at": [33, 98], "size": 18, "anim": "twinkle", "delay": 0.2 },
+        { "emoji": "🗄️", "at": [80, 90], "size": 18, "anim": "twinkle", "delay": 0.5 },
+        { "emoji": "💻", "at": [160, 146], "size": 18, "anim": "twinkle", "delay": 0.8 },
+        { "emoji": "🖨️", "at": [262, 140], "size": 18, "anim": "twinkle", "delay": 1.1 },
+        { "emoji": "📅", "at": [210, 22], "size": 18, "anim": "twinkle", "delay": 1.4 }
+      ],
+      "text": { "en": "Tasks keep coming in. Stand at the station a task shows until its ring fills.", "sv": "Uppgifterna strömmar in. Stå vid stationen som uppgiften visar tills ringen är full." }
+    },
+    {
+      "kicker": { "en": "The boss", "sv": "Chefen" },
+      "scene": "story/office.svg",
+      "layers": [
+        { "emoji": "🧑‍💼", "at": [124, 214], "size": 34 },
+        { "emoji": "🤵", "at": [331, 214], "size": 38, "anim": "pop", "delay": 0.4 },
+        { "emoji": "❗", "at": [331, 168], "size": 22, "anim": "pulse", "delay": 1 }
+      ],
+      "text": { "en": "Then the door to the corner office opens. The boss has a habit nobody talks about: when something goes wrong, out come the sandwiches. Poo sandwiches.", "sv": "Sedan öppnas dörren till hörnrummet. Chefen har en ovana som ingen pratar om: när något går fel kommer smörgåsarna fram. Bajsmackor." }
+    },
+    {
+      "kicker": { "en": "Duck!", "sv": "Ducka!" },
+      "scene": "story/office.svg",
+      "anim": "shake",
+      "layers": [
+        { "emoji": "🤵", "at": [331, 214], "size": 38, "anim": "shake" },
+        { "emoji": "🧑‍💼", "at": [190, 232], "size": 34, "anim": "walk", "to": [96, 236], "ms": 700, "delay": 0.6 },
+        { "emoji": "🥪", "at": [316, 176], "size": 20, "anim": "fly", "to": [150, 228], "ms": 1300, "delay": 0.3 },
+        { "emoji": "💩", "at": [150, 236], "size": 18, "anim": "pop", "delay": 1.7 }
+      ],
+      "text": { "en": "A sandwich that hits you turns into an urgent poo task with a deadline. Dodge them, and keep your stress below 100%.", "sv": "En macka som träffar dig blir en brådskande bajsuppgift med deadline. Ducka, och håll stressen under 100 %." }
+    },
+    {
+      "when": "days >= 1",
+      "kicker": { "en": "Your record", "sv": "Ditt rekord" },
+      "scene": "story/office.svg",
+      "layers": [
+        { "emoji": "🧑‍💼", "at": [124, 214], "size": 34, "anim": "bob" },
+        { "emoji": "🏆", "at": [160, 178], "size": 20, "anim": "pop", "delay": 0.4 },
+        { "emoji": "🤵", "at": [331, 214], "size": 38, "anim": "peek" }
+      ],
+      "text": { "en": "Work days survived: {wins} of {days}. Best score: {best}. The boss is still throwing.", "sv": "Överlevda arbetsdagar: {wins} av {days}. Bästa poäng: {best}. Chefen kastar fortfarande." }
+    },
+    {
+      "kicker": { "en": "17:00", "sv": "17.00" },
+      "scene": "story/office.svg",
+      "layers": [
+        { "emoji": "🕔", "at": [116, 60], "size": 26, "anim": "pulse" },
+        { "emoji": "🧑‍💼", "at": [124, 214], "size": 34, "anim": "walk", "to": [36, 214], "ms": 2400, "delay": 0.4 }
+      ],
+      "text": { "en": "Make it to five o’clock without burning out, and a calm finish earns you a bonus.", "sv": "Klara dig till klockan fem utan att gå in i väggen, så ger ett lugnt slut bonus." }
+    }
+  ]
+}

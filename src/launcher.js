@@ -3,7 +3,8 @@ import { sortGames, filterGames, CATEGORIES } from './registry.js';
 import { installKind, detectIOS, detectStandalone } from './installmodel.js';
 import { createStorage } from '../kit/storage.js';
 import { setupLang } from '../kit/langdom.js';
-import { i18n, t, tagLabel, localizeGame, gameHref } from './i18n.js';
+import { setupStory } from '../kit/storydom.js';
+import { i18n, t, getLang, tagLabel, localizeGame, gameHref } from './i18n.js';
 
 const list = document.getElementById('games');
 const status = document.getElementById('status');
@@ -37,7 +38,29 @@ function card(game) {
     el('p', { textContent: description }),
     tags,
     el('span', { className: 'play', textContent: t('play') }));
-  return el('li', {}, el('a', { className: 'card', href: gameHref(game) }, art, body));
+  const item = el('li', {}, el('a', { className: 'card', href: gameHref(game) }, art, body));
+  if (game.story) {
+    const button = el('button', { type: 'button', className: 'story', textContent: t('storyOpen') });
+    button.addEventListener('click', () => openStory(game));
+    item.append(button);
+  }
+  return item;
+}
+
+// Backstories (L-12, D-29): the Backstory button on a card, or ?story=<slug> in the address, opens the game's story in
+// the kit's dialog over the cards. Visits are counted under the launcher's prefix; the facts a game saved for its story
+// are read from the game's own prefix.
+const story = setupStory({ t, lang: getLang, storage, backend, onClose: forgetStoryParam });
+
+function openStory(game) {
+  story.show({ slug: game.slug, title: localizeGame(game).title, url: game.story, href: gameHref(game) });
+}
+
+function forgetStoryParam() {
+  const url = new URL(location.href);
+  if (!url.searchParams.has('story')) return;
+  url.searchParams.delete('story');
+  history.replaceState(history.state, '', url);
 }
 
 function setStatus(key) {
@@ -80,6 +103,9 @@ async function main() {
     if (!res.ok) throw new Error(res.status);
     games = sortGames(await res.json());
     renderGames();
+    const asked = new URLSearchParams(location.search).get('story');
+    const game = asked && games.find((g) => g.slug === asked && g.story);
+    if (game) openStory(game); else forgetStoryParam();
   } catch {
     setStatus('error');
   }
